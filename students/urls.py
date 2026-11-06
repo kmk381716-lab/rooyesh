@@ -21,6 +21,12 @@ urlpatterns = [
     ),
 
     path(
+        "delete/<int:student_id>/",
+        views.student_delete,
+        name="student_delete"
+    ),
+
+    path(
         "<int:student_id>/",
         views.student_detail,
         name="detail"
