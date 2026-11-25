@@ -39,6 +39,7 @@ ALLOWED_HOSTS = [
     "kanoonrooyesh.ir",
     "www.kanoonrooyesh.ir",
     "rooyesh.onrender.com",
+    "rooyesh.sakooapps.ir",
 ]
 
 # وقتی روی Render رفتیم، دامنه Render به صورت خودکار اضافه می‌شود
@@ -51,6 +52,7 @@ CSRF_TRUSTED_ORIGINS = [
     "https://kanoonrooyesh.ir",
     "https://www.kanoonrooyesh.ir",
     "https://rooyesh.onrender.com",
+    "https://rooyesh.sakooapps.ir",
 ]
 
 # تنظیمات امنیتی HTTPS (فقط در حالت production)
