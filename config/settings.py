@@ -186,14 +186,22 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": os.environ.get("S3_ACCESS_KEY"),
+            "secret_key": os.environ.get("S3_SECRET_KEY"),
+            "bucket_name": "my-image",
+            "endpoint_url": "https://s3.sakoostorage.ir",
+            "region_name": "ir-thr-1",
+            "addressing_style": "path",
+            "querystring_auth": False,
+            "default_acl": None,
+        },
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
-
-
 # ---------------------------------------------------------
 # Media files
 # ---------------------------------------------------------
