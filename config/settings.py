@@ -54,7 +54,6 @@ CSRF_TRUSTED_ORIGINS = [
     "https://rooyesh.onrender.com",
     "https://rooyesh.sakooapps.ir",
 ]
-
 # تنظیمات امنیتی HTTPS (فقط در حالت production)
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -65,7 +64,6 @@ if not DEBUG:
 # ---------------------------------------------------------
 # Application definition
 # ---------------------------------------------------------
-
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -74,13 +72,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
+    "storages",
     "home",
     "forms",
     "coaches",
     "students",
     "finance",
 ]
-
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
