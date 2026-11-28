@@ -1,0 +1,728 @@
+
+{% extends "base.html" %}
+
+{% block title %}آرشیو جلسات مشاوره — کانون رویش{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= PAGE ================= */
+
+.counseling-list-page {
+    padding: 38px 0 75px;
+}
+
+.counseling-list-wrap {
+    max-width: 1050px;
+    width: 100%;
+    margin: auto;
+}
+
+/* ================= HEADER ================= */
+
+.counseling-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.counseling-list-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.counseling-list-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(78,140,255,.2);
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(78,140,255,.17),
+        rgba(139,99,255,.17)
+    );
+    font-size: 23px;
+}
+
+.counseling-list-header h1 {
+    margin: 0 0 7px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(120deg,#7fa8ff,#a98eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.counseling-list-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* ================= NEW BUTTON ================= */
+
+.counseling-list-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+    box-shadow: 0 10px 24px rgba(79,140,255,.2);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.counseling-list-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(79,140,255,.3);
+}
+
+/* ================= STATS ================= */
+
+.counseling-list-stats {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px 20px;
+    margin-bottom: 23px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.counseling-list-stats-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(78,140,255,.12);
+    font-size: 19px;
+}
+
+.counseling-list-stats strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--text);
+}
+
+.counseling-list-stats small {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* ================= SEARCH ================= */
+
+.counseling-search-card {
+    padding: 19px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.counseling-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.counseling-search-input-wrap {
+    position: relative;
+    flex: 1;
+}
+
+.counseling-search-input-wrap span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.counseling-search-input {
+    width: 100%;
+    height: 47px;
+    padding: 10px 43px 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    outline: none;
+    transition: .2s ease;
+}
+
+body.light .counseling-search-input {
+    background: rgba(255,255,255,.85);
+}
+
+.counseling-search-input:focus {
+    border-color: rgba(78,140,255,.5);
+    box-shadow: 0 0 0 4px rgba(78,140,255,.08);
+}
+
+.counseling-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.counseling-search-btn {
+    height: 47px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.counseling-search-btn:hover {
+    transform: translateY(-2px);
+}
+
+.counseling-search-clear {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ================= SESSION CARDS ================= */
+
+.counseling-list-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.counseling-list-section-title h2 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 900;
+}
+
+.counseling-list-section-title span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.counseling-session-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.counseling-session-card {
+    position: relative;
+    overflow: hidden;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    transition: transform .22s ease,border-color .22s ease;
+}
+
+.counseling-session-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(78,140,255,.32);
+}
+
+.counseling-session-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(#4387ff,#7958eb);
+    opacity: .8;
+}
+
+.counseling-session-person {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.counseling-session-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        rgba(78,140,255,.17),
+        rgba(139,99,255,.17)
+    );
+    color: #89aaff;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.counseling-session-person h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 900;
+}
+
+.counseling-session-person p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.counseling-session-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    margin-bottom: 13px;
+    border: 1px solid rgba(78,140,255,.15);
+    border-radius: 8px;
+    background: rgba(78,140,255,.06);
+    color: #88aaff;
+    font-size: 10px;
+}
+
+.counseling-session-summary-label {
+    margin-bottom: 7px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.counseling-session-summary {
+    min-height: 44px;
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 2.1;
+    word-break: break-word;
+}
+
+.counseling-session-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.counseling-session-creator {
+    color: var(--text-muted);
+    font-size: 9px;
+}
+
+.counseling-session-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #83aaff;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.counseling-session-view:hover {
+    color: #b19aff;
+    gap: 10px;
+}
+
+/* ================= EMPTY ================= */
+
+.counseling-list-empty {
+    padding: 55px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 17px;
+    text-align: center;
+    background: rgba(255,255,255,.015);
+}
+
+.counseling-list-empty-icon {
+    margin-bottom: 15px;
+    font-size: 35px;
+    opacity: .7;
+}
+
+.counseling-list-empty h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.counseling-list-empty p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* ================= PAGINATION ================= */
+
+.counseling-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.counseling-pagination a,
+.counseling-pagination span {
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text-soft);
+    background: var(--card);
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.counseling-pagination .current {
+    color: white;
+    border-color: transparent;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px) {
+    .counseling-list-page {
+        padding: 24px 0 55px;
+    }
+
+    .counseling-list-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .counseling-session-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .counseling-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .counseling-list-new {
+        width: 100%;
+    }
+
+    .counseling-search-form {
+        flex-wrap: wrap;
+    }
+
+    .counseling-search-input-wrap {
+        flex-basis: 100%;
+    }
+
+    .counseling-search-btn {
+        flex: 1;
+    }
+
+    .counseling-list-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
+    }
+}
+</style>
+
+
+<div class="counseling-list-page">
+
+    <div class="counseling-list-wrap">
+
+
+        <!-- HEADER -->
+
+        <div class="counseling-list-header">
+
+            <div class="counseling-list-title">
+
+                <div class="counseling-list-icon">
+                    📚
+                </div>
+
+                <div>
+                    <h1>آرشیو جلسات مشاوره</h1>
+                    <p>
+                        جست‌وجو و مشاهده سوابق جلسات مشاوره دانش‌آموزان
+                    </p>
+                </div>
+
+            </div>
+
+            <a
+                href="{% url 'students:counseling_session_create' %}"
+                class="counseling-list-new"
+            >
+                <span>＋</span>
+                ثبت جلسه جدید
+            </a>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="counseling-list-stats">
+
+            <div class="counseling-list-stats-icon">
+                📋
+            </div>
+
+            <div>
+                <strong>{{ total_sessions }}</strong>
+                <small>تعداد جلسات مشاوره</small>
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="counseling-search-card">
+
+            <form method="GET" class="counseling-search-form">
+
+                <div class="counseling-search-input-wrap">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ query }}"
+                        class="counseling-search-input"
+                        placeholder="جست‌وجوی نام دانش‌آموز، گروه یا متن جلسه..."
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="counseling-search-btn"
+                >
+                    جست‌وجو
+                </button>
+
+                {% if query %}
+                    <a
+                        href="{% url 'students:counseling_session_list' %}"
+                        class="counseling-search-clear"
+                    >
+                        پاک کردن جست‌وجو
+                    </a>
+                {% endif %}
+
+            </form>
+
+        </div>
+
+
+        <!-- RESULTS TITLE -->
+
+        <div class="counseling-list-section-title">
+
+            <h2>جلسات ثبت‌شده</h2>
+
+            <span>
+                {{ total_sessions }} نتیجه
+            </span>
+
+        </div>
+
+
+        <!-- SESSIONS -->
+
+        {% if page_obj.object_list %}
+
+            <div class="counseling-session-grid">
+
+                {% for session in page_obj %}
+
+                    <article class="counseling-session-card">
+
+                        <div class="counseling-session-person">
+
+                            <div class="counseling-session-avatar">
+                                {{ session.student.first_name|first }}
+                            </div>
+
+                            <div>
+                                <h3>
+                                    {{ session.student.first_name }}
+                                    {{ session.student.last_name }}
+                                </h3>
+
+                                <p>
+                                    {% if session.student.group %}
+                                        {{ session.student.group.name }}
+                                    {% else %}
+                                        بدون گروه
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="counseling-session-date">
+                            📅
+                            {{ session.date|date:"Y/m/d" }}
+                        </div>
+
+
+                        <div class="counseling-session-summary-label">
+                            خلاصه جلسه
+                        </div>
+
+                        <p class="counseling-session-summary">
+                            {{ session.summary|truncatechars:170|linebreaksbr }}
+                        </p>
+
+
+                        <div class="counseling-session-footer">
+
+                            <span class="counseling-session-creator">
+                                ثبت‌کننده:
+                                {{ session.created_by|default:"نامشخص" }}
+                            </span>
+
+                            <a
+                                href="{% url 'students:counseling_session_detail' session.id %}"
+                                class="counseling-session-view"
+                            >
+                                مشاهده جلسه
+                                ←
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- PAGINATION -->
+
+            {% if page_obj.has_other_pages %}
+
+                <div class="counseling-pagination">
+
+                    {% if page_obj.has_previous %}
+
+                        <a href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                            قبلی
+                        </a>
+
+                    {% endif %}
+
+
+                    <span class="current">
+                        {{ page_obj.number }}
+                        از
+                        {{ page_obj.paginator.num_pages }}
+                    </span>
+
+
+                    {% if page_obj.has_next %}
+
+                        <a href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">
+                            بعدی
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+            <div class="counseling-list-empty">
+
+                <div class="counseling-list-empty-icon">
+                    🔍
+                </div>
+
+                {% if query %}
+
+                    <h3>نتیجه‌ای پیدا نشد</h3>
+
+                    <p>
+                        جلسه‌ای مطابق عبارت جست‌وجوی شما وجود ندارد.
+                        عبارت دیگری را امتحان کنید.
+                    </p>
+
+                {% else %}
+
+                    <h3>هنوز جلسه‌ای ثبت نشده است</h3>
+
+                    <p>
+                        با ثبت اولین جلسه مشاوره، سوابق آن در این قسمت نمایش داده می‌شود.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

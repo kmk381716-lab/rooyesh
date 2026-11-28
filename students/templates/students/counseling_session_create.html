@@ -1,0 +1,454 @@
+
+{% extends "base.html" %}
+
+{% block title %}ثبت جلسه مشاوره — کانون رویش{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= PAGE ================= */
+
+.counseling-create-page {
+    padding: 38px 0 75px;
+}
+
+.counseling-create-wrap {
+    max-width: 760px;
+    width: 100%;
+    margin: auto;
+}
+
+/* ================= CARD ================= */
+
+.counseling-create-card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+}
+
+.counseling-create-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(78,140,255,.6),
+        rgba(139,99,255,.6),
+        transparent
+    );
+}
+
+/* ================= HEADER ================= */
+
+.counseling-create-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.counseling-create-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: linear-gradient(
+        135deg,
+        rgba(78,140,255,.17),
+        rgba(139,99,255,.17)
+    );
+    border: 1px solid rgba(78,140,255,.2);
+    font-size: 24px;
+}
+
+.counseling-create-header h1 {
+    margin: 0 0 7px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(
+        120deg,
+        #7fa8ff,
+        #a98eff
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.counseling-create-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    line-height: 2;
+}
+
+/* ================= INFO ================= */
+
+.counseling-create-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(78,140,255,.16);
+    border-radius: 13px;
+    background: rgba(78,140,255,.055);
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 2.1;
+}
+
+.counseling-create-info span {
+    font-size: 17px;
+}
+
+/* ================= FORM ================= */
+
+.counseling-create-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.counseling-field {
+    margin-bottom: 22px;
+}
+
+.counseling-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text-soft);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.counseling-field input,
+.counseling-field select,
+.counseling-field textarea {
+    width: 100%;
+    min-height: 51px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: .2s ease;
+}
+
+body.light .counseling-field input,
+body.light .counseling-field select,
+body.light .counseling-field textarea {
+    background: rgba(255,255,255,.85);
+}
+
+.counseling-field input:focus,
+.counseling-field select:focus,
+.counseling-field textarea:focus {
+    border-color: rgba(78,140,255,.55);
+    background: rgba(78,140,255,.045);
+    box-shadow: 0 0 0 4px rgba(78,140,255,.08);
+}
+
+.counseling-field select option {
+    color: #111827;
+    background: white;
+}
+
+.counseling-field textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 2.2;
+}
+
+.counseling-field textarea::placeholder,
+.counseling-field input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ================= HELP TEXT ================= */
+
+.counseling-field .help-text {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* ================= ERRORS ================= */
+
+.counseling-field .errorlist,
+.counseling-create-errors {
+    margin: 0 0 9px;
+    padding: 0;
+    list-style: none;
+    color: var(--red);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.counseling-create-errors {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(239,68,68,.2);
+    border-radius: 11px;
+    background: rgba(239,68,68,.07);
+}
+
+/* ================= BUTTONS ================= */
+
+.counseling-create-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 11px;
+    margin-top: 7px;
+}
+
+.counseling-create-btn,
+.counseling-create-cancel {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.counseling-create-btn {
+    color: #fff;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+    box-shadow: 0 12px 28px rgba(79,140,255,.2);
+}
+
+.counseling-create-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 32px rgba(79,140,255,.3);
+}
+
+.counseling-create-cancel {
+    color: var(--text-soft);
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+}
+
+.counseling-create-cancel:hover {
+    transform: translateY(-2px);
+    border-color: rgba(78,140,255,.3);
+    color: var(--text);
+}
+
+/* ================= MESSAGES ================= */
+
+.counseling-create-messages {
+    margin-bottom: 18px;
+}
+
+.counseling-create-message {
+    padding: 13px 15px;
+    border: 1px solid rgba(16,185,129,.2);
+    border-radius: 11px;
+    background: rgba(16,185,129,.08);
+    color: #34c99a;
+    font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px) {
+    .counseling-create-page {
+        padding: 24px 0 55px;
+    }
+
+    .counseling-create-card {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    .counseling-create-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .counseling-create-header p {
+        font-size: 10.5px;
+    }
+
+    .counseling-create-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:420px) {
+    .counseling-create-card {
+        padding: 21px 14px;
+    }
+
+    .counseling-create-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
+    }
+
+    .counseling-field textarea {
+        min-height: 160px;
+    }
+
+    .counseling-field label {
+        font-size: 10.5px;
+    }
+}
+</style>
+
+
+<div class="counseling-create-page">
+
+    <div class="counseling-create-wrap">
+
+        <div class="counseling-create-card">
+
+            <div class="counseling-create-header">
+
+                <div class="counseling-create-icon">
+                    📝
+                </div>
+
+                <div>
+                    <h1>ثبت جلسه مشاوره</h1>
+                    <p>
+                        ثبت و نگهداری سوابق جلسات مشاوره دانش‌آموزان
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="counseling-create-info">
+                <span>💡</span>
+                <div>
+                    اطلاعات جلسه را با دقت ثبت کنید.
+                    این اطلاعات در پرونده مشاوره دانش‌آموز ذخیره خواهد شد.
+                </div>
+            </div>
+
+
+            {% if messages %}
+                <div class="counseling-create-messages">
+                    {% for message in messages %}
+                        <div class="counseling-create-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <form method="POST" class="counseling-create-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="counseling-create-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <div class="counseling-field">
+
+                    <label for="{{ form.student.id_for_label }}">
+                        👤 انتخاب دانش‌آموز
+                    </label>
+
+                    {{ form.student }}
+
+                    {{ form.student.errors }}
+
+                    <span class="help-text">
+                        دانش‌آموز موردنظر را از فهرست انتخاب کنید.
+                    </span>
+
+                </div>
+
+
+                <div class="counseling-field">
+
+                    <label for="{{ form.date.id_for_label }}">
+                        📅 تاریخ جلسه
+                    </label>
+
+                    {{ form.date }}
+
+                    {{ form.date.errors }}
+
+                </div>
+
+
+                <div class="counseling-field">
+
+                    <label for="{{ form.summary.id_for_label }}">
+                        📋 خلاصه جلسه مشاوره
+                    </label>
+
+                    {{ form.summary }}
+
+                    {{ form.summary.errors }}
+
+                    <span class="help-text">
+                        خلاصه‌ای از موضوعات مطرح‌شده و نکات مهم جلسه را ثبت کنید.
+                        از درج جزئیات حساس و غیرضروری خودداری کنید.
+                    </span>
+
+                </div>
+
+
+                <div class="counseling-create-actions">
+
+                    <button
+                        type="submit"
+                        class="counseling-create-btn"
+                    >
+                        <span>✓</span>
+                        ثبت جلسه مشاوره
+                    </button>
+
+                    <a
+                        href="{% url 'students:counseling_session_list' %}"
+                        class="counseling-create-cancel"
+                    >
+                        مشاهده آرشیو جلسات
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

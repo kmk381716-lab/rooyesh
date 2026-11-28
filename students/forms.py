@@ -1,7 +1,16 @@
+
 from django import forms
 
-from .models import Student, StudentGroup
+from .models import (
+    Student,
+    StudentGroup,
+    CounselingSession,
+)
 
+
+# --------------------------------------------------
+# فرم ثبت دانش‌آموز
+# --------------------------------------------------
 
 class StudentCreateForm(forms.ModelForm):
 
@@ -15,6 +24,7 @@ class StudentCreateForm(forms.ModelForm):
             "phone",
             "parent_phone_1",
             "parent_phone_2",
+            "status_note",
         )
 
         widgets = {
@@ -49,6 +59,17 @@ class StudentCreateForm(forms.ModelForm):
                     "placeholder": "شماره تماس والد دوم"
                 }
             ),
+
+            "status_note": forms.Textarea(
+                attrs={
+                    "rows": 5,
+                    "placeholder": "وضعیت تحصیلی، رفتاری، شرایط خانوادگی، نقاط قوت و نکات مهم درباره دانش‌آموز را بنویسید..."
+                }
+            ),
+        }
+
+        labels = {
+            "status_note": "وضعیت و توضیحات دانش‌آموز",
         }
 
     def __init__(self, *args, **kwargs):
@@ -57,12 +78,14 @@ class StudentCreateForm(forms.ModelForm):
 
         self.fields["group"].queryset = StudentGroup.objects.filter(
             is_active=True
-        ).order_by(
-            "name"
-        )
+        ).order_by("name")
 
         self.fields["group"].empty_label = "انتخاب گروه"
 
+
+# --------------------------------------------------
+# فرم مدیریت گروه‌ها
+# --------------------------------------------------
 
 class StudentGroupForm(forms.ModelForm):
 
@@ -83,3 +106,60 @@ class StudentGroupForm(forms.ModelForm):
 
             "is_active": forms.CheckboxInput(),
         }
+
+
+# --------------------------------------------------
+# فرم ثبت جلسه مشاوره
+# --------------------------------------------------
+
+class CounselingSessionForm(forms.ModelForm):
+
+    class Meta:
+        model = CounselingSession
+
+        fields = [
+            "student",
+            "date",
+            "summary",
+        ]
+
+        widgets = {
+            "student": forms.Select(
+                attrs={
+                    "class": "form-control"
+                }
+            ),
+
+            "date": forms.DateInput(
+                attrs={
+                    "type": "date",
+                    "class": "form-control"
+                }
+            ),
+
+            "summary": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "rows": 6,
+                    "placeholder": "خلاصه جلسه مشاوره را بنویسید..."
+                }
+            ),
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        if user and user.is_superuser:
+            students = Student.objects.all()
+
+        elif user and user.is_authenticated:
+            students = Student.objects.filter(coach=user)
+
+        else:
+            students = Student.objects.none()
+
+        self.fields["student"].queryset = students.order_by(
+            "first_name",
+            "last_name"
+        )

@@ -1,0 +1,467 @@
+
+{% extends "base.html" %}
+
+{% block title %}جزئیات جلسه مشاوره — کانون رویش{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= PAGE ================= */
+
+.counseling-detail-page {
+    padding: 38px 0 75px;
+}
+
+.counseling-detail-wrap {
+    max-width: 800px;
+    width: 100%;
+    margin: auto;
+}
+
+/* ================= TOP BAR ================= */
+
+.counseling-detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.counseling-detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.counseling-detail-back:hover {
+    color: #83aaff;
+    transform: translateX(3px);
+}
+
+/* ================= CARD ================= */
+
+.counseling-detail-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.counseling-detail-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #4387ff,
+        #9975ff,
+        transparent
+    );
+}
+
+/* ================= HEADER ================= */
+
+.counseling-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 27px;
+}
+
+.counseling-detail-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid rgba(78,140,255,.2);
+    background: linear-gradient(
+        135deg,
+        rgba(78,140,255,.17),
+        rgba(139,99,255,.17)
+    );
+    font-size: 23px;
+}
+
+.counseling-detail-header h1 {
+    margin: 0 0 7px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    background: linear-gradient(120deg,#7fa8ff,#a98eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.counseling-detail-header p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ================= STUDENT ================= */
+
+.counseling-detail-student {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(78,140,255,.16);
+    border-radius: 15px;
+    background: rgba(78,140,255,.05);
+}
+
+.counseling-detail-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.counseling-detail-student h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.counseling-detail-student p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 10.5px;
+}
+
+/* ================= META ================= */
+
+.counseling-detail-meta {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin-bottom: 27px;
+}
+
+.counseling-detail-meta-item {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.025);
+}
+
+.counseling-detail-meta-item small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.counseling-detail-meta-item strong {
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+/* ================= SUMMARY ================= */
+
+.counseling-detail-section {
+    margin-top: 25px;
+}
+
+.counseling-detail-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.counseling-detail-section-title span {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(139,99,255,.12);
+    font-size: 16px;
+}
+
+.counseling-detail-section-title h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.counseling-detail-summary {
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(255,255,255,.025);
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 2.5;
+    word-break: break-word;
+    white-space: normal;
+}
+
+/* ================= FOOTER ================= */
+
+.counseling-detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.counseling-detail-created {
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 2;
+}
+
+.counseling-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 17px;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg,#4387ff,#7958eb);
+    box-shadow: 0 9px 23px rgba(79,140,255,.2);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.counseling-detail-button:hover {
+    transform: translateY(-2px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px) {
+    .counseling-detail-page {
+        padding: 23px 0 55px;
+    }
+
+    .counseling-detail-card {
+        padding: 23px 17px;
+        border-radius: 19px;
+    }
+
+    .counseling-detail-header h1 {
+        font-size: 1.08rem;
+    }
+
+    .counseling-detail-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .counseling-detail-summary {
+        padding: 17px;
+        font-size: 11px;
+    }
+
+    .counseling-detail-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .counseling-detail-button {
+        width: 100%;
+    }
+}
+</style>
+
+
+<div class="counseling-detail-page">
+
+    <div class="counseling-detail-wrap">
+
+
+        <div class="counseling-detail-top">
+
+            <a
+                href="{% url 'students:counseling_session_list' %}"
+                class="counseling-detail-back"
+            >
+                ← بازگشت به آرشیو جلسات
+            </a>
+
+        </div>
+
+
+        <div class="counseling-detail-card">
+
+
+            <!-- HEADER -->
+
+            <div class="counseling-detail-header">
+
+                <div class="counseling-detail-icon">
+                    📖
+                </div>
+
+                <div>
+                    <h1>جزئیات جلسه مشاوره</h1>
+                    <p>پرونده جلسه ثبت‌شده در کانون رویش</p>
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT -->
+
+            <div class="counseling-detail-student">
+
+                <div class="counseling-detail-avatar">
+                    {{ session.student.first_name|first }}
+                </div>
+
+                <div>
+
+                    <h2>
+                        {{ session.student.first_name }}
+                        {{ session.student.last_name }}
+                    </h2>
+
+                    <p>
+                        {% if session.student.group %}
+                            گروه:
+                            {{ session.student.group.name }}
+                        {% else %}
+                            بدون گروه
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- META -->
+
+            <div class="counseling-detail-meta">
+
+                <div class="counseling-detail-meta-item">
+
+                    <small>📅 تاریخ جلسه</small>
+
+                    <strong>
+                        {{ session.date|date:"Y/m/d" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="counseling-detail-meta-item">
+
+                    <small>👤 ثبت‌کننده جلسه</small>
+
+                    <strong>
+                        {{ session.created_by|default:"نامشخص" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="counseling-detail-meta-item">
+
+                    <small>🕒 تاریخ ثبت در سامانه</small>
+
+                    <strong>
+                        {{ session.created_at|date:"Y/m/d - H:i" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="counseling-detail-meta-item">
+
+                    <small>🆔 شماره جلسه</small>
+
+                    <strong>
+                        {{ session.id }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="counseling-detail-section">
+
+                <div class="counseling-detail-section-title">
+
+                    <span>📋</span>
+
+                    <h3>خلاصه جلسه مشاوره</h3>
+
+                </div>
+
+
+                <div class="counseling-detail-summary">
+
+                    {{ session.summary|linebreaksbr }}
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="counseling-detail-footer">
+
+                <div class="counseling-detail-created">
+                    این جلسه در سامانه کانون علمی فرهنگی رویش ثبت شده است.
+                </div>
+
+                <a
+                    href="{% url 'students:counseling_session_list' %}"
+                    class="counseling-detail-button"
+                >
+                    بازگشت به آرشیو جلسات
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

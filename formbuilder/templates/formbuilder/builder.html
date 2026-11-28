@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>طراحی فرم | {{ dynamic_form.title }}</title>
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("formbuilder-theme");
+                var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark")
+                );
+            } catch (e) {}
+        })();
+    </script>
+
+    <style>
+        /* ============ THEME VARS ============ */
+        :root, [data-theme="dark"] {
+            --bg-page:
+                radial-gradient(circle at 15% 10%, rgba(91,141,239,.09), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(124,92,232,.09), transparent 45%),
+                #080e1c;
+            --bg-card: linear-gradient(180deg, rgba(22,32,58,.9), rgba(12,20,40,.95));
+            --bg-card-hover: linear-gradient(180deg, rgba(26,38,68,.92), rgba(14,24,46,.96));
+            --bg-field: linear-gradient(145deg, rgba(24,34,62,.85), rgba(14,22,44,.9));
+            --bg-input: rgba(12,20,40,.72);
+            --bg-input-focus: rgba(16,26,50,.92);
+            --bg-soft: rgba(12,20,40,.5);
+            --bg-soft-hover: rgba(12,20,40,.7);
+            --bg-dashed: rgba(40,60,110,.12);
+            --bg-btn2: rgba(60,90,140,.12);
+            --bg-btn2-hover: rgba(60,90,140,.22);
+            --bg-code: rgba(12,20,40,.7);
+
+            --bd-soft: rgba(109,164,255,.14);
+            --bd-mid: rgba(109,164,255,.22);
+            --bd-strong: rgba(109,164,255,.38);
+            --bd-input: rgba(109,164,255,.18);
+            --bd-focus: rgba(109,164,255,.55);
+            --bd-hr: rgba(109,164,255,.1);
+
+            --grad-title: linear-gradient(120deg, #7fa8ff 0%, #b090ff 50%, #5ec0e8 100%);
+            --grad-head: linear-gradient(120deg, #7fa8ff 0%, #a98eff 100%);
+            --grad-icon: linear-gradient(135deg, rgba(91,141,239,.22), rgba(124,92,232,.22));
+
+            --tx-primary: #9ab4e8;
+            --tx-secondary: #6d80a5;
+            --tx-soft: #566a90;
+            --tx-input: #b8c8e8;
+            --tx-placeholder: #3e4d68;
+            --tx-btn2: #8fa6c9;
+            --tx-btn2-hover: #b8cdff;
+            --tx-h4: #7fa8ff;
+            --tx-label: #7a8fb8;
+
+            --sh-card: 0 18px 55px rgba(0,0,0,.4);
+            --sh-card-hover: 0 24px 65px rgba(0,0,0,.5);
+            --sh-primary: 0 12px 28px rgba(58,107,196,.35);
+            --sh-primary-hover: 0 18px 38px rgba(58,107,196,.45);
+
+            --hero-grid: rgba(91,141,239,.055);
+            --hero-label-bg: linear-gradient(135deg, rgba(91,141,239,.16), rgba(124,92,232,.16));
+            --hero-label-bd: rgba(109,164,255,.22);
+            --hero-label-tx: #7ba6f5;
+
+            --toggle-bg: linear-gradient(135deg, rgba(30,42,74,.95), rgba(18,28,52,.95));
+            --toggle-bd: rgba(109,164,255,.28);
+            --toggle-sh: 0 12px 30px rgba(0,0,0,.45);
+
+            --scroll-track: #0c1526;
+            --scroll-thumb: #2a3e68;
+        }
+
+        [data-theme="light"] {
+            --bg-page:
+                radial-gradient(circle at 15% 10%, rgba(91,141,239,.12), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(124,92,232,.1), transparent 45%),
+                #eaf0fa;
+            --bg-card: linear-gradient(180deg, rgba(255,255,255,.95), rgba(240,245,252,.97));
+            --bg-card-hover: linear-gradient(180deg, #fff, rgba(244,248,254,.99));
+            --bg-field: linear-gradient(145deg, rgba(255,255,255,.92), rgba(238,244,252,.96));
+            --bg-input: rgba(255,255,255,.9);
+            --bg-input-focus: #fff;
+            --bg-soft: rgba(248,251,255,.85);
+            --bg-soft-hover: rgba(240,246,254,.95);
+            --bg-dashed: rgba(220,230,248,.5);
+            --bg-btn2: rgba(200,216,244,.7);
+            --bg-btn2-hover: rgba(190,210,240,.85);
+            --bg-code: rgba(230,238,250,.9);
+
+            --bd-soft: rgba(58,109,224,.16);
+            --bd-mid: rgba(58,109,224,.26);
+            --bd-strong: rgba(58,109,224,.45);
+            --bd-input: rgba(58,109,224,.22);
+            --bd-focus: rgba(58,109,224,.6);
+            --bd-hr: rgba(58,109,224,.14);
+
+            --grad-title: linear-gradient(120deg, #2a4a8a 0%, #5a3fb8 50%, #2e7bc4 100%);
+            --grad-head: linear-gradient(120deg, #2a4a8a 0%, #5a3fb8 100%);
+            --grad-icon: linear-gradient(135deg, rgba(91,141,239,.18), rgba(124,92,232,.18));
+
+            --tx-primary: #2a4272;
+            --tx-secondary: #42527a;
+            --tx-soft: #50648a;
+            --tx-input: #2a3a5a;
+            --tx-placeholder: #8a9bb8;
+            --tx-btn2: #33476b;
+            --tx-btn2-hover: #1a2740;
+            --tx-h4: #3a6bc4;
+            --tx-label: #4a5e82;
+
+            --sh-card: 0 14px 40px rgba(58,109,224,.12);
+            --sh-card-hover: 0 22px 55px rgba(58,109,224,.22);
+            --sh-primary: 0 12px 28px rgba(58,107,196,.28);
+            --sh-primary-hover: 0 18px 38px rgba(58,107,196,.4);
+
+            --hero-grid: rgba(58,109,224,.08);
+            --hero-label-bg: linear-gradient(135deg, rgba(91,141,239,.14), rgba(124,92,232,.14));
+            --hero-label-bd: rgba(58,109,224,.25);
+            --hero-label-tx: #3a6bc4;
+
+            --toggle-bg: linear-gradient(135deg, #fff, rgba(240,245,255,.96));
+            --toggle-bd: rgba(58,109,224,.28);
+            --toggle-sh: 0 12px 30px rgba(58,109,224,.2);
+
+            --scroll-track: #dbe4f2;
+            --scroll-thumb: #a8bcdc;
+        }
+
+        /* ============ BASE ============ */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            font-family: 'Vazirmatn', 'Vazir', 'IRANSans', Tahoma, sans-serif;
+            color: var(--tx-secondary);
+            background: var(--bg-page);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            transition: background .35s, color .35s;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--scroll-track); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scroll-thumb);
+            border-radius: 10px;
+            border: 2px solid var(--scroll-track);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============ THEME TOGGLE ============ */
+        .theme-toggle {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 99999;
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--toggle-bd);
+            background: var(--toggle-bg);
+            box-shadow: var(--toggle-sh);
+            cursor: pointer;
+            font-size: 20px;
+            padding: 0;
+            transition: transform .25s, box-shadow .25s, background .35s, border-color .35s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-toggle:hover { transform: translateY(-2px) scale(1.05); }
+        .theme-toggle:active { transform: scale(.94); }
+        .theme-toggle__icon { display: inline-flex; line-height: 1; }
+
+        [data-theme="dark"] .theme-toggle__sun { display: inline-flex; }
+        [data-theme="dark"] .theme-toggle__moon { display: none; }
+        [data-theme="light"] .theme-toggle__sun { display: none; }
+        [data-theme="light"] .theme-toggle__moon { display: inline-flex; }
+
+        /* ============ SCROLL PROGRESS ============ */
+        .scroll-progress {
+            position: fixed;
+            top: 0; right: 0; left: 0;
+            height: 3px;
+            z-index: 100000;
+            pointer-events: none;
+        }
+
+        .scroll-progress__bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5b8def, #7c5ce8, #4cc9e8);
+            box-shadow: 0 0 12px rgba(91,141,239,.45);
+            border-radius: 0 0 4px 4px;
+            transition: width .15s linear;
+        }
+
+        /* ============ HERO ============ */
+        .builder-hero {
+            position: relative;
+            padding: 90px 0 50px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .builder-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(var(--hero-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .builder-hero-content {
+            max-width: 880px;
+            margin-inline: auto;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 36px;
+            padding: 0 18px;
+            border-radius: 999px;
+            color: var(--hero-label-tx);
+            font-size: 11.5px;
+            font-weight: 800;
+            background: var(--hero-label-bg);
+            border: 1px solid var(--hero-label-bd);
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            margin-bottom: 24px;
+        }
+
+        .hero-label::before {
+            content: "";
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #43d5a5;
+            box-shadow: 0 0 9px #43d5a5;
+        }
+
+        .builder-hero h1 {
+            margin: 0 0 18px;
+            font-size: clamp(28px, 4.5vw, 48px);
+            line-height: 1.3;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            background: var(--grad-title);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .builder-hero-content > p {
+            max-width: 620px;
+            margin: 0 auto 30px;
+            color: var(--tx-secondary);
+            font-size: 14px;
+            line-height: 2.05;
+            font-weight: 500;
+        }
+
+        .builder-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ============ BUTTONS ============ */
+        .button {
+            position: relative;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 24px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform .3s, box-shadow .3s, background .35s, border-color .35s, color .35s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .primary-button {
+            color: #cfe0ff;
+            background: linear-gradient(135deg, #3a6bc4, #5a3fb8);
+            border-color: rgba(109,164,255,.22);
+            box-shadow: var(--sh-primary);
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            color: #dce8ff;
+            box-shadow: var(--sh-primary-hover);
+        }
+
+        .secondary-button {
+            color: var(--tx-btn2);
+            background: var(--bg-btn2);
+            border-color: var(--bd-input);
+        }
+
+        .secondary-button:hover {
+            transform: translateY(-3px);
+            color: var(--tx-btn2-hover);
+            background: var(--bg-btn2-hover);
+            border-color: var(--bd-strong);
+        }
+
+        /* ============ SECTION HEADING ============ */
+        .section { padding: 60px 0; }
+
+        .section-heading {
+            max-width: 720px;
+            margin: 0 auto 42px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s, transform .7s;
+        }
+
+        .section-heading.reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-heading > span {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--tx-h4);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            position: relative;
+            padding-inline: 16px;
+        }
+
+        .section-heading > span::before,
+        .section-heading > span::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 22px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--tx-h4));
+            transform: translateY(-50%);
+            opacity: .75;
+        }
+
+        .section-heading > span::before { right: 100%; }
+        .section-heading > span::after {
+            left: 100%;
+            background: linear-gradient(90deg, var(--tx-h4), transparent);
+        }
+
+        .section-heading h2 {
+            margin: 0 0 12px;
+            font-size: clamp(22px, 3.5vw, 36px);
+            line-height: 1.35;
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            background: var(--grad-head);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--tx-soft);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ============ FIELD TYPES GRID ============ */
+        .field-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .field-type-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 108px;
+            padding: 18px 12px;
+            border-radius: 18px;
+            border: 1px solid var(--bd-soft);
+            background: var(--bg-field);
+            color: var(--tx-primary);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform .3s, border-color .3s, box-shadow .3s, color .3s, background .35s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .field-type-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(91,141,239,.18), transparent 70%);
+            opacity: 0;
+            transition: opacity .35s;
+            pointer-events: none;
+        }
+
+        .field-type-btn:hover {
+            transform: translateY(-4px);
+            border-color: var(--bd-strong);
+            color: #7fa8ff;
+            box-shadow: 0 18px 40px rgba(91,141,239,.22);
+        }
+
+        .field-type-btn:hover::before { opacity: 1; }
+        .field-type-btn:active { transform: translateY(-1px) scale(.98); }
+        .field-type-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+
+        .field-type-btn__icon { position: relative; z-index: 1; font-size: 26px; line-height: 1; }
+        .field-type-btn > span:last-child { position: relative; z-index: 1; }
+
+        /* ============ FIELD CARD ============ */
+        #fields-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-field {
+            position: relative;
+            padding: 22px 24px;
+            border-radius: 22px;
+            border: 1px solid var(--bd-soft);
+            background: var(--bg-card);
+            box-shadow: var(--sh-card);
+            cursor: grab;
+            transition: border-color .35s, box-shadow .35s, transform .35s, opacity .3s, background .35s;
+            opacity: 0;
+            transform: translateY(24px);
+            animation: fadeInUp .5s forwards;
+        }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        .form-field:hover {
+            border-color: var(--bd-mid);
+            box-shadow: var(--sh-card-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .form-field:active { cursor: grabbing; }
+
+        .form-field.dragging {
+            opacity: .45 !important;
+            transform: scale(.985);
+            border-color: var(--bd-strong);
+            box-shadow: 0 30px 80px rgba(91,141,239,.35);
+        }
+
+        .form-field > header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--bd-hr);
+        }
+
+        .field-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 15px;
+            color: var(--tx-primary);
+            font-weight: 800;
+            flex-wrap: wrap;
+        }
+
+        .drag-handle {
+            color: var(--tx-soft);
+            font-size: 17px;
+            letter-spacing: -3px;
+            line-height: 1;
+            user-select: none;
+            transition: color .2s;
+        }
+
+        .form-field:hover .drag-handle { color: var(--tx-h4); }
+
+        .field-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--grad-icon);
+            border: 1px solid var(--bd-mid);
+            color: var(--tx-h4);
+            flex-shrink: 0;
+        }
+
+        .field-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .field-key {
+            font-size: 10.5px;
+            color: var(--tx-soft);
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: var(--bg-code);
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--bd-hr);
+            direction: ltr;
+            display: inline-block;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .move-btn {
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid var(--bd-input);
+            background: var(--bg-btn2);
+            color: var(--tx-btn2);
+            font-size: 11px;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 0;
+            transition: all .2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .move-btn:hover:not(:disabled) {
+            border-color: var(--bd-strong);
+            color: var(--tx-btn2-hover);
+            background: var(--bg-btn2-hover);
+        }
+
+        .move-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+        /* ============ FORM ELEMENTS ============ */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .field-group > span {
+            color: var(--tx-label);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--bd-input);
+            background: var(--bg-input);
+            color: var(--tx-input);
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color .25s, box-shadow .25s, background .35s, color .35s;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--tx-placeholder);
+            opacity: 1;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--bd-focus);
+            box-shadow: 0 0 0 3px rgba(91,141,239,.15);
+            background: var(--bg-input-focus);
+        }
+
+        textarea { resize: vertical; min-height: 70px; }
+
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            border: 1px solid var(--bd-strong);
+            background: var(--bg-input);
+            cursor: pointer;
+            position: relative;
+            transition: all .2s;
+        }
+
+        input[type="checkbox"]:hover { border-color: var(--bd-focus); }
+
+        input[type="checkbox"]:checked {
+            background: linear-gradient(135deg, #3a6bc4, #5a3fb8);
+            border-color: rgba(109,164,255,.7);
+            box-shadow: 0 0 10px rgba(91,141,239,.35);
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--bd-hr);
+            background: var(--bg-soft);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .checkbox-row:hover {
+            border-color: var(--bd-mid);
+            background: var(--bg-soft-hover);
+        }
+
+        .checkbox-row span {
+            color: var(--tx-btn2);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        /* ============ HEADINGS INSIDE CARD ============ */
+        .form-field hr {
+            border: none;
+            border-top: 1px solid var(--bd-hr);
+            margin: 20px 0 16px;
+        }
+
+        .form-field h4 {
+            margin: 0 0 14px;
+            font-size: 12.5px;
+            color: var(--tx-h4);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-field h4::before {
+            content: "";
+            width: 4px;
+            height: 14px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #7fa8ff, #a98eff);
+        }
+
+        .form-field h5 {
+            margin: 0 0 12px;
+            font-size: 12px;
+            color: var(--tx-primary);
+            font-weight: 800;
+        }
+
+        /* ============ ACTION BUTTONS ============ */
+        .field-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 0 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid var(--bd-input);
+            background: var(--bg-btn2);
+            color: var(--tx-btn2);
+            transition: all .25s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-sm:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: var(--bd-strong);
+            color: var(--tx-btn2-hover);
+            background: var(--bg-btn2-hover);
+        }
+
+        .btn-sm:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+        .btn-sm.success {
+            background: linear-gradient(135deg, #2a6cb8, #1e4a8a);
+            color: #dce8ff;
+            border-color: rgba(109,164,255,.35);
+            box-shadow: 0 8px 20px rgba(42,108,184,.3);
+        }
+
+        .btn-sm.success:hover:not(:disabled) {
+            box-shadow: 0 12px 28px rgba(42,108,184,.48);
+            color: #fff;
+        }
+
+        .btn-sm.danger {
+            color: #e88a8a;
+            border-color: rgba(232,120,120,.3);
+            background: rgba(180,60,60,.1);
+        }
+
+        [data-theme="light"] .btn-sm.danger {
+            color: #b03a3a;
+            border-color: rgba(180,60,60,.28);
+            background: rgba(220,100,100,.08);
+        }
+
+        .btn-sm.danger:hover:not(:disabled) {
+            color: #ffb3b3;
+            border-color: rgba(232,120,120,.55);
+            background: rgba(180,60,60,.22);
+        }
+
+        [data-theme="light"] .btn-sm.danger:hover:not(:disabled) {
+            color: #8a2020;
+            background: rgba(220,100,100,.18);
+        }
+
+        /* ============ OPTIONS ============ */
+        .option-editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 10px;
+            align-items: end;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            border: 1px solid var(--bd-hr);
+            background: var(--bg-soft);
+            transition: border-color .25s, background .25s;
+        }
+
+        .option-editor:hover {
+            border-color: var(--bd-mid);
+            background: var(--bg-soft-hover);
+        }
+
+        .opt-label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--tx-label);
+            font-weight: 600;
+        }
+
+        .new-option {
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px dashed var(--bd-mid);
+            background: var(--bg-dashed);
+        }
+
+        .new-option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        /* ============ EMPTY STATE ============ */
+        .empty-state {
+            padding: 50px 28px;
+            text-align: center;
+            border: 1px dashed var(--bd-mid);
+            border-radius: 22px;
+            background: var(--bg-dashed);
+        }
+
+        .empty-state h3 {
+            margin: 0 0 10px;
+            color: var(--tx-primary);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: var(--tx-soft);
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        /* ============ TOAST ============ */
+        #notice {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            min-width: 260px;
+            max-width: 90vw;
+            padding: 12px 22px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(37,170,120,.97), rgba(30,150,105,.97));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(0,0,0,.45), 0 0 0 1px rgba(72,217,167,.35);
+            z-index: 10000;
+            opacity: 0;
+            transform: translateX(-50%) translateY(-120px);
+            pointer-events: none;
+            transition: opacity .35s, transform .35s cubic-bezier(.4,0,.2,1);
+        }
+
+        #notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #notice.error {
+            background: linear-gradient(135deg, rgba(220,80,80,.97), rgba(180,55,55,.97));
+            box-shadow: 0 18px 45px rgba(0,0,0,.45), 0 0 0 1px rgba(232,120,120,.4);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1100px) { .container { max-width: 100%; } }
+
+        @media (max-width: 900px) {
+            .builder-hero { padding: 76px 0 40px; }
+            .section { padding: 50px 0; }
+            .field-types-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 10px;
+            }
+            .field-type-btn { min-height: 100px; padding: 15px 10px; font-size: 11.5px; }
+            .field-type-btn__icon { font-size: 23px; }
+            .form-field { padding: 20px; border-radius: 20px; }
+        }
+
+        @media (max-width: 700px) {
+            body { padding-bottom: 60px; }
+            .theme-toggle { top: 12px; left: 12px; width: 42px; height: 42px; font-size: 18px; }
+            .container { padding: 0 16px; }
+
+            .builder-hero { padding: 60px 0 30px; }
+            .builder-hero h1 { letter-spacing: -.8px; margin-bottom: 14px; }
+            .builder-hero-content > p { font-size: 13px; margin-bottom: 24px; }
+            .hero-label { font-size: 10.5px; padding: 0 14px; gap: 7px; margin-bottom: 18px; }
+
+            .builder-nav { flex-direction: column; width: 100%; }
+            .builder-nav .button { width: min(100%, 340px); }
+
+            .section { padding: 40px 0; }
+            .section-heading { margin-bottom: 28px; }
+            .section-heading h2 { font-size: 22px; letter-spacing: -.6px; }
+            .section-heading p { font-size: 12px; }
+
+            .field-types-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .field-type-btn { min-height: 92px; padding: 12px 8px; border-radius: 14px; font-size: 11px; }
+            .field-type-btn__icon { font-size: 22px; }
+
+            .form-field { padding: 18px 16px; border-radius: 16px; cursor: default; }
+            .form-field > header { padding-bottom: 12px; margin-bottom: 14px; }
+            .field-title { font-size: 13.5px; gap: 8px; }
+            .field-index { width: 25px; height: 25px; font-size: 11px; }
+            .field-key { font-size: 10px; padding: 2px 8px; max-width: 130px; }
+            .move-btn { width: 32px; height: 32px; }
+
+            .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+            .field-group { margin-bottom: 12px; }
+            .field-group > span { font-size: 11.5px; }
+
+            input[type="text"],
+            input[type="number"],
+            input[type="date"],
+            input[type="time"],
+            textarea { padding: 10px 12px; font-size: 14px; }
+
+            .field-actions { gap: 8px; }
+            .field-actions .btn-sm { flex: 1; min-height: 42px; }
+
+            .option-editor, .new-option-grid { grid-template-columns: 1fr; gap: 10px; }
+            .option-editor .btn-sm { width: 100%; }
+
+            #notice {
+                top: 12px;
+                min-width: auto;
+                width: calc(100% - 32px);
+                padding: 12px 16px;
+                font-size: 12.5px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .field-types-grid { grid-template-columns: 1fr; }
+            .field-type-btn {
+                flex-direction: row;
+                justify-content: flex-start;
+                min-height: 56px;
+                padding: 12px 16px;
+                gap: 12px;
+                font-size: 12px;
+            }
+            .field-type-btn__icon { font-size: 20px; }
+            .form-field { padding: 16px 14px; }
+            .field-title { font-size: 12.5px; }
+            .field-key { max-width: 100px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم" title="تغییر تم">
+        <span class="theme-toggle__icon theme-toggle__sun">☀️</span>
+        <span class="theme-toggle__icon theme-toggle__moon">🌙</span>
+    </button>
+
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+    </div>
+
+    <section class="builder-hero">
+        <div class="container">
+            <div class="builder-hero-content">
+                <span class="hero-label">فرم‌ساز کانون رویش</span>
+                <h1>{{ dynamic_form.title }}</h1>
+                {% if dynamic_form.description %}
+                    <p>{{ dynamic_form.description }}</p>
+                {% endif %}
+                <nav class="builder-nav">
+                    <a href="{% url 'formbuilder:dashboard' %}" class="button secondary-button">← بازگشت به داشبورد</a>
+                    <a href="{% url 'formbuilder:settings' dynamic_form.pk %}" class="button primary-button">⚙️ تنظیمات فرم</a>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <form id="csrf-form" style="display:none">
+        {% csrf_token %}
+    </form>
+
+    <div id="notice" role="status"></div>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span>افزودن فیلد</span>
+                <h2>فیلد جدید بساز</h2>
+                <p>نوع فیلد موردنظر را از بین گزینه‌های زیر انتخاب کن</p>
+            </div>
+
+            <div id="field-types" class="field-types-grid">
+                <button type="button" data-type="short_text" class="field-type-btn"><span class="field-type-btn__icon">📝</span><span>متن کوتاه</span></button>
+                <button type="button" data-type="long_text" class="field-type-btn"><span class="field-type-btn__icon">📄</span><span>متن بلند</span></button>
+                <button type="button" data-type="number" class="field-type-btn"><span class="field-type-btn__icon">🔢</span><span>عدد</span></button>
+                <button type="button" data-type="date" class="field-type-btn"><span class="field-type-btn__icon">📅</span><span>تاریخ شمسی</span></button>
+                <button type="button" data-type="time" class="field-type-btn"><span class="field-type-btn__icon">⏰</span><span>ساعت</span></button>
+                <button type="button" data-type="email" class="field-type-btn"><span class="field-type-btn__icon">✉️</span><span>ایمیل</span></button>
+                <button type="button" data-type="phone" class="field-type-btn"><span class="field-type-btn__icon">📞</span><span>شماره تلفن</span></button>
+                <button type="button" data-type="select" class="field-type-btn"><span class="field-type-btn__icon">🔽</span><span>منوی انتخابی</span></button>
+                <button type="button" data-type="multi_select" class="field-type-btn"><span class="field-type-btn__icon">☑️</span><span>انتخاب چندگانه</span></button>
+                <button type="button" data-type="radio" class="field-type-btn"><span class="field-type-btn__icon">🔘</span><span>دکمه رادیویی</span></button>
+                <button type="button" data-type="heading" class="field-type-btn"><span class="field-type-btn__icon">📌</span><span>عنوان</span></button>
+                <button type="button" data-type="description" class="field-type-btn"><span class="field-type-btn__icon">ℹ️</span><span>توضیحات</span></button>
+                <button type="button" data-type="divider" class="field-type-btn"><span class="field-type-btn__icon">➖</span><span>جداکننده</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span>مدیریت فیلدها</span>
+                <h2>فیلدهای فرم</h2>
+                <p>برای تغییر ترتیب، فیلد را بکش یا از دکمه‌های ▲▼ استفاده کن.</p>
+            </div>
+
+            <div id="fields-container">
+                {% for field in fields %}
+                    <article
+                        class="form-field"
+                        draggable="true"
+                        data-field-id="{{ field.pk }}"
+                        data-update-url="{% url 'formbuilder:field_update' dynamic_form.pk field.pk %}"
+                        data-delete-url="{% url 'formbuilder:field_delete' dynamic_form.pk field.pk %}"
+                        data-option-create-url="{% url 'formbuilder:option_create' dynamic_form.pk field.pk %}"
+                    >
+                        <header>
+                            <h3 class="field-title">
+                                <span class="drag-handle" title="برای جابه‌جایی بکش">⋮⋮</span>
+                                <span class="field-index">{{ forloop.counter }}</span>
+                                {{ field.get_field_type_display }}
+                            </h3>
+                            <div class="field-header-actions">
+                                <code class="field-key" title="{{ field.key }}">{{ field.key }}</code>
+                                <button type="button" class="move-btn move-up" title="بالا" aria-label="بالا">▲</button>
+                                <button type="button" class="move-btn move-down" title="پایین" aria-label="پایین">▼</button>
+                            </div>
+                        </header>
+
+                        <div>
+                            {% if field.is_layout_field %}
+                                <div class="field-group">
+                                    <span>محتوای نمایشی:</span>
+                                    <textarea name="content" rows="3">{{ field.content }}</textarea>
+                                </div>
+                            {% else %}
+                                <div class="field-group">
+                                    <span>عنوان فیلد:</span>
+                                    <input type="text" name="label" value="{{ field.label }}">
+                                </div>
+                                <div class="grid-2">
+                                    <div class="field-group">
+                                        <span>متن راهنما:</span>
+                                        <input type="text" name="placeholder" value="{{ field.placeholder }}">
+                                    </div>
+                                    <div class="field-group">
+                                        <span>مقدار پیش‌فرض:</span>
+                                        <input type="text" name="default_value" value="{{ field.default_value }}">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <span>توضیحات فیلد:</span>
+                                    <textarea name="help_text">{{ field.help_text }}</textarea>
+                                </div>
+                                <label class="checkbox-row">
+                                    <input type="checkbox" name="required" {% if field.required %}checked{% endif %}>
+                                    <span>پاسخ به این فیلد اجباری باشد</span>
+                                </label>
+                            {% endif %}
+
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="is_active" {% if field.is_active %}checked{% endif %}>
+                                <span>فیلد فعال باشد</span>
+                            </label>
+                        </div>
+
+                        {% if field.field_type == "short_text" or field.field_type == "long_text" %}
+                            <hr><h4>محدودیت تعداد کاراکتر</h4>
+                            <div class="grid-2">
+                                <div class="field-group"><span>حداقل:</span><input type="number" name="min_length" min="0" value="{{ field.min_length|default_if_none:'' }}"></div>
+                                <div class="field-group"><span>حداکثر:</span><input type="number" name="max_length" min="0" value="{{ field.max_length|default_if_none:'' }}"></div>
+                            </div>
+                        {% endif %}
+
+                        {% if field.field_type == "number" %}
+                            <hr><h4>محدودیت عددی</h4>
+                            <div class="grid-2">
+                                <div class="field-group"><span>حداقل مقدار:</span><input type="number" step="any" name="min_number" value="{{ field.min_number|default_if_none:'' }}"></div>
+                                <div class="field-group"><span>حداکثر مقدار:</span><input type="number" step="any" name="max_number" value="{{ field.max_number|default_if_none:'' }}"></div>
+                            </div>
+                        {% endif %}
+
+                        {% if field.field_type == "date" %}
+                            <hr><h4>محدودیت تاریخ</h4>
+                            <div class="grid-2">
+                                <div class="field-group"><span>حداقل تاریخ:</span><input type="date" name="min_date" value="{{ field.min_date|date:'Y-m-d' }}"></div>
+                                <div class="field-group"><span>حداکثر تاریخ:</span><input type="date" name="max_date" value="{{ field.max_date|date:'Y-m-d' }}"></div>
+                            </div>
+                        {% endif %}
+
+                        {% if field.field_type == "time" %}
+                            <hr><h4>محدودیت ساعت</h4>
+                            <div class="grid-2">
+                                <div class="field-group"><span>حداقل ساعت:</span><input type="time" name="min_time" value="{{ field.min_time|time:'H:i' }}"></div>
+                                <div class="field-group"><span>حداکثر ساعت:</span><input type="time" name="max_time" value="{{ field.max_time|time:'H:i' }}"></div>
+                            </div>
+                        {% endif %}
+
+                        {% if field.field_type != "heading" and field.field_type != "description" and field.field_type != "divider" %}
+                            <hr><h4>اعتبارسنجی اختصاصی</h4>
+                            <div class="grid-2">
+                                <div class="field-group"><span>الگوی Regex:</span><input type="text" name="regex_pattern" value="{{ field.regex_pattern }}"></div>
+                                <div class="field-group"><span>پیام خطا:</span><input type="text" name="validation_message" value="{{ field.validation_message }}"></div>
+                            </div>
+                        {% endif %}
+
+                        {% if field.has_options %}
+                            <hr><h4>گزینه‌های این فیلد</h4>
+
+                            {% for option in field.options.all %}
+                                <div
+                                    class="option-editor"
+                                    data-update-url="{% url 'formbuilder:option_update' dynamic_form.pk field.pk option.pk %}"
+                                    data-delete-url="{% url 'formbuilder:option_delete' dynamic_form.pk field.pk option.pk %}"
+                                >
+                                    <label class="opt-label">عنوان:<input type="text" name="option_label" value="{{ option.label }}"></label>
+                                    <label class="opt-label">مقدار:<input type="text" name="option_value" value="{{ option.value }}"></label>
+                                    <button type="button" class="btn-sm success save-option">ذخیره</button>
+                                    <button type="button" class="btn-sm danger delete-option">حذف</button>
+                                </div>
+                            {% empty %}
+                                <p style="color:var(--tx-soft);font-size:12px;margin:0 0 14px;">هنوز گزینه‌ای اضافه نشده است.</p>
+                            {% endfor %}
+
+                            <div class="new-option">
+                                <h5>افزودن گزینه جدید</h5>
+                                <div class="new-option-grid">
+                                    <label class="opt-label">عنوان:<input type="text" name="new_option_label" placeholder="عنوان گزینه"></label>
+                                    <label class="opt-label">مقدار:<input type="text" name="new_option_value" placeholder="مقدار (اختیاری)"></label>
+                                    <button type="button" class="btn-sm success add-option">＋ افزودن</button>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <hr>
+
+                        <div class="field-actions">
+                            <button type="button" class="btn-sm success save-field">💾 ذخیره تغییرات</button>
+                            <button type="button" class="btn-sm danger delete-field">🗑 حذف فیلد</button>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>هنوز هیچ فیلدی به این فرم اضافه نشده است</h3>
+                        <p>از بخش بالای صفحه، اولین فیلد فرم را اضافه کن.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const csrfToken = document.querySelector('[name="csrfmiddlewaretoken"]').value;
+        const createFieldUrl = "{% url 'formbuilder:field_create' dynamic_form.pk %}";
+        const reorderUrl = "{% url 'formbuilder:field_reorder' dynamic_form.pk %}";
+
+        /* ===== THEME ===== */
+        (function () {
+            const root = document.documentElement;
+            const btn = document.getElementById("themeToggle");
+            if (!btn) return;
+            btn.addEventListener("click", () => {
+                const cur = root.getAttribute("data-theme") || "dark";
+                const next = cur === "dark" ? "light" : "dark";
+                root.setAttribute("data-theme", next);
+                try { localStorage.setItem("formbuilder-theme", next); } catch (e) {}
+            });
+        })();
+
+        /* ===== SCROLL PROGRESS ===== */
+        (function () {
+            const bar = document.getElementById("scrollProgressBar");
+            let ticking = false;
+            function update() {
+                if (!bar) return;
+                const top = window.scrollY;
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (top / h) * 100 : 0) + "%";
+                ticking = false;
+            }
+            window.addEventListener("scroll", () => {
+                if (!ticking) { requestAnimationFrame(update); ticking = true; }
+            }, { passive: true });
+            update();
+        })();
+
+        /* ===== REVEAL ===== */
+        (function () {
+            const els = document.querySelectorAll(".reveal");
+            if (!els.length) return;
+            if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver(entries => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) { e.target.classList.add("reveal-active"); io.unobserve(e.target); }
+                    });
+                }, { threshold: .12, rootMargin: "0px 0px -50px 0px" });
+                els.forEach(el => io.observe(el));
+            } else els.forEach(el => el.classList.add("reveal-active"));
+        })();
+
+        /* ===== TOAST ===== */
+        let noticeTimer = null;
+        function showNotice(message, type = "success") {
+            const notice = document.getElementById("notice");
+            notice.textContent = message;
+            notice.classList.remove("error", "show");
+            if (type === "error") notice.classList.add("error");
+            void notice.offsetWidth;
+            notice.classList.add("show");
+            clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(() => notice.classList.remove("show"), 3000);
+        }
+
+        /* ===== API ===== */
+        async function apiRequest(url, data = {}) {
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "عملیات انجام نشد.");
+                }
+                return result;
+            } catch (error) {
+                showNotice(error.message, "error");
+                throw error;
+            }
+        }
+
+        /* ===== ADD FIELD ===== */
+        document.querySelectorAll("[data-type]").forEach(button => {
+            button.addEventListener("click", async () => {
+                button.disabled = true;
+                try {
+                    await apiRequest(createFieldUrl, { field_type: button.dataset.type });
+                    showNotice("فیلد اضافه شد. در حال بازخوانی...");
+                    setTimeout(() => location.reload(), 500);
+                } catch (error) { button.disabled = false; }
+            });
+        });
+
+        /* ===== SAVE FIELD ===== */
+        document.querySelectorAll(".save-field").forEach(button => {
+            button.addEventListener("click", async () => {
+                const card = button.closest(".form-field");
+                const data = {};
+                card.querySelectorAll("[name]").forEach(input => {
+                    if (input.name.startsWith("option_") || input.name.startsWith("new_option_")) return;
+                    data[input.name] = input.type === "checkbox" ? input.checked : input.value;
+                });
+
+                const original = button.textContent;
+                button.disabled = true;
+                button.textContent = "در حال ذخیره...";
+
+                try {
+                    await apiRequest(card.dataset.updateUrl, data);
+                    showNotice("تغییرات با موفقیت ذخیره شد.");
+                } catch (error) {
+                } finally {
+                    button.disabled = false;
+                    button.textContent = original;
+                }
+            });
+        });
+
+        /* ===== DELETE FIELD ===== */
+        document.querySelectorAll(".delete-field").forEach(button => {
+            button.addEventListener("click", async () => {
+                const card = button.closest(".form-field");
+                if (!confirm("این فیلد حذف شود؟")) return;
+                try {
+                    await apiRequest(card.dataset.deleteUrl);
+                    card.style.transition = "opacity .3s, transform .3s";
+                    card.style.opacity = "0";
+                    card.style.transform = "scale(.95)";
+                    setTimeout(() => card.remove(), 300);
+                    showNotice("فیلد حذف شد.");
+                } catch (error) {}
+            });
+        });
+
+        /* ===== ADD OPTION ===== */
+        document.querySelectorAll(".add-option").forEach(button => {
+            button.addEventListener("click", async () => {
+                const card = button.closest(".form-field");
+                const box = button.closest(".new-option");
+                const label = box.querySelector('[name="new_option_label"]').value.trim();
+                const value = box.querySelector('[name="new_option_value"]').value.trim();
+                if (!label) { showNotice("عنوان گزینه را وارد کن.", "error"); return; }
+                button.disabled = true;
+                try {
+                    await apiRequest(card.dataset.optionCreateUrl, { label, value });
+                    showNotice("گزینه اضافه شد. در حال بازخوانی...");
+                    setTimeout(() => location.reload(), 500);
+                } catch (error) { button.disabled = false; }
+            });
+        });
+
+        /* ===== SAVE OPTION ===== */
+        document.querySelectorAll(".save-option").forEach(button => {
+            button.addEventListener("click", async () => {
+                const box = button.closest(".option-editor");
+                const label = box.querySelector('[name="option_label"]').value.trim();
+                const value = box.querySelector('[name="option_value"]').value.trim();
+                button.disabled = true;
+                try {
+                    await apiRequest(box.dataset.updateUrl, { label, value });
+                    showNotice("گزینه ویرایش شد.");
+                } catch (error) {
+                } finally { button.disabled = false; }
+            });
+        });
+
+        /* ===== DELETE OPTION ===== */
+        document.querySelectorAll(".delete-option").forEach(button => {
+            button.addEventListener("click", async () => {
+                const box = button.closest(".option-editor");
+                if (!confirm("این گزینه حذف شود؟")) return;
+                try {
+                    await apiRequest(box.dataset.deleteUrl);
+                    box.style.transition = "opacity .3s, transform .3s";
+                    box.style.opacity = "0";
+                    box.style.transform = "scale(.95)";
+                    setTimeout(() => box.remove(), 300);
+                    showNotice("گزینه حذف شد.");
+                } catch (error) {}
+            });
+        });
+
+        /* ===== REORDER HELPERS ===== */
+        async function persistOrder() {
+            const container = document.getElementById("fields-container");
+            const fieldIds = Array.from(container.querySelectorAll(".form-field"))
+                .map(item => Number(item.dataset.fieldId));
+            try {
+                await apiRequest(reorderUrl, { field_ids: fieldIds });
+                showNotice("ترتیب فیلدها ذخیره شد.");
+            } catch (error) {
+                setTimeout(() => location.reload(), 400);
+            }
+        }
+
+        function refreshMoveButtons() {
+            const container = document.getElementById("fields-container");
+            if (!container) return;
+            const cards = Array.from(container.querySelectorAll(".form-field"));
+            cards.forEach((card, i) => {
+                const up = card.querySelector(".move-up");
+                const down = card.querySelector(".move-down");
+                if (up) up.disabled = (i === 0);
+                if (down) down.disabled = (i === cards.length - 1);
+                const idx = card.querySelector(".field-index");
+                if (idx) idx.textContent = i + 1;
+            });
+        }
+
+        /* ===== MOVE UP / DOWN ===== */
+        document.querySelectorAll(".move-up").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const card = btn.closest(".form-field");
+                const prev = card.previousElementSibling;
+                if (!prev) return;
+                card.parentNode.insertBefore(card, prev);
+                refreshMoveButtons();
+                await persistOrder();
+            });
+        });
+
+        document.querySelectorAll(".move-down").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const card = btn.closest(".form-field");
+                const next = card.nextElementSibling;
+                if (!next) return;
+                card.parentNode.insertBefore(next, card);
+                refreshMoveButtons();
+                await persistOrder();
+            });
+        });
+
+        /* ===== DRAG & DROP ===== */
+        const container = document.getElementById("fields-container");
+        let draggedElement = null;
+
+        if (container) {
+            container.querySelectorAll(".form-field").forEach(card => {
+                card.addEventListener("dragstart", (e) => {
+                    draggedElement = card;
+                    card.classList.add("dragging");
+                    e.dataTransfer.effectAllowed = "move";
+                    try { e.dataTransfer.setData("text/plain", card.dataset.fieldId); } catch (err) {}
+                });
+                card.addEventListener("dragend", () => {
+                    card.classList.remove("dragging");
+                    draggedElement = null;
+                    refreshMoveButtons();
+                });
+                card.addEventListener("dragover", (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                });
+                card.addEventListener("drop", async (e) => {
+                    e.preventDefault();
+                    if (!draggedElement || draggedElement === card) return;
+                    container.insertBefore(draggedElement, card);
+                    refreshMoveButtons();
+                    await persistOrder();
+                });
+            });
+            refreshMoveButtons();
+        }
+    </script>
+
+</body>
+</html>

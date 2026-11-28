@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}{{ student.first_name }} {{ student.last_name }} — کانون رویش{% endblock %}
@@ -8,11 +9,13 @@
 /* =====================================================
    PAGE — STUDENT DETAIL
 ===================================================== */
+
 .student-detail-page {
     padding: 34px 0 70px;
 }
 
 /* ===================== TOP HEADER ===================== */
+
 .student-detail-top {
     display: flex;
     align-items: center;
@@ -51,10 +54,13 @@
     font-weight: 800;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
-    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    text-decoration: none;
+    transition: all 0.22s ease;
 }
 
-body.light .back-link { background: rgba(0, 0, 0, 0.03); }
+body.light .back-link {
+    background: rgba(0, 0, 0, 0.03);
+}
 
 .back-link:hover {
     color: var(--text);
@@ -64,6 +70,7 @@ body.light .back-link { background: rgba(0, 0, 0, 0.03); }
 }
 
 /* ===================== CARD ===================== */
+
 .d-card {
     position: relative;
     overflow: hidden;
@@ -83,6 +90,7 @@ body.light .back-link { background: rgba(0, 0, 0, 0.03); }
 }
 
 /* ===================== STUDENT HEADER ===================== */
+
 .student-header {
     display: flex;
     align-items: center;
@@ -110,7 +118,7 @@ body.light .back-link { background: rgba(0, 0, 0, 0.03); }
 }
 
 .student-name {
-    margin: 0 0 4px;
+    margin: 0 0 5px;
     color: var(--text);
     font-size: 1.4rem;
     font-weight: 900;
@@ -123,6 +131,7 @@ body.light .back-link { background: rgba(0, 0, 0, 0.03); }
 }
 
 /* ===================== INFO GRID ===================== */
+
 .info-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -136,10 +145,12 @@ body.light .back-link { background: rgba(0, 0, 0, 0.03); }
     border: 1px solid var(--border);
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.022);
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    transition: all 0.2s ease;
 }
 
-body.light .info-item { background: rgba(255, 255, 255, 0.6); }
+body.light .info-item {
+    background: rgba(255, 255, 255, 0.6);
+}
 
 .info-item:hover {
     transform: translateY(-1px);
@@ -166,6 +177,7 @@ body.light .info-item { background: rgba(255, 255, 255, 0.6); }
 }
 
 /* ===================== SECTION TITLE ===================== */
+
 .section-title {
     display: flex;
     align-items: center;
@@ -184,7 +196,84 @@ body.light .info-item { background: rgba(255, 255, 255, 0.6); }
     background: linear-gradient(180deg, var(--blue), var(--purple));
 }
 
+/* ===================== STUDENT STATUS NOTE ===================== */
+
+.student-note-card {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 24px 26px;
+    border: 1px solid rgba(78, 140, 255, 0.22);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.student-note-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--blue), var(--purple));
+}
+
+.student-note-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+}
+
+.student-note-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(78, 140, 255, 0.12);
+    border: 1px solid rgba(78, 140, 255, 0.20);
+    font-size: 19px;
+}
+
+.student-note-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 900;
+}
+
+.student-note-header p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.student-note-text {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(78, 140, 255, 0.035);
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.student-note-empty {
+    padding: 15px;
+    border: 1px dashed var(--border);
+    border-radius: 13px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
 /* ===================== SUMMARY ===================== */
+
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -202,7 +291,9 @@ body.light .info-item { background: rgba(255, 255, 255, 0.6); }
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-body.light .summary-box { background: rgba(255, 255, 255, 0.65); }
+body.light .summary-box {
+    background: rgba(255, 255, 255, 0.65);
+}
 
 .summary-box:hover {
     transform: translateY(-2px);
@@ -224,11 +315,20 @@ body.light .summary-box { background: rgba(255, 255, 255, 0.65); }
     font-variant-numeric: tabular-nums;
 }
 
-.summary-box.present { border-bottom: 2px solid rgba(53, 212, 154, 0.55); }
-.summary-box.absent  { border-bottom: 2px solid rgba(255, 102, 120, 0.55); }
-.summary-box.excused { border-bottom: 2px solid rgba(232, 202, 106, 0.55); }
+.summary-box.present {
+    border-bottom: 2px solid rgba(53, 212, 154, 0.55);
+}
+
+.summary-box.absent {
+    border-bottom: 2px solid rgba(255, 102, 120, 0.55);
+}
+
+.summary-box.excused {
+    border-bottom: 2px solid rgba(232, 202, 106, 0.55);
+}
 
 /* ===================== TABLE ===================== */
+
 .table-wrapper {
     overflow-x: auto;
     border: 1px solid var(--border);
@@ -241,7 +341,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 14px 13px;
     text-align: right;
     font-size: 12px;
@@ -254,22 +355,30 @@ th {
     font-weight: 900;
 }
 
-body.light th { background: rgba(0, 0, 0, 0.02); }
+body.light th {
+    background: rgba(0, 0, 0, 0.02);
+}
 
 td {
     color: var(--text-soft);
     background: rgba(255, 255, 255, 0.012);
 }
 
-body.light td { background: rgba(255, 255, 255, 0.5); }
+body.light td {
+    background: rgba(255, 255, 255, 0.5);
+}
 
-tbody tr { transition: background 0.18s ease; }
+tbody tr {
+    transition: background 0.18s ease;
+}
 
 tbody tr:hover td {
     background: rgba(78, 140, 255, 0.035);
 }
 
-tr:last-child td { border-bottom: none; }
+tr:last-child td {
+    border-bottom: none;
+}
 
 .type-name {
     color: var(--text);
@@ -277,6 +386,7 @@ tr:last-child td { border-bottom: none; }
 }
 
 /* ===================== STATUS BADGES ===================== */
+
 .status {
     display: inline-flex;
     align-items: center;
@@ -307,6 +417,7 @@ tr:last-child td { border-bottom: none; }
 }
 
 /* ===================== EMPTY ===================== */
+
 .empty {
     display: flex;
     flex-direction: column;
@@ -322,7 +433,9 @@ tr:last-child td { border-bottom: none; }
     font-size: 12px;
 }
 
-body.light .empty { background: rgba(255, 255, 255, 0.5); }
+body.light .empty {
+    background: rgba(255, 255, 255, 0.5);
+}
 
 .empty-icon {
     width: 62px;
@@ -342,13 +455,22 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
 }
 
 /* ===================== RESPONSIVE ===================== */
+
 @media (max-width: 850px) {
-    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
-    .student-detail-page { padding: 22px 0 55px; }
+
+    .student-detail-page {
+        padding: 22px 0 55px;
+    }
 
     .student-detail-top {
         flex-direction: column;
@@ -361,7 +483,9 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
         border-radius: 19px;
     }
 
-    .student-header { align-items: flex-start; }
+    .student-header {
+        align-items: flex-start;
+    }
 
     .avatar {
         width: 55px;
@@ -370,16 +494,43 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
         font-size: 24px;
     }
 
-    .student-name { font-size: 1.15rem; }
-    .student-grade { font-size: 11px; }
+    .student-name {
+        font-size: 1.15rem;
+    }
 
-    .info-grid { grid-template-columns: 1fr; }
-    .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .student-grade {
+        font-size: 11px;
+    }
 
-    .summary-box { min-height: 92px; padding: 14px; }
-    .summary-number { font-size: 24px; }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
 
-    .section-title { font-size: 0.95rem; }
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-box {
+        min-height: 92px;
+        padding: 14px;
+    }
+
+    .summary-number {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 0.95rem;
+    }
+
+    .student-note-card {
+        padding: 18px;
+    }
+
+    .student-note-text {
+        font-size: 12px;
+        padding: 13px;
+    }
 
     .table-wrapper {
         border: none;
@@ -391,7 +542,9 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
         display: block;
     }
 
-    .table-wrapper thead { display: none; }
+    .table-wrapper thead {
+        display: none;
+    }
 
     .table-wrapper tbody,
     .table-wrapper tr,
@@ -408,9 +561,13 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
         background: rgba(255, 255, 255, 0.02);
     }
 
-    body.light .table-wrapper tr { background: rgba(255, 255, 255, 0.65); }
+    body.light .table-wrapper tr {
+        background: rgba(255, 255, 255, 0.65);
+    }
 
-    .table-wrapper tr:last-child { margin-bottom: 0; }
+    .table-wrapper tr:last-child {
+        margin-bottom: 0;
+    }
 
     .table-wrapper td {
         display: flex;
@@ -430,40 +587,86 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
     }
 
     /* جدول گزارش تفکیکی */
-    .type-table td:nth-child(1)::before { content: "نوع برنامه"; }
-    .type-table td:nth-child(2)::before { content: "کل"; }
-    .type-table td:nth-child(3)::before { content: "حاضر"; }
-    .type-table td:nth-child(4)::before { content: "غایب"; }
-    .type-table td:nth-child(5)::before { content: "موجه"; }
+
+    .type-table td:nth-child(1)::before {
+        content: "نوع برنامه";
+    }
+
+    .type-table td:nth-child(2)::before {
+        content: "کل";
+    }
+
+    .type-table td:nth-child(3)::before {
+        content: "حاضر";
+    }
+
+    .type-table td:nth-child(4)::before {
+        content: "غایب";
+    }
+
+    .type-table td:nth-child(5)::before {
+        content: "موجه";
+    }
 
     /* جدول سابقه حضور */
-    .history-table td:nth-child(1)::before { content: "تاریخ"; }
-    .history-table td:nth-child(2)::before { content: "نوع برنامه"; }
-    .history-table td:nth-child(3)::before { content: "عنوان"; }
-    .history-table td:nth-child(4)::before { content: "وضعیت"; }
+
+    .history-table td:nth-child(1)::before {
+        content: "تاریخ";
+    }
+
+    .history-table td:nth-child(2)::before {
+        content: "نوع برنامه";
+    }
+
+    .history-table td:nth-child(3)::before {
+        content: "عنوان";
+    }
+
+    .history-table td:nth-child(4)::before {
+        content: "وضعیت";
+    }
 }
 
 @media (max-width: 380px) {
-    .d-card { padding: 16px; }
-    .student-name { font-size: 1.05rem; }
+
+    .d-card {
+        padding: 16px;
+    }
+
+    .student-name {
+        font-size: 1.05rem;
+    }
 
     .avatar {
         width: 50px;
         height: 50px;
     }
 
-    .summary-grid { gap: 7px; }
-    .summary-box { min-height: 84px; padding: 12px; }
-    .summary-number { font-size: 22px; }
+    .summary-grid {
+        gap: 7px;
+    }
+
+    .summary-box {
+        min-height: 84px;
+        padding: 12px;
+    }
+
+    .summary-number {
+        font-size: 22px;
+    }
 }
+
 </style>
 
 
 <div class="student-detail-page">
+
     <div class="container">
 
         <!-- ===================== TOP HEADER ===================== -->
+
         <div class="student-detail-top">
+
             <div>
                 <h1>جزئیات دانش‌آموز</h1>
                 <p>کانون فرهنگی تربیتی رویش</p>
@@ -472,97 +675,239 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
             <a href="{% url 'students:list' %}" class="back-link">
                 ← بازگشت
             </a>
+
         </div>
 
 
         <!-- ===================== STUDENT INFO ===================== -->
+
         <div class="d-card">
+
             <div class="student-header">
-                <div class="avatar">👨‍🎓</div>
+
+                <div class="avatar">
+                    👨‍🎓
+                </div>
+
                 <div>
+
                     <h2 class="student-name">
                         {{ student.first_name }} {{ student.last_name }}
                     </h2>
+
                     <div class="student-grade">
-                        پایه {{ student.grade }}
+
+                        {% if student.group %}
+                            گروه: {{ student.group.name }}
+                        {% else %}
+                            بدون گروه
+                        {% endif %}
+
                     </div>
+
                 </div>
+
             </div>
 
+
             <div class="info-grid">
+
                 <div class="info-item">
                     <div class="info-label">نام</div>
-                    <div class="info-value">{{ student.first_name }}</div>
+                    <div class="info-value">
+                        {{ student.first_name }}
+                    </div>
                 </div>
+
 
                 <div class="info-item">
                     <div class="info-label">نام خانوادگی</div>
-                    <div class="info-value">{{ student.last_name }}</div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-label">پایه</div>
-                    <div class="info-value">{{ student.grade }}</div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-label">شماره تماس</div>
                     <div class="info-value">
-                        {% if student.phone %}{{ student.phone }}{% else %}ثبت نشده{% endif %}
+                        {{ student.last_name }}
                     </div>
                 </div>
 
+
                 <div class="info-item">
-                    <div class="info-label">تماس والدین</div>
+                    <div class="info-label">گروه</div>
                     <div class="info-value">
-                        {% if student.parent_phone %}{{ student.parent_phone }}{% else %}ثبت نشده{% endif %}
+                        {% if student.group %}
+                            {{ student.group.name }}
+                        {% else %}
+                            بدون گروه
+                        {% endif %}
                     </div>
                 </div>
 
+
                 <div class="info-item">
-                    <div class="info-label">وضعیت</div>
+                    <div class="info-label">شماره تماس دانش‌آموز</div>
+                    <div class="info-value">
+                        {% if student.phone %}
+                            {{ student.phone }}
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </div>
+                </div>
+
+
+                <div class="info-item">
+                    <div class="info-label">شماره تماس والد اول</div>
+                    <div class="info-value">
+                        {% if student.parent_phone_1 %}
+                            {{ student.parent_phone_1 }}
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </div>
+                </div>
+
+
+                <div class="info-item">
+                    <div class="info-label">شماره تماس والد دوم</div>
+                    <div class="info-value">
+                        {% if student.parent_phone_2 %}
+                            {{ student.parent_phone_2 }}
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </div>
+                </div>
+
+
+                <div class="info-item">
+                    <div class="info-label">وضعیت عضویت</div>
+
                     <div class="info-value {% if not student.is_active %}inactive{% endif %}">
-                        {% if student.is_active %}فعال{% else %}غیرفعال{% endif %}
+                        {% if student.is_active %}
+                            فعال
+                        {% else %}
+                            غیرفعال
+                        {% endif %}
                     </div>
                 </div>
+
             </div>
+
         </div>
 
 
-        <!-- ===================== SUMMARY ===================== -->
+        <!-- ===================== STUDENT STATUS NOTE ===================== -->
+
+        <div class="student-note-card">
+
+            <div class="student-note-header">
+
+                <div class="student-note-icon">
+                    📝
+                </div>
+
+                <div>
+                    <h2>وضعیت و توضیحات دانش‌آموز</h2>
+                    <p>یادداشت ثبت‌شده درباره دانش‌آموز</p>
+                </div>
+
+            </div>
+
+
+            {% if student.status_note %}
+
+                <div class="student-note-text">
+                    {{ student.status_note|linebreaksbr }}
+                </div>
+
+            {% else %}
+
+                <div class="student-note-empty">
+                    هنوز توضیحاتی برای این دانش‌آموز ثبت نشده است.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ===================== ATTENDANCE SUMMARY ===================== -->
+
         <div class="d-card">
-            <h2 class="section-title">خلاصه حضور و غیاب</h2>
+
+            <h2 class="section-title">
+                خلاصه حضور و غیاب
+            </h2>
+
 
             <div class="summary-grid">
+
                 <div class="summary-box">
-                    <div class="summary-title">کل ثبت‌ها</div>
-                    <div class="summary-number">{{ summary.total }}</div>
+
+                    <div class="summary-title">
+                        کل ثبت‌ها
+                    </div>
+
+                    <div class="summary-number">
+                        {{ summary.total|default:0 }}
+                    </div>
+
                 </div>
+
 
                 <div class="summary-box present">
-                    <div class="summary-title">حاضر</div>
-                    <div class="summary-number">{{ summary.present }}</div>
+
+                    <div class="summary-title">
+                        حاضر
+                    </div>
+
+                    <div class="summary-number">
+                        {{ summary.present|default:0 }}
+                    </div>
+
                 </div>
+
 
                 <div class="summary-box absent">
-                    <div class="summary-title">غایب</div>
-                    <div class="summary-number">{{ summary.absent }}</div>
+
+                    <div class="summary-title">
+                        غایب
+                    </div>
+
+                    <div class="summary-number">
+                        {{ summary.absent|default:0 }}
+                    </div>
+
                 </div>
 
+
                 <div class="summary-box excused">
-                    <div class="summary-title">موجه</div>
-                    <div class="summary-number">{{ summary.excused }}</div>
+
+                    <div class="summary-title">
+                        موجه
+                    </div>
+
+                    <div class="summary-number">
+                        {{ summary.excused|default:0 }}
+                    </div>
+
                 </div>
+
             </div>
+
         </div>
 
 
         <!-- ===================== TYPE SUMMARY ===================== -->
+
         <div class="d-card">
-            <h2 class="section-title">گزارش تفکیکی</h2>
+
+            <h2 class="section-title">
+                گزارش تفکیکی حضور و غیاب
+            </h2>
+
 
             <div class="table-wrapper">
+
                 <table class="type-table">
+
                     <thead>
                         <tr>
                             <th>نوع برنامه</th>
@@ -572,43 +917,60 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
                             <th>موجه</th>
                         </tr>
                     </thead>
+
+
                     <tbody>
+
                         <tr>
                             <td class="type-name">🕌 هیئت</td>
-                            <td>{{ type_summary.heyat.total }}</td>
-                            <td>{{ type_summary.heyat.present }}</td>
-                            <td>{{ type_summary.heyat.absent }}</td>
-                            <td>{{ type_summary.heyat.excused }}</td>
+                            <td>{{ type_summary.heyat.total|default:0 }}</td>
+                            <td>{{ type_summary.heyat.present|default:0 }}</td>
+                            <td>{{ type_summary.heyat.absent|default:0 }}</td>
+                            <td>{{ type_summary.heyat.excused|default:0 }}</td>
                         </tr>
+
 
                         <tr>
                             <td class="type-name">📚 کلاس هفتگی</td>
-                            <td>{{ type_summary.weekly_class.total }}</td>
-                            <td>{{ type_summary.weekly_class.present }}</td>
-                            <td>{{ type_summary.weekly_class.absent }}</td>
-                            <td>{{ type_summary.weekly_class.excused }}</td>
+                            <td>{{ type_summary.weekly_class.total|default:0 }}</td>
+                            <td>{{ type_summary.weekly_class.present|default:0 }}</td>
+                            <td>{{ type_summary.weekly_class.absent|default:0 }}</td>
+                            <td>{{ type_summary.weekly_class.excused|default:0 }}</td>
                         </tr>
+
 
                         <tr>
                             <td class="type-name">🤝 قرار</td>
-                            <td>{{ type_summary.meeting.total }}</td>
-                            <td>{{ type_summary.meeting.present }}</td>
-                            <td>{{ type_summary.meeting.absent }}</td>
-                            <td>{{ type_summary.meeting.excused }}</td>
+                            <td>{{ type_summary.meeting.total|default:0 }}</td>
+                            <td>{{ type_summary.meeting.present|default:0 }}</td>
+                            <td>{{ type_summary.meeting.absent|default:0 }}</td>
+                            <td>{{ type_summary.meeting.excused|default:0 }}</td>
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </div>
 
 
         <!-- ===================== ATTENDANCE HISTORY ===================== -->
+
         <div class="d-card">
-            <h2 class="section-title">سابقه کامل حضور و غیاب</h2>
+
+            <h2 class="section-title">
+                سابقه کامل حضور و غیاب
+            </h2>
+
 
             {% if attendances %}
+
                 <div class="table-wrapper">
+
                     <table class="history-table">
+
                         <thead>
                             <tr>
                                 <th>تاریخ</th>
@@ -617,11 +979,24 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
                                 <th>وضعیت</th>
                             </tr>
                         </thead>
+
+
                         <tbody>
+
                             {% for attendance in attendances %}
+
                                 <tr>
-                                    <td>{{ attendance.date }}</td>
-                                    <td>{{ attendance.get_attendance_type_display }}</td>
+
+                                    <td>
+                                        {{ attendance.date }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ attendance.get_attendance_type_display }}
+                                    </td>
+
+
                                     <td>
                                         {% if attendance.title %}
                                             {{ attendance.title }}
@@ -629,29 +1004,60 @@ body.light .empty { background: rgba(255, 255, 255, 0.5); }
                                             بدون عنوان
                                         {% endif %}
                                     </td>
+
+
                                     <td>
+
                                         {% if attendance.status == "present" %}
-                                            <span class="status present-status">حاضر</span>
+
+                                            <span class="status present-status">
+                                                حاضر
+                                            </span>
+
                                         {% elif attendance.status == "absent" %}
-                                            <span class="status absent-status">غایب</span>
+
+                                            <span class="status absent-status">
+                                                غایب
+                                            </span>
+
                                         {% elif attendance.status == "excused" %}
-                                            <span class="status excused-status">موجه</span>
+
+                                            <span class="status excused-status">
+                                                موجه
+                                            </span>
+
                                         {% endif %}
+
                                     </td>
+
                                 </tr>
+
                             {% endfor %}
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             {% else %}
+
                 <div class="empty">
-                    <div class="empty-icon">📋</div>
+
+                    <div class="empty-icon">
+                        📋
+                    </div>
+
                     هنوز هیچ سابقه‌ای ثبت نشده است.
+
                 </div>
+
             {% endif %}
+
         </div>
 
     </div>
+
 </div>
 
 {% endblock %}

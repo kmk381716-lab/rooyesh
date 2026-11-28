@@ -72,4 +72,28 @@ urlpatterns = [
         views.all_students,
         name="all_students"
     ),
+
+    path(
+        "counseling/create/",
+        views.counseling_session_create,
+        name="counseling_session_create"
+    ),
+    path(
+        "counseling/",
+        views.counseling_session_list,
+        name="counseling_session_list"
+    ),
+
+    path(
+        "counseling/create/",
+        views.counseling_session_create,
+        name="counseling_session_create"
+    ),
+
+    path(
+        "counseling/<int:session_id>/",
+        views.counseling_session_detail,
+        name="counseling_session_detail"
+    ),
+
 ]

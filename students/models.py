@@ -75,6 +75,12 @@ class Student(models.Model):
         verbose_name="شماره تماس والد دوم"
     )
 
+    status_note = models.TextField(
+        blank=True,
+        default="",
+        verbose_name="وضعیت و توضیحات دانش‌آموز"
+    )
+
     is_active = models.BooleanField(
         default=True,
         verbose_name="فعال"
@@ -169,3 +175,48 @@ class Attendance(models.Model):
             f"{self.get_attendance_type_display()} - "
             f"{self.date}"
         )
+
+
+
+
+
+class CounselingSession(models.Model):
+
+    student = models.ForeignKey(
+        Student,
+        on_delete=models.CASCADE,
+        related_name="counseling_sessions",
+        verbose_name="دانش‌آموز"
+    )
+
+    date = models.DateField(
+        verbose_name="تاریخ جلسه"
+    )
+
+    summary = models.TextField(
+        verbose_name="خلاصه جلسه"
+    )
+
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_counseling_sessions",
+        verbose_name="ثبت‌کننده"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="تاریخ ثبت"
+    )
+
+    class Meta:
+        verbose_name = "جلسه مشاوره"
+        verbose_name_plural = "جلسات مشاوره"
+        ordering = ["-date", "-created_at"]
+
+    def __str__(self):
+        return f"جلسه مشاوره {self.student} - {self.date}"
+
+

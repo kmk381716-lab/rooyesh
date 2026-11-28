@@ -1,16 +1,28 @@
 
 from datetime import datetime
-
+from django.core.paginator import Paginator
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
 from django.db import transaction
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-
+from django.db.models import Count, Prefetch, Q
 from .forms import StudentCreateForm, StudentGroupForm
 from .models import Attendance, Student, StudentGroup
 
+
+from .forms import (
+    StudentCreateForm,
+    StudentGroupForm,
+    CounselingSessionForm,
+)
+from .models import (
+    Attendance,
+    Student,
+    StudentGroup,
+    CounselingSession,
+)
 
 # --------------------------------------------------
 # بررسی دسترسی
@@ -506,20 +518,128 @@ def group_toggle(request, group_id):
     lambda user: user.is_authenticated and user.is_superuser,
     login_url="/coaches/login/"
 )
+# --------------------------------------------------
+# محاسبه آمار هر دانش‌آموز
+# --------------------------------------------------
+
+def set_student_summary(student):
+
+    # تعداد جلسات مشاوره
+    student.counseling_count = len(
+        student.counseling_sessions.all()
+    )
+
+    # تعداد غیبت‌ها
+    attendances = student.attendances.all()
+
+    student.absence_count = sum(
+        1 for attendance in attendances
+        if attendance.status == "absent"
+    )
+
+    # محاسبه بدهی باقی‌مانده
+    total_debt = 0
+
+    for charge in student.charges.all():
+
+        paid_amount = sum(
+            payment.amount
+            for payment in charge.payments.all()
+        )
+
+        remaining = max(
+            charge.amount - paid_amount,
+            0
+        )
+
+        total_debt += remaining
+
+    student.total_debt = total_debt
+
+
+# --------------------------------------------------
+# مشاهده همه دانش‌آموزان
+# --------------------------------------------------
+
+# --------------------------------------------------
+# محاسبه آمار هر دانش‌آموز
+# --------------------------------------------------
+
+def set_student_summary(student):
+
+    # تعداد جلسات مشاوره
+    student.counseling_count = len(
+        student.counseling_sessions.all()
+    )
+
+    # تعداد غیبت‌ها
+    student.absence_count = sum(
+        1
+        for attendance in student.attendances.all()
+        if attendance.status == "absent"
+    )
+
+    # محاسبه بدهی باقی‌مانده
+    total_debt = 0
+
+    for charge in student.charges.all():
+
+        paid_amount = sum(
+            payment.amount
+            for payment in charge.payments.all()
+        )
+
+        remaining = max(
+            charge.amount - paid_amount,
+            0
+        )
+
+        total_debt += remaining
+
+    student.total_debt = total_debt
+
+
+# --------------------------------------------------
+# مشاهده همه دانش‌آموزان
+# --------------------------------------------------
+
+@user_passes_test(
+    lambda user: user.is_authenticated and user.is_superuser,
+    login_url="/coaches/login/"
+)
 def all_students(request):
 
+    student_queryset = Student.objects.select_related(
+        "coach"
+    ).prefetch_related(
+        "counseling_sessions",
+        "attendances",
+        "charges__payments",
+    )
+
     groups = StudentGroup.objects.prefetch_related(
-        "students__coach"
+        Prefetch(
+            "students",
+            queryset=student_queryset
+        )
     ).all()
 
-    ungrouped_students = Student.objects.filter(
+    ungrouped_students = student_queryset.filter(
         group__isnull=True
-    ).select_related(
-        "coach"
     ).order_by(
         "first_name",
         "last_name"
     )
+
+    # محاسبه آمار دانش‌آموزان گروه‌ها
+    for group in groups:
+
+        for student in group.students.all():
+            set_student_summary(student)
+
+    # محاسبه آمار دانش‌آموزان بدون گروه
+    for student in ungrouped_students:
+        set_student_summary(student)
 
     return render(
         request,
@@ -527,5 +647,145 @@ def all_students(request):
         {
             "groups": groups,
             "ungrouped_students": ungrouped_students,
+        }
+    )
+# --------------------------------------------------
+# ثبت جلسه مشاوره
+# --------------------------------------------------
+
+# --------------------------------------------------
+# ثبت جلسه مشاوره
+# --------------------------------------------------
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def counseling_session_create(request):
+
+    if request.method == "POST":
+
+        form = CounselingSessionForm(
+            request.POST,
+            user=request.user
+        )
+
+        if form.is_valid():
+
+            session = form.save(commit=False)
+            session.created_by = request.user
+            session.save()
+
+            messages.success(
+                request,
+                "جلسه مشاوره با موفقیت ثبت شد."
+            )
+
+            return redirect(
+                "students:counseling_session_detail",
+                session_id=session.id
+            )
+
+    else:
+
+        form = CounselingSessionForm(
+            user=request.user,
+            initial={
+                "date": timezone.localdate()
+            }
+        )
+
+    return render(
+        request,
+        "students/counseling_session_create.html",
+        {
+            "form": form,
+        }
+    )
+
+
+# --------------------------------------------------
+# آرشیو و جست‌وجوی جلسات مشاوره
+# --------------------------------------------------
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def counseling_session_list(request):
+
+    students = get_coach_students(request.user)
+
+    sessions = CounselingSession.objects.filter(
+        student__in=students
+    ).select_related(
+        "student",
+        "student__group",
+        "created_by"
+    ).order_by(
+        "-date",
+        "-created_at"
+    )
+
+    query = request.GET.get("q", "").strip()
+
+    if query:
+
+        for term in query.split():
+
+            sessions = sessions.filter(
+                Q(student__first_name__icontains=term)
+                | Q(student__last_name__icontains=term)
+                | Q(summary__icontains=term)
+                | Q(student__group__name__icontains=term)
+            )
+
+    total_sessions = sessions.count()
+
+    paginator = Paginator(sessions, 12)
+
+    page_obj = paginator.get_page(
+        request.GET.get("page")
+    )
+
+    return render(
+        request,
+        "students/counseling_session_list.html",
+        {
+            "page_obj": page_obj,
+            "query": query,
+            "total_sessions": total_sessions,
+        }
+    )
+
+
+# --------------------------------------------------
+# مشاهده جزئیات جلسه مشاوره
+# --------------------------------------------------
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def counseling_session_detail(request, session_id):
+
+    sessions = CounselingSession.objects.filter(
+        student__in=get_coach_students(request.user)
+    ).select_related(
+        "student",
+        "student__group",
+        "created_by"
+    )
+
+    session = get_object_or_404(
+        sessions,
+        id=session_id
+    )
+
+    return render(
+        request,
+        "students/counseling_session_detail.html",
+        {
+            "session": session,
         }
     )
