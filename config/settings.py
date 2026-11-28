@@ -227,11 +227,11 @@ ASGI_APPLICATION = "config.asgi.application"
 # DATABASE
 # =========================================================
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 if DATABASE_URL:
 
-    # Production PostgreSQL
+    # PostgreSQL when connected to Sakoo Cloud
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
@@ -240,23 +240,15 @@ if DATABASE_URL:
         )
     }
 
-elif DEBUG:
+else:
 
-    # Local development SQLite
+    # SQLite fallback when PostgreSQL is not connected
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
-else:
-
-    # Prevent accidental production deployment with SQLite
-    raise ImproperlyConfigured(
-        "DATABASE_URL is not set. "
-        "Create and link a PostgreSQL database before deployment."
-    )
 
 
 # =========================================================
