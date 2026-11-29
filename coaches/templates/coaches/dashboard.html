@@ -2552,7 +2552,7 @@
 
 
                 <!-- Finance -->
-
+            {% if user.is_superuser %}
                 <a
                     href="{% url 'finance:charge_create' %}"
                     class="menu-item"
@@ -2567,7 +2567,7 @@
                     </span>
 
                 </a>
-
+            {% endif %}
 
                 <!-- Membership Fee -->
 
@@ -3012,6 +3012,7 @@
 
 
                     <!-- Finance -->
+                {% if user.is_superuser %}
 
                     <a
                         href="{% url 'finance:charge_create' %}"
@@ -3033,6 +3034,7 @@
 
                     </a>
 
+                {% endif %}
 
                     <!-- Membership Fee -->
 

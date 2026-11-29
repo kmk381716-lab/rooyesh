@@ -10,7 +10,9 @@ from django.utils import timezone
 from django.db.models import Count, Prefetch, Q
 from .forms import StudentCreateForm, StudentGroupForm
 from .models import Attendance, Student, StudentGroup
-
+from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test
+from django.shortcuts import get_object_or_404, redirect
 
 from .forms import (
     StudentCreateForm,
@@ -788,4 +790,47 @@ def counseling_session_detail(request, session_id):
         {
             "session": session,
         }
+    )
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def student_note_update(request, student_id):
+
+    if request.method != "POST":
+        return redirect(
+            "students:detail",
+            student_id=student_id
+        )
+
+    if request.user.is_superuser:
+        student = get_object_or_404(
+            Student,
+            id=student_id
+        )
+    else:
+        student = get_object_or_404(
+            Student,
+            id=student_id,
+            coach=request.user
+        )
+
+    student.status_note = request.POST.get(
+        "status_note",
+        ""
+    ).strip()
+
+    student.save(
+        update_fields=["status_note"]
+    )
+
+    messages.success(
+        request,
+        "توضیحات دانش‌آموز با موفقیت ذخیره شد."
+    )
+
+    return redirect(
+        "students:detail",
+        student_id=student.id
     )

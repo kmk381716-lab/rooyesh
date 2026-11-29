@@ -1,7 +1,10 @@
+
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth.models import Group, User
 from django.shortcuts import get_object_or_404, redirect, render
+from django.db import IntegrityError, transaction
+from django.contrib import messages
 
 from home.models import SiteStat
 
@@ -12,20 +15,16 @@ from .forms import (
 
 
 def can_access_coaches(user):
-
     return (
         user.is_authenticated
         and (
             user.is_superuser
-            or user.groups.filter(
-                name="مربیان"
-            ).exists()
+            or user.groups.filter(name="مربیان").exists()
         )
     )
 
 
 def is_manager(user):
-
     return (
         user.is_authenticated
         and user.is_superuser
@@ -35,20 +34,12 @@ def is_manager(user):
 def coach_login(request):
 
     if can_access_coaches(request.user):
-
-        return redirect(
-            "coaches:dashboard"
-        )
+        return redirect("coaches:dashboard")
 
     if request.method == "POST":
 
-        username = request.POST.get(
-            "username"
-        )
-
-        password = request.POST.get(
-            "password"
-        )
+        username = request.POST.get("username")
+        password = request.POST.get("password")
 
         user = authenticate(
             request,
@@ -57,45 +48,31 @@ def coach_login(request):
         )
 
         if user is None:
-
             return render(
                 request,
                 "coaches/login.html",
                 {
-                    "error":
-                        "نام کاربری یا رمز عبور اشتباه است."
+                    "error": "نام کاربری یا رمز عبور اشتباه است."
                 }
             )
 
         if not (
             user.is_superuser
-            or user.groups.filter(
-                name="مربیان"
-            ).exists()
+            or user.groups.filter(name="مربیان").exists()
         ):
-
             return render(
                 request,
                 "coaches/login.html",
                 {
-                    "error":
-                        "این حساب اجازه ورود به پنل مربیان را ندارد."
+                    "error": "این حساب اجازه ورود به پنل مربیان را ندارد."
                 }
             )
 
-        login(
-            request,
-            user
-        )
+        login(request, user)
 
-        return redirect(
-            "coaches:dashboard"
-        )
+        return redirect("coaches:dashboard")
 
-    return render(
-        request,
-        "coaches/login.html"
-    )
+    return render(request, "coaches/login.html")
 
 
 @user_passes_test(
@@ -140,30 +117,40 @@ def coach_create(request):
 
     if request.method == "POST":
 
-        form = CoachCreateForm(
-            request.POST
-        )
+        form = CoachCreateForm(request.POST)
 
         if form.is_valid():
 
-            coach = form.save()
+            try:
+                with transaction.atomic():
 
-            coaches_group, created = (
-                Group.objects.get_or_create(
-                    name="مربیان"
+                    coach = form.save()
+
+                    coaches_group, created = (
+                        Group.objects.get_or_create(
+                            name="مربیان"
+                        )
+                    )
+
+                    coach.groups.add(coaches_group)
+
+                messages.success(
+                    request,
+                    "مربی جدید با موفقیت ثبت شد."
                 )
-            )
 
-            coach.groups.add(
-                coaches_group
-            )
+                return redirect(
+                    "coaches:coach_management"
+                )
 
-            return redirect(
-                "coaches:coach_management"
-            )
+            except IntegrityError:
+
+                form.add_error(
+                    "username",
+                    "این نام کاربری قبلاً ثبت شده است."
+                )
 
     else:
-
         form = CoachCreateForm()
 
     return render(
@@ -182,10 +169,7 @@ def coach_create(request):
 def coach_delete(request, user_id):
 
     if request.method != "POST":
-
-        return redirect(
-            "coaches:coach_management"
-        )
+        return redirect("coaches:coach_management")
 
     coach = get_object_or_404(
         User,
@@ -194,40 +178,32 @@ def coach_delete(request, user_id):
 
     # مدیر اصلی حذف نمی‌شود
     if coach.is_superuser:
-
-        return redirect(
-            "coaches:coach_management"
-        )
+        return redirect("coaches:coach_management")
 
     # فقط اعضای گروه مربیان قابل حذف هستند
-    if not coach.groups.filter(
-        name="مربیان"
-    ).exists():
-
-        return redirect(
-            "coaches:coach_management"
-        )
+    if not coach.groups.filter(name="مربیان").exists():
+        return redirect("coaches:coach_management")
 
     coach.delete()
 
-    return redirect(
-        "coaches:coach_management"
+    messages.success(
+        request,
+        "مربی با موفقیت حذف شد."
     )
+
+    return redirect("coaches:coach_management")
 
 
 def coach_logout(request):
 
     logout(request)
 
-    return redirect(
-        "coaches:login"
-    )
+    return redirect("coaches:login")
 
 
 # =========================================================
 # SITE STATS
 # =========================================================
-
 
 @user_passes_test(
     is_manager,
@@ -235,9 +211,7 @@ def coach_logout(request):
 )
 def site_stats(request):
 
-    stats = SiteStat.objects.all().order_by(
-        "order"
-    )
+    stats = SiteStat.objects.all().order_by("order")
 
     return render(
         request,
@@ -256,20 +230,20 @@ def site_stat_create(request):
 
     if request.method == "POST":
 
-        form = SiteStatForm(
-            request.POST
-        )
+        form = SiteStatForm(request.POST)
 
         if form.is_valid():
 
             form.save()
 
-            return redirect(
-                "coaches:site_stats"
+            messages.success(
+                request,
+                "آمار جدید با موفقیت ثبت شد."
             )
 
-    else:
+            return redirect("coaches:site_stats")
 
+    else:
         form = SiteStatForm()
 
     return render(
@@ -304,15 +278,15 @@ def site_stat_edit(request, stat_id):
 
             form.save()
 
-            return redirect(
-                "coaches:site_stats"
+            messages.success(
+                request,
+                "آمار با موفقیت ویرایش شد."
             )
 
-    else:
+            return redirect("coaches:site_stats")
 
-        form = SiteStatForm(
-            instance=stat
-        )
+    else:
+        form = SiteStatForm(instance=stat)
 
     return render(
         request,
@@ -331,10 +305,7 @@ def site_stat_edit(request, stat_id):
 def site_stat_delete(request, stat_id):
 
     if request.method != "POST":
-
-        return redirect(
-            "coaches:site_stats"
-        )
+        return redirect("coaches:site_stats")
 
     stat = get_object_or_404(
         SiteStat,
@@ -343,6 +314,9 @@ def site_stat_delete(request, stat_id):
 
     stat.delete()
 
-    return redirect(
-        "coaches:site_stats"
+    messages.success(
+        request,
+        "آمار با موفقیت حذف شد."
     )
+
+    return redirect("coaches:site_stats")

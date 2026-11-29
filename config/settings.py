@@ -1,7 +1,6 @@
-
 """
 Django settings for config project.
-Prepared for local development and Sakoo Cloud deployment.
+Local development and Sakoo Cloud deployment.
 """
 
 import os
@@ -9,18 +8,11 @@ from pathlib import Path
 
 import dj_database_url
 
-from django.core.exceptions import ImproperlyConfigured
-
-
-# =========================================================
-# BASE DIRECTORY
-# =========================================================
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # =========================================================
-# ENVIRONMENT HELPERS
+# ENVIRONMENT
 # =========================================================
 
 def env_bool(name, default=False):
@@ -44,86 +36,55 @@ def env_list(name):
 # SECURITY
 # =========================================================
 
-DEBUG = env_bool("DEBUG", default=False)
+DEBUG = env_bool("DEBUG", default=True)
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
-
-if not SECRET_KEY:
-
-    if DEBUG:
-        SECRET_KEY = "django-insecure-local-development-only"
-
-    else:
-        raise ImproperlyConfigured(
-            "SECRET_KEY environment variable is not set."
-        )
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-insecure-rooyesh-local-development-key"
+)
 
 
 # =========================================================
 # ALLOWED HOSTS
 # =========================================================
 
-DEFAULT_ALLOWED_HOSTS = [
+ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "0.0.0.0",
 
-    # دامنه اصلی کانون
     "kanoonrooyesh.ir",
     "www.kanoonrooyesh.ir",
 
-    # دامنه سکو کلود
     "rooyesh.sakooapps.ir",
-
-    # دامنه‌های عمومی سکو
     ".sakooapps.ir",
     ".sakoocloud.run",
-
-    # دامنه قدیمی Render
     "rooyesh.onrender.com",
 ]
 
-ALLOWED_HOSTS = list(dict.fromkeys(
-    DEFAULT_ALLOWED_HOSTS + env_list("ALLOWED_HOSTS")
-))
-
-
-# در صورت استفاده از Render
-RENDER_EXTERNAL_HOSTNAME = os.environ.get(
-    "RENDER_EXTERNAL_HOSTNAME"
-)
-
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+ALLOWED_HOSTS += env_list("ALLOWED_HOSTS")
 
 
 # =========================================================
-# CSRF TRUSTED ORIGINS
+# CSRF
 # =========================================================
 
-DEFAULT_CSRF_TRUSTED_ORIGINS = [
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost",
+    "http://127.0.0.1",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+
     "https://kanoonrooyesh.ir",
     "https://www.kanoonrooyesh.ir",
 
-    # دامنه سکو کلود
     "https://rooyesh.sakooapps.ir",
     "https://*.sakooapps.ir",
     "https://*.sakoocloud.run",
-
-    # دامنه قدیمی Render
     "https://rooyesh.onrender.com",
 ]
 
-CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
-    DEFAULT_CSRF_TRUSTED_ORIGINS
-    + env_list("CSRF_TRUSTED_ORIGINS")
-))
-
-
-if RENDER_EXTERNAL_HOSTNAME:
-
-    CSRF_TRUSTED_ORIGINS.append(
-        f"https://{RENDER_EXTERNAL_HOSTNAME}"
-    )
+CSRF_TRUSTED_ORIGINS += env_list("CSRF_TRUSTED_ORIGINS")
 
 
 # =========================================================
@@ -131,21 +92,18 @@ if RENDER_EXTERNAL_HOSTNAME:
 # =========================================================
 
 if not DEBUG:
-
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https",
     )
 
     SESSION_COOKIE_SECURE = True
-
     CSRF_COOKIE_SECURE = True
-
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
 
 # =========================================================
-# APPLICATION DEFINITION
+# APPLICATIONS
 # =========================================================
 
 INSTALLED_APPS = [
@@ -156,7 +114,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Main applications
     "home",
     "formbuilder.apps.FormbuilderConfig",
     "coaches",
@@ -171,8 +128,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-
-    # Static files
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -198,9 +153,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-
         "DIRS": [],
-
         "APP_DIRS": True,
 
         "OPTIONS": {
@@ -219,7 +172,6 @@ TEMPLATES = [
 # =========================================================
 
 WSGI_APPLICATION = "config.wsgi.application"
-
 ASGI_APPLICATION = "config.asgi.application"
 
 
@@ -230,8 +182,6 @@ ASGI_APPLICATION = "config.asgi.application"
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 if DATABASE_URL:
-
-    # PostgreSQL when connected to Sakoo Cloud
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
@@ -241,8 +191,6 @@ if DATABASE_URL:
     }
 
 else:
-
-    # SQLite fallback when PostgreSQL is not connected
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -262,21 +210,18 @@ AUTH_PASSWORD_VALIDATORS = [
             "UserAttributeSimilarityValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "CommonPasswordValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
@@ -295,7 +240,6 @@ LANGUAGE_CODE = "fa"
 TIME_ZONE = "Asia/Tehran"
 
 USE_I18N = True
-
 USE_TZ = True
 
 
@@ -327,17 +271,13 @@ MEDIA_ROOT = Path(
 # =========================================================
 
 STORAGES = {
-
-    # Uploaded files
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
 
-    # Static files
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
-
 }
 
 
