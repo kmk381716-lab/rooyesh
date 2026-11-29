@@ -30,13 +30,25 @@ def home(request):
 
     site_settings = SiteSettings.objects.first()
 
+    context = {
+        "blocks": blocks,
+        "trips": trips,
+        "stats": stats,
+        "site_settings": site_settings,
+
+        "registration_url": (
+            getattr(site_settings, "registration_url", "")
+            if site_settings else ""
+        ),
+
+        "community_url": (
+            getattr(site_settings, "community_url", "")
+            if site_settings else ""
+        ),
+    }
+
     return render(
         request,
         "home/home.html",
-        {
-            "blocks": blocks,
-            "trips": trips,
-            "stats": stats,
-            "site_settings": site_settings,
-        }
+        context
     )
