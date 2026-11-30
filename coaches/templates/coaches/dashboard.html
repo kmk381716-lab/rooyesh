@@ -2506,6 +2506,23 @@
 
                 </a>
 
+                <!-- ثبت  -->
+
+                <a
+                    href="{% url 'students:counseling_session_list' %}"
+                    class="menu-item"
+                >
+
+                    <span class="menu-icon">
+                        🖊️
+                    </span>
+
+                    <span>
+                       ثبت جلسه مشاوره
+                    </span>
+
+                </a>
+
 
                 <!-- All Students -->
 
@@ -2563,7 +2580,7 @@
                     </span>
 
                     <span>
-                        امور مالی
+                        ثبت بدهی
                     </span>
 
                 </a>
@@ -2646,7 +2663,11 @@
 
                     </a>
 
+
+
                 {% endif %}
+
+
 
 
             </nav>
@@ -2937,6 +2958,25 @@
                     <!-- My Students -->
 
                     <a
+                        href="{% url 'students:counseling_session_list' %}"
+                        class="card"
+                    >
+
+                        <div class="card-icon">
+                            🖊️
+                        </div>
+
+                        <h3>
+                            مشاوره
+                        </h3>
+
+                        <p>
+                            ثبت جلسه مشاوره فردی برای دانش اموز های خود.
+                        </p>
+
+                    </a>
+
+                    <a
                         href="{% url 'students:list' %}"
                         class="card"
                     >
@@ -3024,7 +3064,7 @@
                         </div>
 
                         <h3>
-                            امور مالی
+                            ثبت بدهی
                         </h3>
 
                         <p>

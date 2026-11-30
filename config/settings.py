@@ -1,20 +1,15 @@
 
 """
-Django settings for config project.
-Prepared for local development and Sakoo Cloud deployment.
+Django settings for Rooyesh project.
+Local development and SakooCloud production configuration.
 """
 
 import os
 from pathlib import Path
 
 import dj_database_url
-
 from django.core.exceptions import ImproperlyConfigured
 
-
-# =========================================================
-# BASE DIRECTORY
-# =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -24,128 +19,54 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =========================================================
 
 def env_bool(name, default=False):
-    value = os.environ.get(name)
-
-    if value is None:
-        return default
-
-    return value.strip().lower() in ("true", "1", "yes", "on")
-
-
-def env_list(name):
-    return [
-        item.strip()
-        for item in os.environ.get(name, "").split(",")
-        if item.strip()
-    ]
+    return os.environ.get(str(name), str(default)).strip().lower() in {
+        "1", "true", "yes", "on"
+    }
 
 
 # =========================================================
 # SECURITY
 # =========================================================
 
-DEBUG = env_bool("DEBUG", default=False)
+DEBUG = env_bool("DEBUG", False)
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
 
 if not SECRET_KEY:
-
     if DEBUG:
-        SECRET_KEY = "django-insecure-local-development-only"
-
+        SECRET_KEY = "django-insecure-local-development-only-key"
     else:
         raise ImproperlyConfigured(
-            "SECRET_KEY environment variable is not set."
+            "SECRET_KEY must be configured in environment variables."
         )
 
 
-# =========================================================
-# ALLOWED HOSTS
-# =========================================================
-
-DEFAULT_ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-
-    # دامنه اصلی کانون
-    "kanoonrooyesh.ir",
-    "www.kanoonrooyesh.ir",
-
-    # دامنه سکو کلود
-    "rooyesh.sakooapps.ir",
-
-    # دامنه‌های عمومی سکو
-    ".sakooapps.ir",
-    ".sakoocloud.run",
-
-    # دامنه قدیمی Render
-    "rooyesh.onrender.com",
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1,.sakoocloud.run,.sakooapps.ir"
+    ).split(",")
+    if host.strip()
 ]
 
-ALLOWED_HOSTS = list(dict.fromkeys(
-    DEFAULT_ALLOWED_HOSTS + env_list("ALLOWED_HOSTS")
-))
 
-
-# در صورت استفاده از Render
-RENDER_EXTERNAL_HOSTNAME = os.environ.get(
-    "RENDER_EXTERNAL_HOSTNAME"
-)
-
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-
-
-# =========================================================
-# CSRF TRUSTED ORIGINS
-# =========================================================
-
-DEFAULT_CSRF_TRUSTED_ORIGINS = [
-    "https://kanoonrooyesh.ir",
-    "https://www.kanoonrooyesh.ir",
-
-    # دامنه سکو کلود
-    "https://rooyesh.sakooapps.ir",
-    "https://*.sakooapps.ir",
-    "https://*.sakoocloud.run",
-
-    # دامنه قدیمی Render
-    "https://rooyesh.onrender.com",
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://*.sakoocloud.run,https://*.sakooapps.ir"
+    ).split(",")
+    if origin.strip()
 ]
 
-CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
-    DEFAULT_CSRF_TRUSTED_ORIGINS
-    + env_list("CSRF_TRUSTED_ORIGINS")
-))
 
-
-if RENDER_EXTERNAL_HOSTNAME:
-
-    CSRF_TRUSTED_ORIGINS.append(
-        f"https://{RENDER_EXTERNAL_HOSTNAME}"
-    )
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # =========================================================
-# PRODUCTION SECURITY
-# =========================================================
-
-if not DEBUG:
-
-    SECURE_PROXY_SSL_HEADER = (
-        "HTTP_X_FORWARDED_PROTO",
-        "https",
-    )
-
-    SESSION_COOKIE_SECURE = True
-
-    CSRF_COOKIE_SECURE = True
-
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-
-
-# =========================================================
-# APPLICATION DEFINITION
+# APPLICATIONS
 # =========================================================
 
 INSTALLED_APPS = [
@@ -198,11 +119,8 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-
         "DIRS": [],
-
         "APP_DIRS": True,
-
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
@@ -225,13 +143,16 @@ ASGI_APPLICATION = "config.asgi.application"
 
 # =========================================================
 # DATABASE
+# SAKOOCLOUD POSTGRESQL
 # =========================================================
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+DATABASE_URL = (
+    os.environ.get("ROOYESH_DATABASE_URL")
+    or os.environ.get("DATABASE_URL")
+)
 
 if DATABASE_URL:
 
-    # PostgreSQL when connected to Sakoo Cloud
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
@@ -240,15 +161,22 @@ if DATABASE_URL:
         )
     }
 
-else:
+elif DEBUG:
 
-    # SQLite fallback when PostgreSQL is not connected
+    # Local development only
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+
+else:
+
+    raise ImproperlyConfigured(
+        "PostgreSQL connection URL is missing. "
+        "Check ROOYESH_DATABASE_URL in SakooCloud."
+    )
 
 
 # =========================================================
@@ -262,21 +190,18 @@ AUTH_PASSWORD_VALIDATORS = [
             "UserAttributeSimilarityValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
             "CommonPasswordValidator"
         ),
     },
-
     {
         "NAME": (
             "django.contrib.auth.password_validation."
@@ -314,40 +239,23 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 
-MEDIA_ROOT = Path(
-    os.environ.get(
-        "MEDIA_ROOT",
-        str(BASE_DIR / "media")
-    )
-)
+MEDIA_ROOT = BASE_DIR / "media"
 
 
 # =========================================================
-# STORAGE
+# STORAGE CONFIGURATION
 # =========================================================
 
 STORAGES = {
-
-    # Uploaded files
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
-
-    # Static files
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        "BACKEND": (
+            "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
     },
-
 }
-
-
-# =========================================================
-# EMAIL
-# =========================================================
-
-EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"
-)
 
 
 # =========================================================

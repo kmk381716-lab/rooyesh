@@ -1,19 +1,11 @@
 
 from datetime import datetime
 from django.core.paginator import Paginator
-from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
-from django.db import transaction
-from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import render
 from django.utils import timezone
 from django.db.models import Count, Prefetch, Q
-from .forms import StudentCreateForm, StudentGroupForm
-from .models import Attendance, Student, StudentGroup
-from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-from django.shortcuts import get_object_or_404, redirect
-
+from django.db.models import Count, Q
 from .forms import (
     StudentCreateForm,
     StudentGroupForm,
@@ -25,6 +17,7 @@ from .models import (
     StudentGroup,
     CounselingSession,
 )
+from django.db.models import Count, Prefetch, Q
 
 # --------------------------------------------------
 # بررسی دسترسی
@@ -150,7 +143,7 @@ def student_detail(request, student_id):
         excused=Count("id", filter=Q(status="excused")),
         heyat=Count("id", filter=Q(attendance_type="heyat")),
         weekly_class=Count("id", filter=Q(attendance_type="weekly_class")),
-        meeting=Count("id", filter=Q(attendance_type="meeting")),
+        ordo=Count("id", filter=Q(attendance_type="ordo")),
     )
 
     type_summary = {}
@@ -158,7 +151,7 @@ def student_detail(request, student_id):
     for attendance_type in (
         "heyat",
         "weekly_class",
-        "meeting"
+        "ordo"
     ):
 
         type_summary[attendance_type] = attendances.filter(
@@ -205,7 +198,7 @@ def attendance_create(request):
         valid_types = {
             "heyat",
             "weekly_class",
-            "meeting"
+            "ordo"
         }
 
         if attendance_type not in valid_types:
@@ -604,7 +597,6 @@ def set_student_summary(student):
 # --------------------------------------------------
 # مشاهده همه دانش‌آموزان
 # --------------------------------------------------
-
 @user_passes_test(
     lambda user: user.is_authenticated and user.is_superuser,
     login_url="/coaches/login/"
@@ -613,6 +605,28 @@ def all_students(request):
 
     student_queryset = Student.objects.select_related(
         "coach"
+    ).annotate(
+        heyat_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="heyat",
+                attendances__status="absent"
+            )
+        ),
+        class_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="weekly_class",
+                attendances__status="absent"
+            )
+        ),
+        ordo_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="ordo",
+                attendances__status="absent"
+            )
+        )
     ).prefetch_related(
         "counseling_sessions",
         "attendances",
@@ -635,7 +649,6 @@ def all_students(request):
 
     # محاسبه آمار دانش‌آموزان گروه‌ها
     for group in groups:
-
         for student in group.students.all():
             set_student_summary(student)
 
@@ -833,4 +846,42 @@ def student_note_update(request, student_id):
     return redirect(
         "students:detail",
         student_id=student.id
+    )
+@user_passes_test(can_manage_students, login_url="/coaches/login/")
+def student_list(request):
+
+    students = get_coach_students(request.user)
+
+    students = students.select_related(
+        "group"
+    ).annotate(
+        heyat_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="heyat",
+                attendances__status="absent"
+            )
+        ),
+        class_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="weekly_class",
+                attendances__status="absent"
+            )
+        ),
+        ordo_absence_count=Count(
+            "attendances",
+            filter=Q(
+                attendances__attendance_type="ordo",
+                attendances__status="absent"
+            )
+        )
+    )
+
+    return render(
+        request,
+        "students/student_list.html",
+        {
+            "students": students
+        }
     )

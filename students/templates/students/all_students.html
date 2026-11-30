@@ -963,6 +963,30 @@ body.light .student:hover .coach {
 
                                     </div>
 
+                                    <!-- غیبت هیئت -->
+                                    <div class="student-metric metric-absence">
+                                        <span>غیبت هیئت</span>
+                                        <strong>
+                                            {{ student.heyat_absence_count|default:0 }}
+                                        </strong>
+                                    </div>
+
+                                    <!-- غیبت کلاس -->
+                                    <div class="student-metric metric-absence">
+                                        <span>غیبت کلاس</span>
+                                        <strong>
+                                            {{ student.class_absence_count|default:0 }}
+                                        </strong>
+                                    </div>
+
+                                    <!-- غیبت اردو -->
+                                    <div class="student-metric metric-absence">
+                                        <span>غیبت اردو</span>
+                                        <strong>
+                                            {{ student.ordo_absence_count|default:0 }}
+                                        </strong>
+                                    </div>
+
 
                                     <div class="student-metric metric-debt">
 
@@ -975,16 +999,6 @@ body.light .student:hover .coach {
 
                                     </div>
 
-
-                                    <div class="student-metric metric-absence">
-
-                                        <span>غیبت</span>
-
-                                        <strong>
-                                            {{ student.absence_count|default:0 }}
-                                        </strong>
-
-                                    </div>
 
                                 </div>
 
@@ -1148,15 +1162,6 @@ body.light .student:hover .coach {
                                 </div>
 
 
-                                <div class="student-metric metric-absence">
-
-                                    <span>غیبت</span>
-
-                                    <strong>
-                                        {{ student.absence_count|default:0 }}
-                                    </strong>
-
-                                </div>
 
 
 

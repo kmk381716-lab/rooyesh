@@ -105,7 +105,7 @@ class Attendance(models.Model):
     ATTENDANCE_TYPES = [
         ("heyat", "هیئت"),
         ("weekly_class", "کلاس هفتگی"),
-        ("meeting", "قرار"),
+        ("ordo", "اردو"),
     ]
 
     STATUS_CHOICES = [

@@ -412,6 +412,632 @@ body.light .empty-state { background: rgba(255, 255, 255, 0.5); }
 
     .student-actions { grid-template-columns: 1fr; }
 }
+    .search-box input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(78, 140, 255, 0.14);
+    background: rgba(19, 26, 46, 0.9);
+}
+
+body.light .search-box input:focus {
+    background: #ffffff;
+}
+
+.search-box svg {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-muted);
+    pointer-events: none;
+    transition: stroke 0.25s ease;
+}
+
+.search-box input:focus + svg {
+    stroke: var(--blue);
+}
+
+/* ===================== STATS ===================== */
+
+.students-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 140, 255, 0.28);
+    box-shadow: 0 22px 50px -22px rgba(78, 140, 255, 0.55);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-label svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--cyan);
+}
+
+.stat-value {
+    font-size: 1.9rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7fa8ff, #43d5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+}
+
+body.light .stat-value {
+    background: linear-gradient(90deg, #2a6bff, #0ea5e9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ===================== GROUP CARD ===================== */
+
+.group {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.group:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 140, 255, 0.32);
+    box-shadow: 0 24px 55px -24px rgba(78, 140, 255, 0.55);
+}
+
+.group-title {
+    padding: 18px 22px;
+    background: linear-gradient(
+        120deg,
+        rgba(78, 140, 255, 0.10),
+        rgba(139, 99, 255, 0.10)
+    );
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.g-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.g-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 22px -6px rgba(78, 140, 255, 0.6);
+    transition: transform 0.3s ease;
+}
+
+.group:hover .g-icon {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.g-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: #ffffff;
+}
+
+.group-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(78, 140, 255, 0.14);
+    border: 1px solid rgba(78, 140, 255, 0.28);
+    color: var(--blue-light);
+    padding: 5px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+body.light .group-count {
+    color: var(--blue);
+}
+
+.group:hover .group-count {
+    background: rgba(78, 140, 255, 0.24);
+    box-shadow: 0 0 16px -4px rgba(78, 140, 255, 0.7);
+}
+
+/* ===================== STUDENT ROW ===================== */
+
+.student {
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    transition:
+        background 0.25s ease,
+        padding-right 0.25s ease;
+}
+
+.student:last-child {
+    border-bottom: none;
+}
+
+.student::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan));
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.student:hover {
+    background: rgba(78, 140, 255, 0.06);
+    padding-right: 30px;
+}
+
+body.light .student:hover {
+    background: rgba(42, 107, 255, 0.05);
+}
+
+.student:hover::before {
+    transform: scaleY(1);
+}
+
+/* ===================== STUDENT DETAILS ===================== */
+
+.student-details {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+    flex: 1;
+}
+
+.student-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #ffffff;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.student:hover .avatar {
+    transform: scale(1.08) rotate(-6deg);
+}
+
+.student-info {
+    min-width: 0;
+}
+
+.student-name {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===================== STUDENT METRICS ===================== */
+
+.student-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-right: 58px;
+}
+
+
+/* ===================== STUDENT ACTIONS ===================== */
+
+.student-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-right: 58px;
+}
+
+.student-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    background: rgba(78, 140, 255, 0.07);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.student-action:hover {
+    transform: translateY(-2px);
+}
+
+.student-action:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.student-action-detail {
+    border-color: rgba(78, 140, 255, 0.3);
+    color: var(--blue-light);
+}
+
+.student-action-detail:hover {
+    background: rgba(78, 140, 255, 0.15);
+    border-color: var(--blue);
+    box-shadow: 0 7px 18px -10px rgba(78, 140, 255, 0.8);
+}
+
+.student-action-finance {
+    border-color: rgba(53, 212, 154, 0.28);
+    color: #35d49a;
+    background: rgba(53, 212, 154, 0.06);
+}
+
+.student-action-finance:hover {
+    background: rgba(53, 212, 154, 0.13);
+    border-color: rgba(53, 212, 154, 0.55);
+    box-shadow: 0 7px 18px -10px rgba(53, 212, 154, 0.8);
+}
+
+body.light .student-action-detail {
+    color: #2868dc;
+}
+
+body.light .student-action-finance {
+    color: #07885c;
+}
+
+.student-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(78, 140, 255, 0.045);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.student-metric:hover {
+    background: rgba(78, 140, 255, 0.09);
+    border-color: rgba(78, 140, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.student-metric strong {
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Consultation */
+
+.metric-counseling {
+    border-color: rgba(139, 99, 255, 0.22);
+}
+
+.metric-counseling strong {
+    color: #a98eff;
+}
+
+/* Debt */
+
+.metric-debt {
+    border-color: rgba(245, 158, 11, 0.24);
+}
+
+.metric-debt strong {
+    color: #fbbf24;
+}
+
+/* Absence */
+
+.metric-absence {
+    border-color: rgba(239, 68, 68, 0.22);
+}
+
+.metric-absence strong {
+    color: #f87171;
+}
+
+/* ===================== COACH BADGE ===================== */
+
+.coach {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(78, 140, 255, 0.06);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+body.light .coach {
+    background: rgba(42, 107, 255, 0.05);
+}
+
+.student:hover .coach {
+    border-color: rgba(78, 140, 255, 0.4);
+    color: var(--blue-light);
+    background: rgba(78, 140, 255, 0.12);
+    transform: translateX(-4px);
+}
+
+body.light .student:hover .coach {
+    color: var(--blue);
+}
+
+.coach svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+/* ===================== EMPTY / UNGROUPED ===================== */
+
+.empty {
+    padding: 28px 22px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.empty svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.ungrouped {
+    border-color: rgba(245, 158, 11, 0.32);
+}
+
+.ungrouped .group-title {
+    background: linear-gradient(
+        120deg,
+        rgba(245, 158, 11, 0.12),
+        rgba(239, 68, 68, 0.10)
+    );
+}
+
+.ungrouped .g-icon {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.6);
+}
+
+.ungrouped .group-count {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.32);
+    color: #fbbf24;
+}
+
+/* ===================== NO RESULT ===================== */
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.no-result svg {
+    width: 58px;
+    height: 58px;
+    stroke: var(--text-muted);
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.no-result p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 900px) {
+    .student {
+        gap: 12px;
+    }
+
+    .student-metrics {
+        padding-right: 0;
+    }
+
+    .student-metric {
+        padding: 6px 9px;
+        font-size: 0.68rem;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .students-page {
+        padding-top: 25px;
+    }
+
+    .students-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .students-tools {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box,
+    .group-filter-box {
+        width: 100%;
+    }
+
+    .student {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        padding: 16px;
+    }
+
+    .student:hover {
+        padding-right: 22px;
+    }
+
+    .student-details {
+        width: 100%;
+    }
+
+    .student-metrics {
+        padding-right: 0;
+        gap: 7px;
+    }
+
+    .student-actions {
+        padding-right: 0;
+    }
+
+    .student-action {
+        flex: 1 1 auto;
+    }
+
+    .student-metric {
+        flex: 1 1 auto;
+        justify-content: space-between;
+    }
+
+    .coach {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .student-metrics {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .student-metric {
+        width: auto;
+    }
+
+    .group-title {
+        padding: 15px;
+    }
+
+    .group-count {
+        padding: 5px 9px;
+    }
+}
+
 </style>
 
 
@@ -460,6 +1086,8 @@ body.light .empty-state { background: rgba(255, 255, 255, 0.5); }
 
                             <div class="student-info">
                                 <div class="avatar">👤</div>
+
+
                                 <div>
                                     <a href="{% url 'students:detail' student.id %}" class="student-name">
                                         {{ student.first_name }} {{ student.last_name }}
@@ -474,12 +1102,50 @@ body.light .empty-state { background: rgba(255, 255, 255, 0.5); }
                                 </div>
                             </div>
 
+
+
+                                <div class="student-metric metric-debt">
+
+                                    <span>بدهی</span>
+
+                                    <strong>
+                                        {{ student.total_debt|default:0|floatformat:0 }}
+                                        تومان
+                                    </strong>
+
+                                </div>
+
+                                <div class="student-metric metric-counseling">
+
+                                    <span>جلسات مشاوره</span>
+
+                                    <strong>
+                                        {{ student.counseling_count|default:0 }}
+                                    </strong>
+
+                                </div>
+
+                                <div class="student-metric metric-absence">
+                                    <span>غیبت هیئت</span>
+                                    <strong>{{ student.heyat_absence_count|default:0 }}</strong>
+                                </div>
+
+                                <!-- غیبت کلاس هفتگی -->
+                                <div class="student-metric metric-absence">
+                                    <span>غیبت کلاس</span>
+                                    <strong>{{ student.class_absence_count|default:0 }}</strong>
+                                </div>
+
+                                <!-- غیبت اردو -->
+                                <div class="student-metric metric-absence">
+                                    <span>غیبت اردو</span>
+                                    <strong>{{ student.ordo_absence_count|default:0 }}</strong>
+                                </div>
+
                             <div class="student-actions">
                                 <a href="{% url 'students:detail' student.id %}" class="btn-detail">
                                     مشاهده جزئیات
                                 </a>
-
-
                                 <form
                                     method="post"
                                     action="{% url 'students:delete' student.id %}"
