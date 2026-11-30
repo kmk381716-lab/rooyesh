@@ -100,5 +100,10 @@ urlpatterns = [
         views.student_note_update,
         name="student_note_update"
     ),
+    path(
+        "<int:student_id>/edit/",
+        views.student_update,
+        name="student_edit"
+    ),
 
 ]

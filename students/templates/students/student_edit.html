@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}
+ویرایش اطلاعات {{ student.first_name }} {{ student.last_name }} — کانون رویش
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.student-edit-page {
+    padding: 34px 0 70px;
+}
+
+.student-edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.student-edit-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(120deg, #7fa8ff, #a98eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.student-edit-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.student-edit-card {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.student-edit-card h2 {
+    margin: 0 0 22px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.student-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.student-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.student-edit-field label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.student-edit-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(15, 21, 38, 0.42);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.light .student-edit-control {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.student-edit-control:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(78, 140, 255, 0.12);
+}
+
+.student-edit-control option {
+    color: #222;
+    background: #fff;
+}
+
+.student-edit-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.student-edit-check-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+}
+
+.student-edit-check-field label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.student-edit-error {
+    color: var(--red);
+    font-size: 11px;
+}
+
+.student-edit-form-errors {
+    grid-column: 1 / -1;
+    color: var(--red);
+    font-size: 12px;
+}
+
+.student-edit-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.student-edit-save {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(120deg, var(--blue), var(--purple));
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.student-edit-save:hover {
+    transform: translateY(-1px);
+}
+
+.student-edit-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: var(--text-soft);
+    background: transparent;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+
+    .student-edit-page {
+        padding: 22px 0 55px;
+    }
+
+    .student-edit-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .student-edit-form {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .student-edit-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .student-edit-actions {
+        flex-wrap: wrap;
+    }
+
+    .student-edit-save,
+    .student-edit-cancel {
+        flex: 1;
+    }
+
+}
+
+</style>
+
+
+<div class="student-edit-page">
+
+    <div class="container">
+
+        <div class="student-edit-header">
+
+            <div>
+                <h1>ویرایش اطلاعات دانش‌آموز</h1>
+
+                <p>
+                    ویرایش اطلاعات {{ student.first_name }}
+                    {{ student.last_name }}
+                </p>
+            </div>
+
+            <a
+                href="{% url 'students:detail' student.id %}"
+                class="back-link"
+            >
+                ← بازگشت به جزئیات
+            </a>
+
+        </div>
+
+
+        <div class="student-edit-card">
+
+            <h2>اطلاعات دانش‌آموز</h2>
+
+            <form method="post" class="student-edit-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="student-edit-form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                {% for field in form %}
+
+                    {% if field.name == "is_active" %}
+
+                        <div class="student-edit-field">
+
+                            <div class="student-edit-check-field">
+                                {{ field }}
+                                {{ field.label_tag }}
+                            </div>
+
+                            {% for error in field.errors %}
+                                <div class="student-edit-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="student-edit-field">
+
+                            {{ field.label_tag }}
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="student-edit-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+
+                <div class="student-edit-actions">
+
+                    <button
+                        type="submit"
+                        class="student-edit-save"
+                    >
+                        ذخیره تغییرات
+                    </button>
+
+                    <a
+                        href="{% url 'students:detail' student.id %}"
+                        class="student-edit-cancel"
+                    >
+                        انصراف
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -42,9 +42,19 @@
     font-size: 12px;
 }
 
+/* ===================== HEADER ACTIONS ===================== */
+
+.student-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
 .back-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
     min-height: 42px;
     padding: 0 15px;
@@ -67,6 +77,24 @@ body.light .back-link {
     background: rgba(78, 140, 255, 0.10);
     border-color: rgba(78, 140, 255, 0.28);
     transform: translateY(-1px);
+}
+
+/* دکمه ویرایش */
+
+.edit-student-link {
+    color: var(--blue-light);
+    background: rgba(78, 140, 255, 0.09);
+    border-color: rgba(78, 140, 255, 0.28);
+}
+
+body.light .edit-student-link {
+    color: var(--blue);
+}
+
+.edit-student-link:hover {
+    color: var(--text);
+    background: rgba(78, 140, 255, 0.16);
+    border-color: rgba(78, 140, 255, 0.45);
 }
 
 /* ===================== CARD ===================== */
@@ -574,6 +602,16 @@ body.light .empty {
         align-items: flex-start;
     }
 
+    .student-detail-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .student-detail-actions a {
+        flex: 1;
+        justify-content: center;
+    }
+
     .d-card {
         padding: 18px;
         margin-bottom: 15px;
@@ -751,6 +789,11 @@ body.light .empty {
     .summary-number {
         font-size: 22px;
     }
+
+    .student-detail-actions a {
+        padding: 0 10px;
+        font-size: 10.5px;
+    }
 }
 
 </style>
@@ -769,9 +812,27 @@ body.light .empty {
                 <p>کانون فرهنگی تربیتی رویش</p>
             </div>
 
-            <a href="{% url 'students:list' %}" class="back-link">
-                ← بازگشت
-            </a>
+            <div class="student-detail-actions">
+
+                <!-- ویرایش اطلاعات دانش‌آموز -->
+
+                <a
+                    href="{% url 'students:student_edit' student.id %}"
+                    class="back-link edit-student-link"
+                >
+                    ✏️ ویرایش اطلاعات
+                </a>
+
+                <!-- بازگشت به لیست دانش‌آموزان -->
+
+                <a
+                    href="{% url 'students:list' %}"
+                    class="back-link"
+                >
+                    ← بازگشت
+                </a>
+
+            </div>
 
         </div>
 
@@ -908,23 +969,32 @@ body.light .empty {
             </div>
 
             {% if student.status_note %}
+
                 <div class="student-note-text">
                     {{ student.status_note|linebreaksbr }}
                 </div>
+
             {% else %}
+
                 <div class="student-note-empty">
                     هنوز توضیحاتی برای این دانش‌آموز ثبت نشده است.
                 </div>
+
             {% endif %}
 
+
             <details class="student-note-editor">
-                <summary class="note-edit-toggle">✏️ ویرایش توضیحات</summary>
+
+                <summary class="note-edit-toggle">
+                    ✏️ ویرایش توضیحات
+                </summary>
 
                 <form
                     method="post"
                     action="{% url 'students:student_note_update' student.id %}"
                     class="note-edit-form"
                 >
+
                     {% csrf_token %}
 
                     <textarea
@@ -937,7 +1007,9 @@ body.light .empty {
                     <button type="submit" class="note-save-button">
                         ذخیره تغییرات
                     </button>
+
                 </form>
+
             </details>
 
         </div>
@@ -1055,7 +1127,7 @@ body.light .empty {
 
 
                         <tr>
-                            <td class="type-name">🤝اردو</td>
+                            <td class="type-name">🤝 اردو</td>
                             <td>{{ type_summary.ordo.total|default:0 }}</td>
                             <td>{{ type_summary.ordo.present|default:0 }}</td>
                             <td>{{ type_summary.ordo.absent|default:0 }}</td>
@@ -1176,4 +1248,3 @@ body.light .empty {
 </div>
 
 {% endblock %}
-

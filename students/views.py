@@ -11,6 +11,15 @@ from .forms import (
     StudentGroupForm,
     CounselingSessionForm,
 )
+
+from .forms import (
+    StudentCreateForm,
+    StudentGroupForm,
+    CounselingSessionForm,
+    StudentUpdateForm,
+)
+
+
 from .models import (
     Attendance,
     Student,
@@ -883,5 +892,59 @@ def student_list(request):
         "students/student_list.html",
         {
             "students": students
+        }
+    )
+
+
+
+# --------------------------------------------------
+# ویرایش اطلاعات دانش‌آموز
+# --------------------------------------------------
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def student_update(request, student_id):
+
+    # رعایت سطح دسترسی مربی و مدیر کل
+    student = get_object_or_404(
+        get_coach_students(request.user).select_related("group"),
+        id=student_id
+    )
+
+    if request.method == "POST":
+
+        form = StudentUpdateForm(
+            request.POST,
+            instance=student
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "اطلاعات دانش‌آموز با موفقیت ویرایش شد."
+            )
+
+            return redirect(
+                "students:detail",
+                student_id=student.id
+            )
+
+    else:
+
+        form = StudentUpdateForm(
+            instance=student
+        )
+
+    return render(
+        request,
+        "students/student_edit.html",
+        {
+            "student": student,
+            "form": form,
         }
     )

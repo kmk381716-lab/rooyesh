@@ -1,6 +1,6 @@
 
 from django import forms
-
+from .models import Student, StudentGroup
 from .models import (
     Student,
     StudentGroup,
@@ -163,3 +163,52 @@ class CounselingSessionForm(forms.ModelForm):
             "first_name",
             "last_name"
         )
+from django import forms
+from .models import Student
+
+
+class StudentUpdateForm(forms.ModelForm):
+
+    class Meta:
+        model = Student
+
+        fields = [
+            "first_name",
+            "last_name",
+            "group",
+            "phone",
+            "parent_phone_1",
+            "parent_phone_2",
+            "is_active",
+        ]
+
+        widgets = {
+            "first_name": forms.TextInput(attrs={
+                "placeholder": "نام دانش‌آموز"
+            }),
+            "last_name": forms.TextInput(attrs={
+                "placeholder": "نام خانوادگی دانش‌آموز"
+            }),
+            "group": forms.Select(),
+            "phone": forms.TextInput(attrs={
+                "placeholder": "شماره تماس دانش‌آموز"
+            }),
+            "parent_phone_1": forms.TextInput(attrs={
+                "placeholder": "شماره تماس والد اول"
+            }),
+            "parent_phone_2": forms.TextInput(attrs={
+                "placeholder": "شماره تماس والد دوم"
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # نمایش تمام گروه‌ها، حتی گروه‌های غیرفعال
+        self.fields["group"].queryset = StudentGroup.objects.all()
+
+        for field in self.fields.values():
+            if isinstance(field.widget, forms.CheckboxInput):
+                field.widget.attrs["class"] = "student-edit-checkbox"
+            else:
+                field.widget.attrs["class"] = "student-edit-control"
