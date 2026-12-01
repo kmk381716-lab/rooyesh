@@ -47,7 +47,7 @@ html {
 .about-section,
 .stats-section,
 .section,
-.roadmap-section,
+.adventure-section,
 .parents-section,
 .join-section {
     position: relative;
@@ -60,13 +60,9 @@ html {
     margin-inline: auto;
 }
 
-.section {
-    padding: 100px 0;
-}
+.section { padding: 100px 0; }
 
-a {
-    text-decoration: none;
-}
+a { text-decoration: none; }
 
 /* =========================================================
    SCROLL PROGRESS
@@ -84,14 +80,136 @@ a {
 .scroll-progress__bar {
     width: 0;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        var(--c-blue),
-        var(--c-purple),
-        var(--c-cyan)
-    );
+    background: linear-gradient(90deg, var(--c-blue), var(--c-purple), var(--c-cyan));
     box-shadow: 0 0 12px rgba(91, 141, 239, .5);
     border-radius: 0 0 4px 4px;
+}
+
+/* =========================================================
+   JOURNEY RAIL — نقطه‌چین مسیر رویش (از اول تا آخر سایت)
+========================================================= */
+.journey-rail {
+    position: fixed;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    z-index: 9997;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    border-radius: 28px;
+    background: rgba(17, 29, 53, .6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(109, 164, 255, .14);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .35),
+        inset 0 0 30px rgba(91, 141, 239, .04);
+}
+
+@media (min-width: 1240px) {
+    .journey-rail { display: flex; }
+}
+
+.journey-rail-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.journey-rail-node::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 16px;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(109, 164, 255, .4) 30%,
+        transparent 30%
+    );
+    background-size: 2px 6px;
+    opacity: .7;
+}
+
+.journey-rail-node:last-child::before { display: none; }
+
+.journey-rail-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(109, 164, 255, .22);
+    border: 1.5px solid rgba(109, 164, 255, .35);
+    transition: all .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.journey-rail-node:hover .journey-rail-dot {
+    background: #5b8def;
+    border-color: #5b8def;
+    box-shadow: 0 0 14px rgba(91, 141, 239, .8);
+    transform: scale(1.35);
+}
+
+.journey-rail-node.is-active .journey-rail-dot {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #5b8def, #2dc98f);
+    border-color: transparent;
+    box-shadow:
+        0 0 16px rgba(91, 141, 239, .8),
+        0 0 24px rgba(45, 201, 143, .4);
+}
+
+.journey-rail-label {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    transform: translateY(-50%) translateX(-6px);
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(17, 29, 53, .95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(109, 164, 255, .18);
+    color: #b8ccec;
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+.journey-rail-label::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: rgba(17, 29, 53, .95);
+}
+
+.journey-rail-node:hover .journey-rail-label,
+.journey-rail-node.is-active .journey-rail-label {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.journey-rail-node.is-active .journey-rail-label {
+    color: #e0fff2;
+    border-color: rgba(45, 201, 143, .35);
 }
 
 /* =========================================================
@@ -101,19 +219,15 @@ a {
     position: relative;
     min-height: 50px;
     padding: 0 25px;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     border-radius: 14px;
     font-size: 12.5px;
     font-weight: 800;
-
     cursor: pointer;
     overflow: hidden;
-
     transition:
         transform .3s ease,
         box-shadow .3s ease,
@@ -121,15 +235,8 @@ a {
         border-color .3s ease;
 }
 
-.home-button:hover {
-    transform: translateY(-3px);
-}
-
-.home-button svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
+.home-button:hover { transform: translateY(-3px); }
+.home-button svg { width: 17px; height: 17px; flex-shrink: 0; }
 
 .primary-button {
     color: #e2ebff;
@@ -188,13 +295,7 @@ a {
     gap: 45px;
 }
 
-/* =========================================================
-   HERO TEXT
-========================================================= */
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
+.hero-content { position: relative; z-index: 2; }
 
 .hero-label {
     display: inline-flex;
@@ -273,15 +374,8 @@ a {
     font-weight: 700;
 }
 
-.hero-meta-item svg {
-    width: 16px;
-    height: 16px;
-    color: var(--c-cyan);
-}
+.hero-meta-item svg { width: 16px; height: 16px; color: var(--c-cyan); }
 
-/* =========================================================
-   HERO GRAPHIC
-========================================================= */
 .hero-visual {
     position: relative;
     min-height: 460px;
@@ -354,11 +448,7 @@ a {
     letter-spacing: 2px;
 }
 
-.hero-core small {
-    color: #8baddf;
-    font-size: 10px;
-    font-weight: 700;
-}
+.hero-core small { color: #8baddf; font-size: 10px; font-weight: 700; }
 
 .hero-float {
     position: absolute;
@@ -380,7 +470,6 @@ a {
 }
 
 .hero-float svg { width: 18px; height: 18px; }
-
 .float-one { top: 65px; right: 5px; color: #a6c6ff; }
 .float-two { left: 0; top: 175px; animation-delay: -1.5s; color: #c0a8ff; }
 .float-three { right: 12px; bottom: 65px; animation-delay: -3s; color: #75dec1; }
@@ -449,7 +538,7 @@ a {
 }
 
 /* =========================================================
-   ABOUT / INTRODUCTION
+   ABOUT
 ========================================================= */
 .about-section {
     padding: 75px 0 100px;
@@ -515,7 +604,6 @@ a {
 .about-link:hover { gap: 15px; }
 .about-link svg { width: 17px; height: 17px; }
 
-/* ABOUT ART */
 .about-art {
     position: relative;
     min-height: 345px;
@@ -738,7 +826,7 @@ a {
 .stat-item p { margin: 9px 0 0; color: #7185aa; font-size: 11px; line-height: 1.9; }
 
 /* =========================================================
-   ACTIVITY / TRIP CARDS
+   CARDS
 ========================================================= */
 .cards {
     display: grid;
@@ -863,9 +951,7 @@ a {
     box-shadow: 0 12px 26px rgba(58, 107, 196, .3);
 }
 
-/* =========================================================
-   EMPTY STATE
-========================================================= */
+/* EMPTY STATE */
 .trip-box {
     grid-column: 1 / -1;
     padding: 45px 25px;
@@ -889,263 +975,249 @@ a {
 
 .trip-box-icon svg { width: 25px; height: 25px; }
 
-.trip-box h3 {
-    margin: 0 0 10px;
-    color: #9ab4e8;
-    font-size: 15px;
-    font-weight: 900;
-}
-
-.trip-box p {
-    margin: 0;
-    color: #7185aa;
-    font-size: 11.5px;
-    line-height: 2;
-}
+.trip-box h3 { margin: 0 0 10px; color: #9ab4e8; font-size: 15px; font-weight: 900; }
+.trip-box p { margin: 0; color: #7185aa; font-size: 11.5px; line-height: 2; }
 
 /* =========================================================
-   ROADMAP / JOURNEY  ← بخش جدید
+   ADVENTURE MAP / نقشه گنج
 ========================================================= */
-.roadmap-section {
+.adventure-section {
     padding: 110px 0;
     background:
-        radial-gradient(ellipse at 50% 20%, rgba(124, 92, 232, .1), transparent 55%),
-        radial-gradient(ellipse at 50% 90%, rgba(45, 201, 143, .07), transparent 55%);
+        radial-gradient(ellipse at 50% 25%, rgba(124, 92, 232, .08), transparent 55%),
+        radial-gradient(ellipse at 50% 85%, rgba(45, 201, 143, .05), transparent 55%);
 }
 
-.roadmap-track {
+.adventure-map {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 15px;
-}
-
-/* خط مسیر افقی */
-.roadmap-track::before {
-    content: "";
-    position: absolute;
-    top: 62px;
-    right: 12.5%;
-    left: 12.5%;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        rgba(91, 141, 239, .25) 0%,
-        rgba(124, 92, 232, .7) 35%,
-        rgba(76, 201, 232, .7) 65%,
-        rgba(45, 201, 143, .95) 100%
-    );
-    z-index: 0;
-    border-radius: 2px;
-    box-shadow: 0 0 12px rgba(91, 141, 239, .25);
-}
-
-/* جرقه نورانی که روی خط حرکت می‌کند */
-.roadmap-track::after {
-    content: "";
-    position: absolute;
-    top: 60px;
-    right: 12.5%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ffffff;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    aspect-ratio: 1000 / 620;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(124, 92, 232, .1), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(45, 201, 143, .08), transparent 35%),
+        linear-gradient(145deg, rgba(17, 29, 53, .65), rgba(11, 18, 36, .45));
+    border: 1px solid rgba(109, 164, 255, .14);
     box-shadow:
-        0 0 10px #fff,
-        0 0 20px rgba(124, 92, 232, .9),
-        0 0 30px rgba(76, 201, 232, .8);
+        0 25px 70px rgba(0, 0, 0, .35),
+        inset 0 0 100px rgba(91, 141, 239, .05);
+    overflow: hidden;
+}
+
+.adventure-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(109, 164, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(109, 164, 255, .045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 90%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.adventure-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
     z-index: 1;
-    animation: roadmap-spark 6s ease-in-out infinite;
+    overflow: visible;
 }
 
-@keyframes roadmap-spark {
-    0%   { right: 12.5%;   opacity: 0; }
-    10%  { opacity: 1; }
-    50%  { right: calc(50% - 3px); opacity: 1; }
-    90%  { opacity: 1; }
-    100% { right: calc(87.5% - 6px); opacity: 0; }
+.adventure-path {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 2 12;
+    filter: drop-shadow(0 0 6px rgba(124, 92, 232, .55));
+    animation: adventure-flow 45s linear infinite;
 }
 
-.roadmap-step {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0 8px;
+@keyframes adventure-flow {
+    to { stroke-dashoffset: -620; }
+}
+
+.adventure-compass {
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    width: 90px;
+    height: 90px;
+    color: rgba(143, 178, 255, .55);
+    z-index: 1;
+    animation: compass-spin 80s linear infinite;
+    pointer-events: none;
+}
+
+.adventure-compass svg { width: 100%; height: 100%; }
+
+@keyframes compass-spin {
+    to { transform: rotate(360deg); }
+}
+
+.adventure-stop {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: 0;
+    height: 0;
+    z-index: 3;
     text-decoration: none;
     color: inherit;
 }
 
-.roadmap-node {
-    position: relative;
-    width: 124px;
-    height: 124px;
+.adventure-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 84px;
+    height: 84px;
     border-radius: 50%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 26px;
+    gap: 2px;
     background:
-        radial-gradient(circle at 50% 25%, rgba(91, 141, 239, .18), transparent 70%),
+        radial-gradient(circle at 50% 25%, rgba(91, 141, 239, .25), transparent 70%),
         linear-gradient(145deg, rgba(24, 38, 71, 1), rgba(13, 21, 42, 1));
-    border: 1.5px solid rgba(109, 164, 255, .25);
+    border: 1.5px solid rgba(109, 164, 255, .35);
     box-shadow:
-        0 18px 45px rgba(0, 0, 0, .35),
-        inset 0 0 25px rgba(91, 141, 239, .08);
+        0 12px 30px rgba(0, 0, 0, .4),
+        0 0 0 6px rgba(91, 141, 239, .05),
+        inset 0 0 20px rgba(91, 141, 239, .1);
     transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 
-.roadmap-node::before {
-    content: "";
-    position: absolute;
-    inset: -10px;
-    border-radius: 50%;
-    border: 1px dashed rgba(109, 164, 255, .18);
-    pointer-events: none;
-    animation: roadmap-ring 20s linear infinite;
-}
-
-@keyframes roadmap-ring {
-    to { transform: rotate(360deg); }
-}
-
-.roadmap-step:hover .roadmap-node {
-    transform: translateY(-6px) scale(1.03);
-    border-color: rgba(109, 164, 255, .55);
+.adventure-stop:hover .adventure-node {
+    transform: translate(-50%, -50%) scale(1.08);
+    border-color: rgba(109, 164, 255, .6);
     box-shadow:
-        0 26px 60px rgba(0, 0, 0, .45),
-        0 0 35px rgba(91, 141, 239, .25);
+        0 16px 38px rgba(0, 0, 0, .5),
+        0 0 0 10px rgba(91, 141, 239, .1),
+        0 0 35px rgba(91, 141, 239, .3),
+        inset 0 0 25px rgba(91, 141, 239, .15);
 }
 
-.roadmap-node svg {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 2px;
-}
+.adventure-node svg { width: 28px; height: 28px; }
 
-.roadmap-num {
-    font-size: 10px;
+.adventure-num {
+    font-size: 9px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    color: #8095b8;
+    color: rgba(180, 200, 230, .8);
 }
 
-.roadmap-step:nth-child(1) .roadmap-node svg { color: #7fa8ff; filter: drop-shadow(0 0 10px rgba(91, 141, 239, .6)); }
-.roadmap-step:nth-child(2) .roadmap-node svg { color: #a98eff; filter: drop-shadow(0 0 10px rgba(124, 92, 232, .6)); }
-.roadmap-step:nth-child(3) .roadmap-node svg { color: #5ec0e8; filter: drop-shadow(0 0 10px rgba(76, 201, 232, .6)); }
+.adventure-node-blue svg { color: #7fa8ff; filter: drop-shadow(0 0 8px rgba(91, 141, 239, .7)); }
+.adventure-node-purple svg { color: #a98eff; filter: drop-shadow(0 0 8px rgba(124, 92, 232, .7)); }
+.adventure-node-cyan svg { color: #5ec0e8; filter: drop-shadow(0 0 8px rgba(76, 201, 232, .7)); }
+.adventure-node-green svg { color: #6dd4a6; filter: drop-shadow(0 0 8px rgba(45, 201, 143, .7)); }
 
-.roadmap-step h3 {
-    margin: 0 0 10px;
-    color: #b1c6e8;
-    font-size: 14.5px;
+.adventure-label {
+    position: absolute;
+    left: 0;
+    top: 58px;
+    transform: translateX(-50%);
+    width: 180px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.adventure-label h3 {
+    margin: 0 0 5px;
+    color: #b8ccec;
+    font-size: 13.5px;
     font-weight: 900;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
-.roadmap-step p {
+.adventure-label p {
     margin: 0;
     color: #7185aa;
-    font-size: 11.5px;
-    line-height: 2;
-    max-width: 220px;
+    font-size: 10.5px;
+    line-height: 1.8;
 }
 
-/* نود پایانی — لینک ثبت‌نام */
-.roadmap-step.roadmap-final .roadmap-node {
-    width: 140px;
-    height: 140px;
+.adventure-treasure { z-index: 4; cursor: pointer; }
+
+.adventure-treasure-node {
+    width: 116px;
+    height: 116px;
     background:
-        radial-gradient(circle at 50% 20%, rgba(80, 240, 180, .45), transparent 70%),
+        radial-gradient(circle at 50% 25%, rgba(80, 240, 180, .5), transparent 70%),
         linear-gradient(145deg, #1e9668, #246ca8);
-    border: 1.5px solid rgba(72, 217, 167, .65);
+    border: 2px solid rgba(72, 217, 167, .75);
     box-shadow:
-        0 0 55px rgba(38, 179, 129, .35),
-        0 22px 55px rgba(0, 0, 0, .4),
-        inset 0 0 25px rgba(80, 240, 180, .2);
-    animation: roadmap-pulse 3.2s ease-in-out infinite;
+        0 0 55px rgba(38, 179, 129, .45),
+        0 18px 40px rgba(0, 0, 0, .45),
+        inset 0 0 25px rgba(80, 240, 180, .25);
+    animation: treasure-pulse 3s ease-in-out infinite;
 }
 
-.roadmap-step.roadmap-final .roadmap-node::before {
-    border-color: rgba(72, 217, 167, .35);
-    border-style: solid;
-    opacity: .6;
-}
-
-.roadmap-step.roadmap-final .roadmap-node svg {
+.adventure-treasure-node svg {
     color: #eafff7;
-    width: 36px;
-    height: 36px;
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, .55));
+    width: 38px;
+    height: 38px;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, .6));
 }
 
-.roadmap-step.roadmap-final .roadmap-num { color: #c5fbe6; }
-
-.roadmap-step.roadmap-final h3 {
-    color: #7fe0bc;
-    font-size: 15.5px;
+.adventure-treasure-node .adventure-num {
+    color: #d4fdec;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
-.roadmap-step.roadmap-final p { color: #7ea89a; }
+.adventure-treasure .adventure-label {
+    top: 74px;
+    width: 200px;
+    pointer-events: auto;
+}
 
-.roadmap-step.roadmap-final:hover .roadmap-node {
-    transform: translateY(-6px) scale(1.06);
+.adventure-treasure .adventure-label h3 { color: #7fe0bc; font-size: 15px; }
+.adventure-treasure .adventure-label p { color: #7ea89a; font-size: 11px; }
+
+.adventure-treasure:hover .adventure-treasure-node {
+    transform: translate(-50%, -50%) scale(1.1);
     box-shadow:
-        0 0 80px rgba(38, 179, 129, .55),
-        0 28px 65px rgba(0, 0, 0, .5),
-        inset 0 0 30px rgba(80, 240, 180, .3);
+        0 0 90px rgba(38, 179, 129, .7),
+        0 22px 55px rgba(0, 0, 0, .5),
+        inset 0 0 30px rgba(80, 240, 180, .35);
 }
 
-@keyframes roadmap-pulse {
+@keyframes treasure-pulse {
     0%, 100% {
         box-shadow:
-            0 0 55px rgba(38, 179, 129, .35),
-            0 22px 55px rgba(0, 0, 0, .4),
-            inset 0 0 25px rgba(80, 240, 180, .2);
+            0 0 55px rgba(38, 179, 129, .45),
+            0 18px 40px rgba(0, 0, 0, .45),
+            inset 0 0 25px rgba(80, 240, 180, .25);
     }
     50% {
         box-shadow:
-            0 0 90px rgba(38, 179, 129, .6),
-            0 22px 55px rgba(0, 0, 0, .4),
-            inset 0 0 35px rgba(80, 240, 180, .35);
+            0 0 90px rgba(38, 179, 129, .7),
+            0 18px 40px rgba(0, 0, 0, .45),
+            inset 0 0 35px rgba(80, 240, 180, .4);
     }
 }
 
-/* دکمه پایانی نقشه */
-.roadmap-cta {
-    margin-top: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.adventure-hint {
+    margin-top: 26px;
+    text-align: center;
+    color: var(--t-dim);
+    font-size: 11.5px;
+    font-weight: 700;
 }
 
-.roadmap-cta .home-button {
-    min-height: 56px;
-    padding: 0 38px;
-    font-size: 13.5px;
-    font-weight: 900;
-    background: linear-gradient(135deg, #1e9668, #246ca8);
-    border: 1px solid rgba(72, 217, 167, .4);
-    color: #eafff7;
-    box-shadow:
-        0 18px 40px rgba(38, 179, 129, .35),
-        0 0 30px rgba(38, 179, 129, .15);
-    animation: roadmap-pulse 3.2s ease-in-out infinite;
-}
-
-.roadmap-cta .home-button:hover {
-    color: #fff;
-    box-shadow:
-        0 24px 55px rgba(38, 179, 129, .5),
-        0 0 45px rgba(38, 179, 129, .3);
-}
+.adventure-hint strong { color: #7fe0bc; font-weight: 900; }
 
 /* =========================================================
-   PARENTS SECTION
+   PARENTS
 ========================================================= */
 .parents-section { padding: 40px 0 110px; }
 
@@ -1346,7 +1418,7 @@ a {
 }
 
 /* =========================================================
-   CONTACT / FOOTER
+   FOOTER
 ========================================================= */
 .home-footer {
     padding: 35px 0 22px;
@@ -1354,12 +1426,7 @@ a {
     text-align: center;
 }
 
-.footer-brand {
-    margin-bottom: 13px;
-    color: #91aee1;
-    font-size: 17px;
-    font-weight: 900;
-}
+.footer-brand { margin-bottom: 13px; color: #91aee1; font-size: 17px; font-weight: 900; }
 
 .footer-description {
     margin: 0 auto 18px;
@@ -1401,7 +1468,7 @@ a {
 .footer-copyright { color: var(--t-dim); font-size: 10px; }
 
 /* =========================================================
-   REVEAL ANIMATIONS
+   REVEAL
 ========================================================= */
 html.js-motion .reveal {
     opacity: 0;
@@ -1445,6 +1512,34 @@ body.light {
     --shadow-card: 0 15px 40px rgba(58, 109, 224, .1);
     --shadow-hover: 0 22px 50px rgba(58, 109, 224, .16);
 }
+
+body.light .journey-rail {
+    background: rgba(241, 246, 255, .88);
+    border-color: rgba(58, 109, 224, .15);
+    box-shadow: 0 25px 60px rgba(58, 109, 224, .12);
+}
+
+body.light .journey-rail-node::before {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(58, 109, 224, .35) 30%,
+        transparent 30%
+    );
+}
+
+body.light .journey-rail-dot {
+    background: rgba(58, 109, 224, .18);
+    border-color: rgba(58, 109, 224, .3);
+}
+
+body.light .journey-rail-label {
+    background: rgba(241, 246, 255, .98);
+    border-color: rgba(58, 109, 224, .2);
+    color: #304b79;
+}
+
+body.light .journey-rail-label::before { border-right-color: rgba(241, 246, 255, .98); }
+body.light .journey-rail-node.is-active .journey-rail-label { color: #167a52; }
 
 body.light .hero {
     background:
@@ -1608,55 +1703,49 @@ body.light .trip-box {
 body.light .trip-box h3 { color: #304b79; }
 body.light .trip-box p { color: #536986; }
 
-/* ROADMAP LIGHT */
-body.light .roadmap-section {
+/* ADVENTURE LIGHT */
+body.light .adventure-section {
     background:
-        radial-gradient(ellipse at 50% 20%, rgba(124, 92, 232, .08), transparent 55%),
-        radial-gradient(ellipse at 50% 90%, rgba(38, 179, 129, .05), transparent 55%);
+        radial-gradient(ellipse at 50% 25%, rgba(124, 92, 232, .06), transparent 55%),
+        radial-gradient(ellipse at 50% 85%, rgba(38, 179, 129, .04), transparent 55%);
 }
 
-body.light .roadmap-track::before {
-    background: linear-gradient(
-        90deg,
-        rgba(58, 109, 224, .35) 0%,
-        rgba(124, 92, 232, .8) 35%,
-        rgba(76, 201, 232, .8) 65%,
-        rgba(38, 179, 129, 1) 100%
-    );
-    box-shadow: 0 0 12px rgba(58, 109, 224, .18);
-}
-
-body.light .roadmap-track::after {
-    background: #5a3fb8;
+body.light .adventure-map {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(124, 92, 232, .08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(38, 179, 129, .06), transparent 35%),
+        linear-gradient(145deg, #eaf0fb, #f5f8fd);
+    border-color: rgba(58, 109, 224, .15);
     box-shadow:
-        0 0 8px #5a3fb8,
-        0 0 18px rgba(124, 92, 232, .6);
+        0 25px 70px rgba(58, 109, 224, .12),
+        inset 0 0 100px rgba(91, 141, 239, .03);
 }
 
-body.light .roadmap-node {
+body.light .adventure-map::before {
+    background-image:
+        linear-gradient(rgba(58, 109, 224, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 109, 224, .05) 1px, transparent 1px);
+}
+
+body.light .adventure-compass { color: rgba(58, 109, 224, .5); }
+
+body.light .adventure-node {
     background:
-        radial-gradient(circle at 50% 25%, rgba(91, 141, 239, .12), transparent 70%),
-        linear-gradient(145deg, #e4ecfa, #f0f4fc);
-    border-color: rgba(58, 109, 224, .2);
-    box-shadow: 0 18px 45px rgba(58, 109, 224, .1);
+        radial-gradient(circle at 50% 25%, rgba(91, 141, 239, .15), transparent 70%),
+        linear-gradient(145deg, #e2ebfb, #eff4fd);
+    border-color: rgba(58, 109, 224, .3);
+    box-shadow:
+        0 12px 30px rgba(58, 109, 224, .12),
+        0 0 0 6px rgba(58, 109, 224, .06),
+        inset 0 0 20px rgba(91, 141, 239, .08);
 }
 
-body.light .roadmap-node::before { border-color: rgba(58, 109, 224, .18); }
-body.light .roadmap-num { color: #7a8eb0; }
-body.light .roadmap-step h3 { color: #304b79; }
-body.light .roadmap-step p { color: #536986; }
+body.light .adventure-num { color: rgba(100, 120, 160, .9); }
+body.light .adventure-label h3 { color: #304b79; }
+body.light .adventure-label p { color: #536986; }
+body.light .adventure-treasure .adventure-label h3 { color: #167a52; }
+body.light .adventure-treasure .adventure-label p { color: #3d7a63; }
 
-body.light .roadmap-step.roadmap-final .roadmap-node {
-    background:
-        radial-gradient(circle at 50% 20%, rgba(80, 240, 180, .35), transparent 70%),
-        linear-gradient(145deg, #2aa878, #2e7ec4);
-    border-color: rgba(38, 179, 129, .55);
-}
-
-body.light .roadmap-step.roadmap-final h3 { color: #167a52; }
-body.light .roadmap-step.roadmap-final p { color: #3d7a63; }
-
-/* PARENTS LIGHT */
 body.light .parents-box {
     background:
         radial-gradient(circle at 90% 15%, rgba(91, 141, 239, .13), transparent 42%),
@@ -1680,7 +1769,6 @@ body.light .parents-visual-center {
 body.light .parents-visual-center svg,
 body.light .parents-visual-center strong { color: #426ba8; }
 
-/* JOIN LIGHT */
 body.light .join-box {
     background:
         radial-gradient(circle at 50% 15%, rgba(38, 179, 129, .13), transparent 45%),
@@ -1720,10 +1808,16 @@ body.light .footer-link {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about-layout { gap: 35px; }
     .parents-box { padding: 40px; }
-    .roadmap-node { width: 108px; height: 108px; }
-    .roadmap-step.roadmap-final .roadmap-node { width: 122px; height: 122px; }
-    .roadmap-track::before { top: 54px; }
-    .roadmap-track::after { top: 52px; }
+
+    .adventure-node { width: 74px; height: 74px; }
+    .adventure-node svg { width: 24px; height: 24px; }
+    .adventure-treasure-node { width: 100px; height: 100px; }
+    .adventure-treasure-node svg { width: 32px; height: 32px; }
+    .adventure-label { width: 150px; }
+    .adventure-label h3 { font-size: 12px; }
+    .adventure-label p { font-size: 9.5px; }
+    .adventure-treasure .adventure-label h3 { font-size: 13px; }
+    .adventure-compass { width: 70px; height: 70px; }
 }
 
 /* =========================================================
@@ -1823,65 +1917,91 @@ body.light .footer-link {
     .card-content h3 { font-size: 15px; }
     .card-content p { font-size: 11.5px; }
 
-    /* ROADMAP MOBILE — خط عمودی */
-    .roadmap-section { padding: 72px 0; }
+    /* ADVENTURE MOBILE */
+    .adventure-section { padding: 72px 0 82px; }
 
-    .roadmap-track {
-        grid-template-columns: 1fr;
-        gap: 0;
-        margin-top: 0;
+    .adventure-map {
+        aspect-ratio: auto;
+        padding: 28px 16px 28px 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: 24px;
     }
 
-    .roadmap-track::before {
-        top: 55px;
-        bottom: 55px;
-        right: auto;
-        left: 55px;
+    .adventure-map::before { display: none; }
+    .adventure-svg,
+    .adventure-compass { display: none; }
+
+    .adventure-map::after {
+        content: "";
+        position: absolute;
+        top: 62px;
+        bottom: 62px;
+        right: 52px;
         width: 2px;
-        height: auto;
         background: linear-gradient(
             180deg,
-            rgba(91, 141, 239, .25) 0%,
+            rgba(91, 141, 239, .55) 0%,
             rgba(124, 92, 232, .7) 35%,
             rgba(76, 201, 232, .7) 65%,
             rgba(45, 201, 143, .95) 100%
         );
+        border-radius: 2px;
+        z-index: 1;
+        box-shadow: 0 0 10px rgba(91, 141, 239, .2);
     }
 
-    .roadmap-track::after {
-        display: none;
-    }
-
-    .roadmap-step {
-        flex-direction: row;
+    .adventure-stop {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 108px;
+        padding: 12px 110px 12px 18px;
+        display: flex;
         align-items: center;
-        text-align: right;
-        gap: 22px;
-        padding: 0 0 34px;
+        z-index: 2;
     }
 
-    .roadmap-step:last-child { padding-bottom: 0; }
-
-    .roadmap-node {
-        flex-shrink: 0;
-        margin-bottom: 0;
-        width: 90px;
-        height: 90px;
+    .adventure-node {
+        position: absolute !important;
+        top: 50% !important;
+        right: 52px !important;
+        left: auto !important;
+        transform: translate(50%, -50%) !important;
+        width: 74px !important;
+        height: 74px !important;
     }
 
-    .roadmap-node svg { width: 26px; height: 26px; }
-    .roadmap-num { font-size: 8.5px; }
+    .adventure-node svg { width: 24px !important; height: 24px !important; }
+    .adventure-num { font-size: 8px !important; letter-spacing: 1px !important; }
 
-    .roadmap-step.roadmap-final .roadmap-node { width: 90px; height: 90px; }
-    .roadmap-step.roadmap-final .roadmap-node svg { width: 28px; height: 28px; }
+    .adventure-label {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        text-align: right !important;
+        pointer-events: auto !important;
+    }
 
-    .roadmap-text { flex: 1; }
-    .roadmap-step h3 { font-size: 13px; margin-bottom: 6px; }
-    .roadmap-step p { max-width: none; font-size: 11px; text-align: right; }
-    .roadmap-step.roadmap-final h3 { font-size: 13.5px; }
+    .adventure-label h3 { font-size: 13px !important; margin-bottom: 4px; }
+    .adventure-label p { font-size: 11px !important; }
 
-    .roadmap-cta { margin-top: 40px; }
-    .roadmap-cta .home-button { width: min(100%, 320px); min-height: 52px; }
+    .adventure-treasure-node {
+        width: 92px !important;
+        height: 92px !important;
+    }
+
+    .adventure-treasure-node svg { width: 30px !important; height: 30px !important; }
+
+    .adventure-treasure:hover .adventure-treasure-node {
+        transform: translate(50%, -50%) scale(1.06) !important;
+    }
+
+    .adventure-treasure .adventure-label h3 { font-size: 14px !important; }
+    .adventure-treasure .adventure-label p { font-size: 11px !important; }
+    .adventure-hint { font-size: 11px; margin-top: 22px; }
 
     /* PARENTS */
     .parents-section { padding: 20px 0 75px; }
@@ -1930,12 +2050,16 @@ body.light .footer-link {
     .footer-links { gap: 8px; }
     .footer-link { font-size: 10px; padding: 8px 11px; }
 
-    .roadmap-node { width: 78px; height: 78px; }
-    .roadmap-node svg { width: 22px; height: 22px; }
-    .roadmap-step.roadmap-final .roadmap-node { width: 78px; height: 78px; }
-    .roadmap-track::before { left: 49px; top: 49px; bottom: 49px; }
-    .roadmap-step h3 { font-size: 12px; }
-    .roadmap-step p { font-size: 10.5px; }
+    .adventure-map { padding: 22px 12px 22px 0; }
+    .adventure-map::after { right: 46px; top: 56px; bottom: 56px; }
+    .adventure-stop { min-height: 98px; padding: 10px 96px 10px 14px; }
+    .adventure-node { width: 64px !important; height: 64px !important; right: 46px !important; }
+    .adventure-node svg { width: 20px !important; height: 20px !important; }
+    .adventure-treasure-node { width: 80px !important; height: 80px !important; }
+    .adventure-treasure-node svg { width: 26px !important; height: 26px !important; }
+    .adventure-label h3 { font-size: 12px !important; }
+    .adventure-label p { font-size: 10px !important; }
+    .adventure-treasure .adventure-label h3 { font-size: 13px !important; }
 }
 
 /* =========================================================
@@ -1968,9 +2092,62 @@ body.light .footer-link {
 
 
 <!-- =====================================================
+     JOURNEY RAIL - نقطه‌چین مسیر رویش
+====================================================== -->
+<nav class="journey-rail" aria-label="مسیر رویش">
+
+    <a href="#hero" class="journey-rail-node" data-section="hero" aria-label="خانه">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">خانه</span>
+    </a>
+
+    <a href="#about" class="journey-rail-node" data-section="about" aria-label="درباره رویش">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">درباره رویش</span>
+    </a>
+
+    <a href="#features" class="journey-rail-node" data-section="features" aria-label="دنیای رویش">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">دنیای رویش</span>
+    </a>
+
+    <a href="#stats" class="journey-rail-node" data-section="stats" aria-label="آمار رویش">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">رویش در یک نگاه</span>
+    </a>
+
+    <a href="#activities" class="journey-rail-node" data-section="activities" aria-label="فعالیت‌ها">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">فعالیت‌ها</span>
+    </a>
+
+    <a href="#trips" class="journey-rail-node" data-section="trips" aria-label="اردوها">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">اردوها</span>
+    </a>
+
+    <a href="#roadmap" class="journey-rail-node" data-section="roadmap" aria-label="نقشه گنج">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">نقشه گنج</span>
+    </a>
+
+    <a href="#parents" class="journey-rail-node" data-section="parents" aria-label="خانواده‌ها">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">خانواده‌ها</span>
+    </a>
+
+    <a href="#join" class="journey-rail-node" data-section="join" aria-label="ثبت‌نام">
+        <span class="journey-rail-dot"></span>
+        <span class="journey-rail-label">ثبت‌نام</span>
+    </a>
+
+</nav>
+
+
+<!-- =====================================================
      HERO
 ====================================================== -->
-<section class="hero">
+<section class="hero" id="hero">
 
     <div class="hero__grid" aria-hidden="true"></div>
 
@@ -2015,7 +2192,7 @@ body.light .footer-link {
                     </a>
 
                     <a href="#roadmap" class="home-button secondary-button">
-                        دیدن مسیر رویش
+                        دیدن نقشه گنج
                         <svg viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -2174,7 +2351,7 @@ body.light .footer-link {
                 </p>
 
                 <a href="#roadmap" class="about-link">
-                    دیدن مسیر پیوستن به رویش
+                    دیدن نقشه گنج رویش
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -2241,7 +2418,7 @@ body.light .footer-link {
 <!-- =====================================================
      FEATURES
 ====================================================== -->
-<section class="features-section">
+<section class="features-section" id="features">
 
     <div class="home-container">
 
@@ -2554,105 +2731,190 @@ body.light .footer-link {
 
 
 <!-- =====================================================
-     ROADMAP / مسیر رویش  ← بخش جدید
+     ADVENTURE MAP / نقشه گنج
 ====================================================== -->
-<section class="roadmap-section" id="roadmap">
+<section class="adventure-section" id="roadmap">
 
     <div class="home-container">
 
         <div class="section-heading reveal">
-            <span>مسیر رویش</span>
-            <h2>مسیرت از اینجا شروع می‌شه</h2>
-            <p>چهار قدم ساده، تا پیوستن به خانواده رویش</p>
+            <span>نقشه مسیر رویش</span>
+            <h2>نقشه گنج رویش</h2>
+            <p>مسیر رو دنبال کن، تا گنج واقعی رو پیدا کنی</p>
         </div>
 
-        <div class="roadmap-track">
+        <div class="adventure-map reveal">
 
-            <!-- قدم ۱ -->
-            <div class="roadmap-step reveal">
-                <div class="roadmap-node">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.8"
+            <svg class="adventure-svg"
+                 viewBox="0 0 1000 620"
+                 preserveAspectRatio="none"
+                 aria-hidden="true">
+
+                <defs>
+                    <linearGradient id="adventurePathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5b8def"/>
+                        <stop offset="35%" stop-color="#7c5ce8"/>
+                        <stop offset="65%" stop-color="#4cc9e8"/>
+                        <stop offset="100%" stop-color="#2dc98f"/>
+                    </linearGradient>
+                    <radialGradient id="adventureTreasureGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#43d5a5" stop-opacity=".35"/>
+                        <stop offset="100%" stop-color="#43d5a5" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <g opacity=".15" fill="#7c5ce8" stroke="none">
+                    <path d="M 110,105 L 130,70 L 150,105 Z"/>
+                    <path d="M 150,105 L 165,80 L 180,105 Z"/>
+                    <path d="M 130,105 L 150,75 L 170,105 Z" opacity=".7"/>
+                    <path d="M 820,150 L 840,115 L 860,150 Z" opacity=".8"/>
+                    <path d="M 850,150 L 865,125 L 880,150 Z"/>
+                </g>
+
+                <g opacity=".18" fill="#2dc98f">
+                    <path d="M 60,205 L 65,190 L 70,205 L 68,205 L 68,212 L 62,212 L 62,205 Z"/>
+                    <path d="M 85,215 L 90,200 L 95,215 L 93,215 L 93,222 L 87,222 L 87,215 Z"/>
+                    <path d="M 40,220 L 45,205 L 50,220 L 48,220 L 48,227 L 42,227 L 42,220 Z"/>
+                    <path d="M 900,510 L 905,495 L 910,510 L 908,510 L 908,517 L 902,517 L 902,510 Z"/>
+                    <path d="M 920,525 L 925,510 L 930,525 L 928,525 L 928,532 L 922,532 L 922,525 Z"/>
+                </g>
+
+                <g opacity=".2" fill="none" stroke="#4cc9e8" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M 180,540 Q 195,533 210,540 T 240,540"/>
+                    <path d="M 250,560 Q 265,553 280,560 T 310,560"/>
+                    <path d="M 200,575 Q 215,568 230,575 T 260,575"/>
+                    <path d="M 700,555 Q 715,548 730,555 T 760,555"/>
+                    <path d="M 760,575 Q 775,568 790,575 T 820,575"/>
+                </g>
+
+                <path class="adventure-path"
+                      d="M 80,440
+                         C 160,440 240,380 280,200
+                         C 320,40 420,320 480,400
+                         C 540,500 640,340 700,190
+                         C 760,40 820,260 880,420"
+                      stroke="url(#adventurePathGrad)"/>
+
+                <circle cx="880" cy="420" r="120" fill="url(#adventureTreasureGlow)" opacity=".8"/>
+
+                <g fill="#ffffff">
+                    <circle cx="140" cy="220" r="1.6" opacity=".55"/>
+                    <circle cx="380" cy="540" r="1.6" opacity=".55"/>
+                    <circle cx="620" cy="110" r="1.6" opacity=".55"/>
+                    <circle cx="820" cy="100" r="1.6" opacity=".55"/>
+                    <circle cx="960" cy="280" r="1.6" opacity=".55"/>
+                    <circle cx="200" cy="370" r="1.6" opacity=".55"/>
+                    <circle cx="520" cy="240" r="1.6" opacity=".55"/>
+                    <circle cx="800" cy="510" r="1.6" opacity=".55"/>
+                    <circle cx="60" cy="320" r="1.2" opacity=".6"/>
+                    <circle cx="450" cy="110" r="1.2" opacity=".6"/>
+                    <circle cx="900" cy="560" r="1.2" opacity=".6"/>
+                    <circle cx="330" cy="150" r="1.2" opacity=".5"/>
+                    <circle cx="670" cy="480" r="1.2" opacity=".5"/>
+                    <circle cx="560" cy="50" r="1.2" opacity=".4"/>
+                    <circle cx="280" cy="300" r="1.2" opacity=".4"/>
+                </g>
+            </svg>
+
+            <div class="adventure-compass" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+                    <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+                    <polygon points="50,10 56,46 50,50 44,46" fill="#e94a4a" opacity=".9"/>
+                    <polygon points="50,90 56,54 50,50 44,54" fill="currentColor" opacity=".5"/>
+                    <polygon points="10,50 46,44 50,50 46,56" fill="currentColor" opacity=".5"/>
+                    <polygon points="90,50 54,44 50,50 54,56" fill="currentColor" opacity=".5"/>
+                    <circle cx="50" cy="50" r="3" fill="currentColor"/>
+                    <text x="50" y="8" text-anchor="middle" font-size="6" fill="currentColor" opacity=".85" font-weight="700">N</text>
+                </svg>
+            </div>
+
+            <div class="adventure-stop" style="--top: 71%; --left: 8%;">
+                <div class="adventure-node adventure-node-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
                     </svg>
-                    <span class="roadmap-num">قدم ۰۱</span>
+                    <span class="adventure-num">۰۱</span>
                 </div>
-                <div class="roadmap-text">
+                <div class="adventure-label">
                     <h3>آشنایی با رویش</h3>
-                    <p>با دنیای رویش، برنامه‌ها و فعالیت‌هاش آشنا شو.</p>
+                    <p>با دنیای رویش آشنا شو</p>
                 </div>
             </div>
 
-            <!-- قدم ۲ -->
-            <div class="roadmap-step reveal">
-                <div class="roadmap-node">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.8"
+            <div class="adventure-stop" style="--top: 32%; --left: 28%;">
+                <div class="adventure-node adventure-node-purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 20h9"/>
                         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
                     </svg>
-                    <span class="roadmap-num">قدم ۰۲</span>
+                    <span class="adventure-num">۰۲</span>
                 </div>
-                <div class="roadmap-text">
+                <div class="adventure-label">
                     <h3>پیش‌ثبت‌نام</h3>
-                    <p>فرم پیش‌ثبت‌نام رو پر کن و مشخصاتت رو ثبت کن.</p>
+                    <p>فرم رو پر کن</p>
                 </div>
             </div>
 
-            <!-- قدم ۳ -->
-            <div class="roadmap-step reveal">
-                <div class="roadmap-node">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.8"
+            <div class="adventure-stop" style="--top: 65%; --left: 48%;">
+                <div class="adventure-node adventure-node-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                     </svg>
-                    <span class="roadmap-num">قدم ۰۳</span>
+                    <span class="adventure-num">۰۳</span>
                 </div>
-                <div class="roadmap-text">
+                <div class="adventure-label">
                     <h3>گفت‌وگو با مربیان</h3>
-                    <p>مربیان رویش با تو و خانواده‌ات در ارتباط می‌شن.</p>
+                    <p>ارتباط با تیم رویش</p>
                 </div>
             </div>
 
-            <!-- قدم ۴ — لینک ثبت‌نام -->
-            <a href="{{ registration_url|default:'#join' }}"
-               class="roadmap-step roadmap-final reveal">
-                <div class="roadmap-node">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.8"
+            <div class="adventure-stop" style="--top: 31%; --left: 70%;">
+                <div class="adventure-node adventure-node-green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
                         <line x1="19" y1="8" x2="19" y2="14"/>
                         <line x1="22" y1="11" x2="16" y2="11"/>
                     </svg>
-                    <span class="roadmap-num">قدم ۰۴</span>
+                    <span class="adventure-num">۰۴</span>
                 </div>
-                <div class="roadmap-text">
+                <div class="adventure-label">
                     <h3>پیوستن به رویش</h3>
-                    <p>به خانواده رویش بپیوند و مسیرت رو شروع کن.</p>
+                    <p>مسیرت شروع می‌شه!</p>
+                </div>
+            </div>
+
+            <a href="{{ registration_url|default:'#join' }}"
+               class="adventure-stop adventure-treasure"
+               style="--top: 68%; --left: 88%;"
+               aria-label="ثبت‌نام در رویش — صندوق گنج">
+                <div class="adventure-node adventure-treasure-node">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m7.5 4.27 9 5.15"/>
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                        <path d="m3.3 7 8.7 5 8.7-5"/>
+                        <path d="M12 22V12"/>
+                    </svg>
+                    <span class="adventure-num">GIFT</span>
+                </div>
+                <div class="adventure-label">
+                    <h3>گنج رویش</h3>
+                    <p>کلیک کن و به رویش بپیوند</p>
                 </div>
             </a>
 
         </div>
 
-        <!-- CTA پایانی -->
-        <div class="roadmap-cta reveal">
-            <a href="{{ registration_url|default:'#join' }}"
-               class="home-button">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14"/>
-                    <path d="m12 5 7 7-7 7"/>
-                </svg>
-                همین حالا مسیرت رو شروع کن
-            </a>
-        </div>
+        <p class="adventure-hint reveal">
+            ✨ با کلیک روی <strong>صندوق گنج</strong>، مسیر پیوستن به رویش رو شروع کن
+        </p>
 
     </div>
 
@@ -2882,6 +3144,69 @@ body.light .footer-link {
             });
         });
     });
+
+    /* ==========================================
+       JOURNEY RAIL ACTIVE SECTION TRACKING
+    ========================================== */
+    const journeyNodes = document.querySelectorAll(".journey-rail-node");
+
+    const sectionMap = {
+        hero: document.getElementById("hero"),
+        about: document.getElementById("about"),
+        features: document.getElementById("features"),
+        stats: document.getElementById("stats"),
+        activities: document.getElementById("activities"),
+        trips: document.getElementById("trips"),
+        roadmap: document.getElementById("roadmap"),
+        parents: document.getElementById("parents"),
+        join: document.getElementById("join")
+    };
+
+    function updateJourneyRail() {
+        if (!journeyNodes.length) return;
+        const scrollMid = window.scrollY + window.innerHeight / 2;
+        let activeKey = "hero";
+        let found = false;
+
+        Object.keys(sectionMap).forEach(function (key) {
+            const el = sectionMap[key];
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            const top = rect.top + window.scrollY;
+            const bottom = top + rect.height;
+            if (scrollMid >= top && scrollMid < bottom) {
+                activeKey = key;
+                found = true;
+            }
+        });
+
+        /* اگر از همه بخش‌ها پایین‌تر رفتیم، آخرین رو فعال کن */
+        if (!found && window.scrollY > 100) {
+            const entries = Object.keys(sectionMap);
+            for (let i = entries.length - 1; i >= 0; i--) {
+                const el = sectionMap[entries[i]];
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.top + window.scrollY <= scrollMid) {
+                    activeKey = entries[i];
+                    break;
+                }
+            }
+        }
+
+        journeyNodes.forEach(function (node) {
+            node.classList.toggle(
+                "is-active",
+                node.getAttribute("data-section") === activeKey
+            );
+        });
+    }
+
+    if (journeyNodes.length) {
+        window.addEventListener("scroll", updateJourneyRail, { passive: true });
+        window.addEventListener("resize", updateJourneyRail, { passive: true });
+        updateJourneyRail();
+    }
 
 })();
 </script>
