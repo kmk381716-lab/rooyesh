@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}{{ student.first_name }} {{ student.last_name }} — کانون رویش{% endblock %}
@@ -395,6 +394,330 @@ body.light .student-note-input {
 .note-save-button:hover {
     transform: translateY(-1px);
     box-shadow: 0 11px 24px -8px rgba(78, 140, 255, 0.75);
+}
+
+
+
+/* =====================================================
+   STUDENT PORTAL ACCOUNT — مدیریت حساب دانش‌آموز
+===================================================== */
+
+.portal-account-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(91, 151, 255, 0.24);
+    background:
+        radial-gradient(circle at 95% 0%, rgba(78, 140, 255, 0.13), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(139, 99, 255, 0.09), transparent 32%),
+        var(--card);
+}
+
+.portal-account-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 4px;
+    z-index: 0;
+    background: linear-gradient(180deg, #55c5ff, #7d78ff 55%, #43d5b0);
+}
+
+.portal-account-card .section-title {
+    margin-bottom: 10px;
+}
+
+.portal-account-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.portal-account-intro {
+    max-width: 680px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.portal-account-state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 7px;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.portal-account-state::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+}
+
+.portal-account-state.is-active {
+    color: #43d5a0;
+    border-color: rgba(67, 213, 160, 0.25);
+    background: rgba(67, 213, 160, 0.09);
+}
+
+.portal-account-state.is-inactive {
+    color: #fb8293;
+    border-color: rgba(251, 130, 147, 0.25);
+    background: rgba(251, 130, 147, 0.09);
+}
+
+.portal-account-form {
+    display: grid;
+    gap: 17px;
+    padding: 18px;
+    border: 1px solid rgba(109, 164, 255, 0.16);
+    border-radius: 17px;
+    background: rgba(6, 13, 27, 0.24);
+}
+
+body.light .portal-account-form {
+    background: rgba(255, 255, 255, 0.48);
+}
+
+.portal-account-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.portal-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.portal-field label {
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.portal-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    direction: ltr;
+    text-align: left;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+body.light .portal-field input {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.portal-field input::placeholder {
+    color: var(--text-muted);
+    opacity: .8;
+}
+
+.portal-field input:focus {
+    border-color: var(--blue-light);
+    background: rgba(78, 140, 255, 0.055);
+    box-shadow: 0 0 0 4px rgba(78, 140, 255, 0.11);
+}
+
+.portal-field-hint {
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.portal-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.portal-security-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 490px;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    line-height: 1.9;
+}
+
+.portal-security-hint span:first-child {
+    flex-shrink: 0;
+}
+
+.portal-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 0 18px;
+    border: 1px solid rgba(135, 174, 255, 0.3);
+    border-radius: 12px;
+    background: linear-gradient(120deg, #397ce8, #755ee8);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 900;
+    box-shadow: 0 9px 24px rgba(59, 105, 220, 0.22);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.portal-submit-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 13px 28px rgba(59, 105, 220, 0.32);
+}
+
+.portal-submit-button:active {
+    transform: translateY(0);
+}
+
+.portal-submit-button:focus-visible {
+    outline: 3px solid rgba(109, 164, 255, .35);
+    outline-offset: 3px;
+}
+
+.portal-account-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 17px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+body.light .portal-account-summary {
+    background: rgba(255, 255, 255, 0.54);
+}
+
+.portal-account-user {
+    min-width: 0;
+}
+
+.portal-account-user-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.portal-account-username {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 900;
+    direction: ltr;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.portal-account-caption {
+    margin: 12px 0 0;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    line-height: 1.9;
+}
+
+@media (max-width: 760px) {
+    .portal-account-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-account-topline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .portal-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .portal-submit-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .portal-account-form {
+        padding: 13px;
+    }
+
+    .portal-account-summary {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+    }
+}
+
+
+
+/* ===================== PAGE FEEDBACK MESSAGES ===================== */
+
+.student-page-messages {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 18px;
+}
+
+.student-page-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-soft);
+    font-size: 11.5px;
+    line-height: 1.9;
+}
+
+.student-page-message.success {
+    border-color: rgba(53, 212, 154, 0.25);
+    background: rgba(53, 212, 154, 0.075);
+    color: #58dcae;
+}
+
+.student-page-message.error {
+    border-color: rgba(251, 113, 133, 0.27);
+    background: rgba(251, 113, 133, 0.075);
+    color: #ff91a1;
+}
+
+.student-page-message.warning {
+    border-color: rgba(232, 202, 106, 0.27);
+    background: rgba(232, 202, 106, 0.075);
+    color: #e8cf79;
 }
 
 /* ===================== SUMMARY ===================== */
@@ -803,6 +1126,20 @@ body.light .empty {
 
     <div class="container">
 
+        {% if messages %}
+            <div class="student-page-messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="student-page-message {{ message.tags }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">
+                        <span aria-hidden="true">
+                            {% if message.tags == 'success' %}✓{% elif message.tags == 'error' %}⚠{% else %}ℹ{% endif %}
+                        </span>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
         <!-- ===================== TOP HEADER ===================== -->
 
         <div class="student-detail-top">
@@ -949,6 +1286,120 @@ body.light .empty {
             </div>
 
         </div>
+
+
+        <!-- ===================== STUDENT PORTAL ACCOUNT ===================== -->
+
+        <section class="d-card portal-account-card" aria-labelledby="portal-account-title">
+
+            <div class="portal-account-topline">
+                <div>
+                    <h2 class="section-title" id="portal-account-title">
+                        🔐 حساب کاربری دانش‌آموز
+                    </h2>
+                    <p class="portal-account-intro">
+                        از این بخش می‌توانی دسترسی مستقل دانش‌آموز به پنل شخصی خودش را مدیریت کنی.
+                        دانش‌آموز فقط به حساب خودش دسترسی خواهد داشت.
+                    </p>
+                </div>
+
+                {% if student.portal_user %}
+                    {% if student.portal_user.is_active %}
+                        <span class="portal-account-state is-active">حساب فعال</span>
+                    {% else %}
+                        <span class="portal-account-state is-inactive">حساب غیرفعال</span>
+                    {% endif %}
+                {% else %}
+                    <span class="portal-account-state">هنوز ساخته نشده</span>
+                {% endif %}
+            </div>
+
+            {% if student.portal_user %}
+
+                <div class="portal-account-summary">
+                    <div class="portal-account-user">
+                        <span class="portal-account-user-label">نام کاربری دانش‌آموز</span>
+                        <strong class="portal-account-username">{{ student.portal_user.username }}</strong>
+                    </div>
+                    <span class="portal-account-state {% if student.portal_user.is_active %}is-active{% else %}is-inactive{% endif %}">
+                        {% if student.portal_user.is_active %}قابل ورود{% else %}غیرفعال{% endif %}
+                    </span>
+                </div>
+
+                <p class="portal-account-caption">
+                    🔒 رمز عبور به‌صورت هش‌شده ذخیره می‌شود و امکان مشاهده رمز فعلی وجود ندارد.
+                    برای تغییر آن باید از قابلیت بازنشانی رمز استفاده شود.
+                </p>
+
+            {% else %}
+
+                <form
+                    method="post"
+                    action="{% url 'students:portal_account_create' student.id %}"
+                    class="portal-account-form"
+                >
+                    {% csrf_token %}
+
+                    <div class="portal-account-fields">
+                        <div class="portal-field">
+                            <label for="portal-username">نام کاربری</label>
+                            <input
+                                id="portal-username"
+                                type="text"
+                                name="username"
+                                maxlength="150"
+                                required
+                                autocomplete="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                placeholder="مثلاً student_001"
+                            >
+                            <span class="portal-field-hint">نام کاربری باید در کل سامانه یکتا باشد.</span>
+                        </div>
+
+                        <div class="portal-field">
+                            <label for="portal-password1">رمز عبور اولیه</label>
+                            <input
+                                id="portal-password1"
+                                type="password"
+                                name="password1"
+                                required
+                                autocomplete="new-password"
+                                placeholder="رمز عبور قوی وارد کن"
+                            >
+                            <span class="portal-field-hint">رمز عبور مطابق قوانین امنیتی سامانه بررسی می‌شود.</span>
+                        </div>
+
+                        <div class="portal-field">
+                            <label for="portal-password2">تکرار رمز عبور</label>
+                            <input
+                                id="portal-password2"
+                                type="password"
+                                name="password2"
+                                required
+                                autocomplete="new-password"
+                                placeholder="رمز را دوباره وارد کن"
+                            >
+                            <span class="portal-field-hint">برای اطمینان، رمز را دوباره وارد کن.</span>
+                        </div>
+                    </div>
+
+                    <div class="portal-form-footer">
+                        <div class="portal-security-hint">
+                            <span aria-hidden="true">🛡️</span>
+                            <span>این حساب به همین دانش‌آموز متصل می‌شود و نباید دسترسی مربی یا مدیریت داشته باشد.</span>
+                        </div>
+
+                        <button type="submit" class="portal-submit-button">
+                            <span aria-hidden="true">＋</span>
+                            ساخت حساب دانش‌آموز
+                        </button>
+                    </div>
+                </form>
+
+            {% endif %}
+
+        </section>
 
 
         <!-- ===================== STUDENT STATUS NOTE ===================== -->

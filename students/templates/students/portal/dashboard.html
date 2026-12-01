@@ -1,0 +1,967 @@
+
+{% extends "base.html" %}
+
+{% block title %}پنل من — کانون رویش{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   STUDENT DASHBOARD
+===================================================== */
+
+.portal-dashboard {
+    padding: 30px 0 60px;
+}
+
+/* ===================== WELCOME ===================== */
+
+.portal-welcome {
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(78,140,255,.15), transparent 40%),
+        var(--card);
+    box-shadow: var(--shadow);
+}
+
+.portal-welcome h1 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.portal-welcome p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.portal-student-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.portal-avatar {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: rgba(78,140,255,.12);
+    border: 1px solid rgba(78,140,255,.18);
+    font-size: 27px;
+}
+
+.portal-student-name {
+    color: var(--text);
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.portal-student-group {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* ===================== ATTENDANCE SUMMARY ===================== */
+
+.portal-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.portal-summary-box {
+    padding: 18px;
+    min-height: 105px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card);
+    transition: transform .2s ease;
+}
+
+.portal-summary-box:hover {
+    transform: translateY(-2px);
+}
+
+.portal-summary-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.portal-summary-number {
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.portal-summary-box.present {
+    border-bottom: 3px solid #35d49a;
+}
+
+.portal-summary-box.absent {
+    border-bottom: 3px solid #ff6678;
+}
+
+.portal-summary-box.excused {
+    border-bottom: 3px solid #e8ca6a;
+}
+
+/* ===================== GENERAL SECTIONS ===================== */
+
+.portal-section {
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.portal-section h2 {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.portal-section h3 {
+    color: var(--text);
+}
+
+.portal-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.portal-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+.portal-table th,
+.portal-table td {
+    padding: 14px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.portal-table th {
+    color: var(--text-muted);
+    font-weight: 900;
+    background: rgba(255,255,255,.025);
+}
+
+.portal-table td {
+    color: var(--text-soft);
+}
+
+.portal-table tbody tr {
+    transition: background .2s ease;
+}
+
+.portal-table tbody tr:hover td {
+    background: rgba(78,140,255,.035);
+}
+
+.portal-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===================== ATTENDANCE STATUS ===================== */
+
+.portal-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.portal-status.present {
+    color: #43d5a0;
+    background: rgba(67,213,160,.11);
+    border: 1px solid rgba(67,213,160,.18);
+}
+
+.portal-status.absent {
+    color: #ff8293;
+    background: rgba(255,102,120,.11);
+    border: 1px solid rgba(255,102,120,.18);
+}
+
+.portal-status.excused {
+    color: #e8cf79;
+    background: rgba(232,207,121,.11);
+    border: 1px solid rgba(232,207,121,.18);
+}
+
+/* ===================== FINANCIAL SUMMARY ===================== */
+
+.portal-finance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.portal-finance-box {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255,255,255,.025);
+    transition: transform .2s ease;
+}
+
+.portal-finance-box:hover {
+    transform: translateY(-2px);
+}
+
+.portal-finance-box span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.portal-finance-box strong {
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+    direction: rtl;
+    font-variant-numeric: tabular-nums;
+}
+
+.portal-finance-box.total {
+    border-bottom: 3px solid #6d9cff;
+}
+
+.portal-finance-box.paid {
+    border-bottom: 3px solid #35d49a;
+}
+
+.portal-finance-box.debt {
+    border-bottom: 3px solid #ff6678;
+}
+
+.portal-finance-box.paid strong {
+    color: #43d5a0;
+}
+
+.portal-finance-box.debt strong {
+    color: #ff8293;
+}
+
+.portal-finance-subtitle {
+    margin: 25px 0 15px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* ===================== FINANCIAL TABLE ===================== */
+
+.portal-finance-table {
+    min-width: 600px;
+}
+
+.portal-finance-table .remaining {
+    color: #ff8293;
+    font-weight: 900;
+}
+
+.portal-finance-table .settled {
+    color: #43d5a0;
+    font-weight: 900;
+}
+
+.portal-finance-table .amount {
+    color: var(--text);
+    font-weight: 800;
+}
+
+/* ===================== FINANCE NOTE ===================== */
+
+.portal-finance-note {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 17px;
+    padding: 16px;
+    border: 1px solid rgba(78,140,255,.18);
+    border-radius: 14px;
+    background: rgba(78,140,255,.055);
+}
+
+.portal-finance-note-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.portal-finance-note-icon {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+/* ===================== ADMIN CONTACT BUTTON ===================== */
+
+.portal-admin-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 15px;
+    border: 1px solid rgba(91,151,255,.20);
+    border-radius: 13px;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(57,124,232,.08),
+            rgba(117,94,232,.08)
+        );
+}
+
+.portal-admin-contact-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.portal-admin-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(78,140,255,.20);
+    border-radius: 12px;
+    background: rgba(78,140,255,.11);
+    font-size: 21px;
+}
+
+.portal-admin-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.portal-admin-text span {
+    display: block;
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.portal-admin-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid rgba(135,174,255,.28);
+    border-radius: 11px;
+    background: linear-gradient(120deg, #397ce8, #755ee8);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 7px 18px rgba(59,105,220,.19);
+    transition: all .25s ease;
+}
+
+.portal-admin-link:hover {
+    color: #fff;
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 11px 23px rgba(59,105,220,.30);
+}
+
+.portal-admin-link:active {
+    transform: translateY(0);
+}
+
+.portal-admin-link:focus-visible {
+    outline: 3px solid rgba(78,140,255,.35);
+    outline-offset: 3px;
+}
+
+.portal-admin-link .link-arrow {
+    font-size: 15px;
+}
+
+/* ===================== EMPTY STATE ===================== */
+
+.portal-empty {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 2;
+    border: 1px dashed var(--border);
+    border-radius: 13px;
+    background: rgba(255,255,255,.015);
+}
+
+/* ===================== LOGOUT ===================== */
+
+.portal-logout-form {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.portal-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid rgba(255,102,120,.25);
+    border-radius: 10px;
+    background: rgba(255,102,120,.08);
+    color: #ff8293;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.portal-logout-button:hover {
+    background: rgba(255,102,120,.15);
+    transform: translateY(-1px);
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media(max-width: 850px) {
+
+    .portal-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portal-finance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .portal-dashboard {
+        padding-top: 20px;
+    }
+
+    .portal-welcome,
+    .portal-section {
+        padding: 17px;
+    }
+
+    .portal-summary-box {
+        padding: 13px;
+    }
+
+    .portal-summary-number {
+        font-size: 23px;
+    }
+
+    .portal-finance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-finance-box {
+        padding: 15px;
+    }
+
+    .portal-finance-box strong {
+        font-size: 19px;
+    }
+
+    .portal-table th,
+    .portal-table td {
+        padding: 11px 8px;
+        font-size: 10px;
+    }
+
+    .portal-admin-contact {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .portal-admin-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+</style>
+
+
+<div class="portal-dashboard">
+
+    <div class="container" dir="rtl">
+
+        <!-- ==============================
+             WELCOME
+        ============================== -->
+
+        <section class="portal-welcome">
+
+            <h1>
+                خوش آمدی 👋
+            </h1>
+
+            <p>
+                به پنل اختصاصی دانش‌آموزی کانون فرهنگی تربیتی رویش خوش آمدی.
+                در این قسمت می‌توانی اطلاعات، سوابق حضور و غیاب و وضعیت مالی خودت را مشاهده کنی.
+            </p>
+
+            <div class="portal-student-info">
+
+                <div class="portal-avatar">
+                    🎓
+                </div>
+
+                <div>
+
+                    <div class="portal-student-name">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </div>
+
+                    <div class="portal-student-group">
+
+                        {% if student.group %}
+                            گروه: {{ student.group.name }}
+                        {% else %}
+                            بدون گروه
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             ATTENDANCE SUMMARY
+        ============================== -->
+
+        <section class="portal-summary-grid">
+
+            <div class="portal-summary-box">
+
+                <div class="portal-summary-label">
+                    کل ثبت‌ها
+                </div>
+
+                <div class="portal-summary-number">
+                    {{ summary.total|default:0 }}
+                </div>
+
+            </div>
+
+
+            <div class="portal-summary-box present">
+
+                <div class="portal-summary-label">
+                    تعداد حضور
+                </div>
+
+                <div class="portal-summary-number">
+                    {{ summary.present|default:0 }}
+                </div>
+
+            </div>
+
+
+            <div class="portal-summary-box absent">
+
+                <div class="portal-summary-label">
+                    تعداد غیبت
+                </div>
+
+                <div class="portal-summary-number">
+                    {{ summary.absent|default:0 }}
+                </div>
+
+            </div>
+
+
+            <div class="portal-summary-box excused">
+
+                <div class="portal-summary-label">
+                    غیبت موجه
+                </div>
+
+                <div class="portal-summary-number">
+                    {{ summary.excused|default:0 }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             FINANCIAL INFORMATION
+        ============================== -->
+
+        <section class="portal-section">
+
+            <h2>
+                💰 وضعیت مالی من
+            </h2>
+
+
+            <!-- FINANCIAL SUMMARY -->
+
+            <div class="portal-finance-grid">
+
+                <div class="portal-finance-box total">
+
+                    <span>
+                        مجموع بدهی‌های ثبت‌شده
+                    </span>
+
+                    <strong>
+                        {{ total_charge|floatformat:0 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="portal-finance-box paid">
+
+                    <span>
+                        مجموع پرداختی
+                    </span>
+
+                    <strong>
+                        {{ total_paid|floatformat:0 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="portal-finance-box debt">
+
+                    <span>
+                        مانده بدهی
+                    </span>
+
+                    <strong>
+                        {{ total_debt|floatformat:0 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHARGES DETAILS -->
+
+            <h3 class="portal-finance-subtitle">
+                📋 جزئیات بدهی‌ها و پرداخت‌ها
+            </h3>
+
+
+            {% if charge_details %}
+
+                <div class="portal-table-wrapper">
+
+                    <table class="portal-table portal-finance-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>عنوان بدهی</th>
+                                <th>مبلغ کل</th>
+                                <th>پرداختی</th>
+                                <th>مانده</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for charge in charge_details %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ charge.title }}
+                                    </td>
+
+                                    <td class="amount">
+                                        {{ charge.amount|floatformat:0 }}
+                                    </td>
+
+                                    <td>
+                                        {{ charge.paid|floatformat:0 }}
+                                    </td>
+
+                                    <td class="{% if charge.remaining > 0 %}remaining{% else %}settled{% endif %}">
+
+                                        {{ charge.remaining|floatformat:0 }}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="portal-empty">
+                    🎉 در حال حاضر هیچ بدهی مالی برای شما ثبت نشده است.
+                </div>
+
+            {% endif %}
+
+
+            <!-- FINANCIAL NOTE -->
+
+            <div class="portal-finance-note">
+
+                <div class="portal-finance-note-text">
+
+                    <span class="portal-finance-note-icon">
+                        🔒
+                    </span>
+
+                    <span>
+                        اطلاعات مالی نمایش داده‌شده فقط مربوط به حساب کاربری خودت است.
+                        برای پیگیری پرداخت‌ها، دریافت راهنمایی یا پرسیدن سؤالات مالی می‌توانی با ادمین کانون در ارتباط باشی.
+                    </span>
+
+                </div>
+
+
+                <!-- ADMIN CONTACT -->
+
+                <div class="portal-admin-contact">
+
+                    <div class="portal-admin-contact-info">
+
+                        <div class="portal-admin-icon">
+                            💬
+                        </div>
+
+                        <div class="portal-admin-text">
+
+                            <strong>
+                                پشتیبانی کانون رویش
+                            </strong>
+
+                            <span>
+                                برای پیگیری امور مالی و ارتباط با مسئول کانون
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="https://eitaa.com/@kanoonerooyesh_admin"
+                        class="portal-admin-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="ارتباط با ادمین کانون در ایتا"
+                    >
+
+                        <span>
+                            ارتباط با ادمین
+                        </span>
+
+                        <span class="link-arrow">
+                            ↗
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             ATTENDANCE HISTORY
+        ============================== -->
+
+        <section class="portal-section">
+
+            <h2>
+                📋 آخرین سوابق حضور و غیاب
+            </h2>
+
+
+            {% if attendances %}
+
+                <div class="portal-table-wrapper">
+
+                    <table class="portal-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>تاریخ</th>
+                                <th>نوع برنامه</th>
+                                <th>عنوان</th>
+                                <th>وضعیت</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for attendance in attendances %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ attendance.date }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ attendance.get_attendance_type_display }}
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if attendance.title %}
+                                            {{ attendance.title }}
+                                        {% else %}
+                                            بدون عنوان
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if attendance.status == "present" %}
+
+                                            <span class="portal-status present">
+                                                حاضر
+                                            </span>
+
+                                        {% elif attendance.status == "absent" %}
+
+                                            <span class="portal-status absent">
+                                                غایب
+                                            </span>
+
+                                        {% elif attendance.status == "excused" %}
+
+                                            <span class="portal-status excused">
+                                                موجه
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="portal-empty">
+                    هنوز سابقه حضور و غیابی برای شما ثبت نشده است.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ==============================
+             LOGOUT
+        ============================== -->
+
+        <form
+            method="post"
+            action="{% url 'students:portal_logout' %}"
+            class="portal-logout-form"
+        >
+
+            {% csrf_token %}
+
+            <button type="submit" class="portal-logout-button">
+
+                <span>↪</span>
+
+                خروج از حساب کاربری
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

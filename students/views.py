@@ -1,4 +1,12 @@
-
+from functools import wraps
+from decimal import Decimal
+from django.contrib.auth import (
+    authenticate,
+    login as auth_login,
+    logout as auth_logout,
+)
+from django.http import HttpResponseForbidden
+from django.views.decorators.http import require_POST
 from datetime import datetime
 from django.core.paginator import Paginator
 from django.shortcuts import render
@@ -11,7 +19,8 @@ from .forms import (
     StudentGroupForm,
     CounselingSessionForm,
 )
-
+from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from .forms import (
     StudentCreateForm,
     StudentGroupForm,
@@ -27,7 +36,13 @@ from .models import (
     CounselingSession,
 )
 from django.db.models import Count, Prefetch, Q
-
+from .forms import (
+    StudentCreateForm,
+    StudentGroupForm,
+    CounselingSessionForm,
+    StudentUpdateForm,
+    StudentPortalCreateForm,
+)
 # --------------------------------------------------
 # بررسی دسترسی
 # --------------------------------------------------
@@ -181,6 +196,120 @@ def student_detail(request, student_id):
             "summary": summary,
             "type_summary": type_summary,
         }
+    )
+
+# ==================================================
+# ایجاد حساب کاربری دانش‌آموز
+# ==================================================
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+def student_portal_account_create(request, student_id):
+
+    if request.method != "POST":
+        return redirect(
+            "students:detail",
+            student_id=student_id
+        )
+
+    # مربی فقط دانش‌آموزان خودش را می‌تواند مدیریت کند
+    student = get_object_or_404(
+        get_coach_students(request.user),
+        id=student_id
+    )
+
+    # جلوگیری از ساخت حساب تکراری برای دانش‌آموز
+    if student.portal_user_id:
+
+        messages.error(
+            request,
+            "این دانش‌آموز از قبل حساب کاربری دارد."
+        )
+
+        return redirect(
+            "students:detail",
+            student_id=student.id
+        )
+
+    form = StudentPortalCreateForm(
+        request.POST,
+        student=student
+    )
+
+    if not form.is_valid():
+
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(request, error)
+
+        return redirect(
+            "students:detail",
+            student_id=student.id
+        )
+
+    UserModel = get_user_model()
+
+    try:
+
+        with transaction.atomic():
+
+            # بررسی مجدد برای جلوگیری از ایجاد حساب هم‌زمان
+            student = get_object_or_404(
+                get_coach_students(request.user).select_for_update(),
+                id=student_id
+            )
+
+            if student.portal_user_id:
+
+                messages.error(
+                    request,
+                    "برای این دانش‌آموز حساب کاربری قبلاً ایجاد شده است."
+                )
+
+                return redirect(
+                    "students:detail",
+                    student_id=student.id
+                )
+
+            # ایجاد حساب با سیستم احراز هویت Django
+            portal_user = UserModel.objects.create_user(
+                username=form.cleaned_data["username"],
+                password=form.cleaned_data["password1"],
+                first_name=student.first_name,
+                last_name=student.last_name,
+                is_staff=False,
+                is_superuser=False,
+                is_active=student.is_active,
+            )
+
+            # اطمینان از نداشتن دسترسی گروهی یا مدیریتی
+            portal_user.groups.clear()
+            portal_user.user_permissions.clear()
+
+            # اتصال حساب به دانش‌آموز
+            student.portal_user = portal_user
+
+            student.save(
+                update_fields=["portal_user"]
+            )
+
+        messages.success(
+            request,
+            "حساب کاربری دانش‌آموز با موفقیت ایجاد شد."
+        )
+
+    except IntegrityError:
+
+        messages.error(
+            request,
+            "نام کاربری تکراری است یا حساب این دانش‌آموز هم‌زمان ایجاد شده است."
+        )
+
+    return redirect(
+        "students:detail",
+        student_id=student.id
     )
 
 
@@ -948,3 +1077,217 @@ def student_update(request, student_id):
             "form": form,
         }
     )
+
+
+# ==================================================
+# پنل اختصاصی دانش‌آموز
+# ==================================================
+
+
+# --------------------------------------------------
+# ورود دانش‌آموز
+# --------------------------------------------------
+
+def student_portal_login(request):
+
+    # اگر دانش‌آموز قبلاً وارد شده است
+    if request.user.is_authenticated:
+
+        try:
+            student = request.user.student_profile
+        except Student.DoesNotExist:
+            student = None
+
+        if (
+            student
+            and student.is_active
+            and request.user.is_active
+            and not request.user.is_staff
+            and not request.user.is_superuser
+        ):
+            return redirect("students:portal_dashboard")
+
+    if request.method == "POST":
+
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+
+            try:
+                student = user.student_profile
+            except Student.DoesNotExist:
+                student = None
+
+            # فقط حساب متصل به دانش‌آموز اجازه ورود دارد
+            if (
+                student
+                and student.is_active
+                and user.is_active
+                and not user.is_staff
+                and not user.is_superuser
+            ):
+
+                auth_login(request, user)
+
+                return redirect("students:portal_dashboard")
+
+        messages.error(
+            request,
+            "نام کاربری یا رمز عبور صحیح نیست."
+        )
+
+    return render(
+        request,
+        "students/portal/login.html"
+    )
+
+
+# --------------------------------------------------
+# کنترل دسترسی اختصاصی دانش‌آموز
+# --------------------------------------------------
+
+def student_portal_required(view_func):
+
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect("students:portal_login")
+
+        # جلوگیری از ورود مربی و مدیر به پنل دانش‌آموز
+        if request.user.is_staff or request.user.is_superuser:
+            return HttpResponseForbidden(
+                "شما اجازه دسترسی به پنل دانش‌آموز را ندارید."
+            )
+
+        try:
+            student = request.user.student_profile
+
+        except Student.DoesNotExist:
+            return HttpResponseForbidden(
+                "این حساب به هیچ دانش‌آموزی متصل نیست."
+            )
+
+        # بررسی فعال بودن حساب و پرونده دانش‌آموز
+        if not request.user.is_active or not student.is_active:
+
+            auth_logout(request)
+
+            messages.error(
+                request,
+                "حساب کاربری شما غیرفعال است."
+            )
+
+            return redirect("students:portal_login")
+
+        request.student = student
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
+
+# --------------------------------------------------
+# داشبورد اصلی دانش‌آموز
+# --------------------------------------------------
+
+@student_portal_required
+def student_portal_dashboard(request):
+
+    student = request.student
+
+    # -------------------------------
+    # آمار حضور و غیاب
+    # -------------------------------
+
+    attendance_queryset = Attendance.objects.filter(
+        student=student
+    )
+
+    summary = attendance_queryset.aggregate(
+        total=Count("id"),
+        present=Count("id", filter=Q(status="present")),
+        absent=Count("id", filter=Q(status="absent")),
+        excused=Count("id", filter=Q(status="excused")),
+    )
+
+    recent_attendances = attendance_queryset.order_by(
+        "-date",
+        "-created_at"
+    )[:10]
+
+    # -------------------------------
+    # محاسبه وضعیت مالی دانش‌آموز
+    # -------------------------------
+
+    charges = student.charges.prefetch_related(
+        "payments"
+    ).all()
+
+    charge_details = []
+
+    total_charge = Decimal("0")
+    total_paid = Decimal("0")
+    total_debt = Decimal("0")
+
+    for charge in charges:
+
+        paid_amount = sum(
+            (
+                payment.amount
+                for payment in charge.payments.all()
+            ),
+            Decimal("0")
+        )
+
+        remaining = max(
+            charge.amount - paid_amount,
+            Decimal("0")
+        )
+
+        total_charge += charge.amount
+        total_paid += paid_amount
+        total_debt += remaining
+
+        charge_details.append({
+            "title": charge.title,
+            "amount": charge.amount,
+            "paid": paid_amount,
+            "remaining": remaining,
+        })
+
+    # -------------------------------
+    # ارسال اطلاعات به قالب
+    # -------------------------------
+
+    return render(
+        request,
+        "students/portal/dashboard.html",
+        {
+            "student": student,
+            "summary": summary,
+            "attendances": recent_attendances,
+
+            "charge_details": charge_details,
+            "total_charge": total_charge,
+            "total_paid": total_paid,
+            "total_debt": total_debt,
+
+        }
+    )
+# --------------------------------------------------
+# خروج دانش‌آموز
+# --------------------------------------------------
+
+@require_POST
+def student_portal_logout(request):
+
+    auth_logout(request)
+
+    return redirect("students:portal_login")

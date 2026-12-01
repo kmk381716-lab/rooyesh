@@ -1,0 +1,189 @@
+
+{% extends "base.html" %}
+
+{% block title %}ورود دانش‌آموز — کانون رویش{% endblock %}
+
+{% block content %}
+
+<style>
+.portal-login-wrapper {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.portal-login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.portal-login-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 19px;
+    background: rgba(78, 140, 255, .12);
+    font-size: 30px;
+}
+
+.portal-login-card h1 {
+    text-align: center;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.portal-login-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.portal-login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.portal-login-field label {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.portal-login-field input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(255,255,255,.035);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    direction: ltr;
+    text-align: left;
+}
+
+.portal-login-field input:focus {
+    border-color: var(--blue);
+}
+
+.portal-login-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(120deg, var(--blue), var(--purple));
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.portal-login-messages {
+    margin-bottom: 18px;
+}
+
+.portal-login-message {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 102, 120, .09);
+    color: #ff8998;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+</style>
+
+<div class="portal-login-wrapper">
+
+    <div class="portal-login-card" dir="rtl">
+
+        <div class="portal-login-icon">
+            🎓
+        </div>
+
+        <h1>پنل دانش‌آموز</h1>
+
+        <p class="portal-login-subtitle">
+            به سامانه کانون فرهنگی تربیتی رویش خوش آمدید.
+        </p>
+
+        {% if messages %}
+            <div class="portal-login-messages">
+                {% for message in messages %}
+                    <div class="portal-login-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="portal-login-field">
+
+                <label for="username">
+                    نام کاربری
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    id="username"
+                    required
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    placeholder="نام کاربری خود را وارد کنید"
+                >
+
+            </div>
+
+            <div class="portal-login-field">
+
+                <label for="password">
+                    رمز عبور
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="رمز عبور خود را وارد کنید"
+                >
+
+            </div>
+
+            <button type="submit" class="portal-login-button">
+                ورود به پنل دانش‌آموز
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

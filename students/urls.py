@@ -105,5 +105,30 @@ urlpatterns = [
         views.student_update,
         name="student_edit"
     ),
+    path(
+        "<int:student_id>/portal-account/create/",
+        views.student_portal_account_create,
+        name="portal_account_create"
+    ),
+    # ==================================================
+    # STUDENT PORTAL
+    # ==================================================
 
+    path(
+        "portal/login/",
+        views.student_portal_login,
+        name="portal_login"
+    ),
+
+    path(
+        "portal/",
+        views.student_portal_dashboard,
+        name="portal_dashboard"
+    ),
+
+    path(
+        "portal/logout/",
+        views.student_portal_logout,
+        name="portal_logout"
+    ),
 ]

@@ -38,6 +38,15 @@ class Student(models.Model):
         verbose_name="مربی"
     )
 
+    portal_user = models.OneToOneField(
+        User,
+        on_delete=models.SET_NULL,
+        related_name="student_profile",
+        blank=True,
+        null=True,
+        verbose_name="حساب کاربری دانش‌آموز"
+    )
+
     first_name = models.CharField(
         max_length=100,
         verbose_name="نام"
