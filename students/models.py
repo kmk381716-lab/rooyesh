@@ -47,6 +47,11 @@ class Student(models.Model):
         verbose_name="حساب کاربری دانش‌آموز"
     )
 
+    must_change_password = models.BooleanField(
+        default=False,
+        verbose_name="الزام به تغییر رمز عبور"
+    )
+
     first_name = models.CharField(
         max_length=100,
         verbose_name="نام"
