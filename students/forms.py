@@ -1,5 +1,6 @@
 
 from django import forms
+from home.forms import JalaliDateField
 from .models import Student, StudentGroup
 from .models import (
     Student,
@@ -117,6 +118,8 @@ class StudentGroupForm(forms.ModelForm):
 
 class CounselingSessionForm(forms.ModelForm):
 
+    date = JalaliDateField(label="تاریخ جلسه", required=True)
+
     class Meta:
         model = CounselingSession
 
@@ -129,13 +132,6 @@ class CounselingSessionForm(forms.ModelForm):
         widgets = {
             "student": forms.Select(
                 attrs={
-                    "class": "form-control"
-                }
-            ),
-
-            "date": forms.DateInput(
-                attrs={
-                    "type": "date",
                     "class": "form-control"
                 }
             ),

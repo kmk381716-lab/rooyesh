@@ -1,3 +1,4 @@
+{% load jalali %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="dark">
 
@@ -1143,8 +1144,8 @@
                         {% if field.field_type == "date" %}
                             <hr><h4>محدودیت تاریخ</h4>
                             <div class="grid-2">
-                                <div class="field-group"><span>حداقل تاریخ:</span><input type="date" name="min_date" value="{{ field.min_date|date:'Y-m-d' }}"></div>
-                                <div class="field-group"><span>حداکثر تاریخ:</span><input type="date" name="max_date" value="{{ field.max_date|date:'Y-m-d' }}"></div>
+                                <div class="field-group"><span>حداقل تاریخ:</span><input type="text" name="min_date" class="jalali-date-input" placeholder="۱۴۰۵/۰۹/۱۲" value="{{ field.min_date|jalali_date }}"></div>
+                                <div class="field-group"><span>حداکثر تاریخ:</span><input type="text" name="max_date" class="jalali-date-input" placeholder="۱۴۰۵/۰۹/۱۲" value="{{ field.max_date|jalali_date }}"></div>
                             </div>
                         {% endif %}
 

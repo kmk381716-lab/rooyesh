@@ -13,6 +13,7 @@ from django.db.models import Count
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
+from home.utils.jalali import parse_jalali_date
 
 from .models import (
     DynamicForm,
@@ -308,8 +309,10 @@ def field_update(request, pk, field_id):
             if name in ["required", "is_active"]:
                 value = parse_boolean(value)
 
-            else:
+            elif name in ["min_date", "max_date"]:
+                value = parse_jalali_date(value) if value else None
 
+            else:
                 model_field = FormField._meta.get_field(name)
 
                 if value == "" and model_field.null:

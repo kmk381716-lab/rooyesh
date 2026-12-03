@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load jalali %}
 
 {% block title %}ثبت حضور و غیاب — کانون رویش{% endblock %}
 
@@ -468,10 +469,14 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
                     <div class="form-group">
                         <label for="date">تاریخ</label>
                         <input
-                            type="date"
+                            type="text"
                             name="date"
                             id="date"
-                            value="{{ today|date:'Y-m-d' }}"
+                            class="jalali-date-input"
+                            placeholder="۱۴۰۵/۰۹/۱۲"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            value="{{ today|jalali_date }}"
                             required
                         >
                     </div>
