@@ -7,10 +7,11 @@ from django.contrib.auth import (
 )
 from django.http import HttpResponseForbidden
 from django.views.decorators.http import require_POST
-from datetime import datetime
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from django.utils import timezone
+from django.core.exceptions import ValidationError
+from home.utils.jalali import parse_jalali_date
 from django.db.models import Count, Prefetch, Q
 from django.contrib.auth.decorators import user_passes_test
 from django.db.models import Count, Q
@@ -365,12 +366,9 @@ def attendance_create(request):
 
         try:
 
-            attendance_date = datetime.strptime(
-                attendance_date,
-                "%Y-%m-%d"
-            ).date()
+            attendance_date = parse_jalali_date(attendance_date)
 
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, ValidationError):
 
             return render(
                 request,

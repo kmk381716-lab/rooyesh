@@ -1,3 +1,4 @@
+{% load jalali %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -2136,7 +2137,7 @@
 
                             ·
 
-                            {{ charge.created_at|date:"Y/m/d" }}
+                            {{ charge.created_at|jalali_date }}
 
                             ·
 
@@ -2229,7 +2230,7 @@
 
                                         <span class="payment-date">
 
-                                            {{ payment.created_at|date:"Y/m/d - H:i" }}
+                                            {{ payment.created_at|jalali_date:"%Y/%m/%d - %H:%M" }}
 
                                         </span>
 

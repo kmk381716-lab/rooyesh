@@ -1,5 +1,6 @@
 
 {% extends "base.html" %}
+{% load jalali %}
 
 {% block title %}آرشیو جلسات مشاوره — کانون رویش{% endblock %}
 
@@ -618,7 +619,7 @@ body.light .counseling-search-input {
 
                         <div class="counseling-session-date">
                             📅
-                            {{ session.date|date:"Y/m/d" }}
+                            {{ session.date|jalali_date }}
                         </div>
 
 

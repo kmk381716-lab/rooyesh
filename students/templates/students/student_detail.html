@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load jalali %}
 
 {% block title %}{{ student.first_name }} {{ student.last_name }} — کانون رویش{% endblock %}
 
@@ -1626,7 +1627,7 @@ body.light .empty {
                                 <tr>
 
                                     <td>
-                                        {{ attendance.date }}
+                                        {{ attendance.date|jalali_date }}
                                     </td>
 
 

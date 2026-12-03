@@ -1,88 +1,21 @@
 
-import re
-import jdatetime
 
 from django import forms
 from django.core.exceptions import ValidationError
 
 from .models import DynamicForm
+from home.utils.jalali import format_jalali_date, parse_jalali_date
 
 
 # ============================================================
-# تبدیل ارقام فارسی و عربی به انگلیسی
+# توابع سازگاری برای فرم تنظیمات فرم‌ساز
 # ============================================================
-
-def normalize_digits(value):
-
-    return str(value).translate(
-        str.maketrans(
-            "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
-            "01234567890123456789"
-        )
-    )
-
-
-# ============================================================
-# تبدیل تاریخ شمسی به میلادی
-# ============================================================
-
 def jalali_to_gregorian(value):
+    return parse_jalali_date(value)
 
-    if not value:
-        return None
-
-    value = normalize_digits(value.strip())
-
-    value = value.replace("-", "/")
-
-    match = re.fullmatch(
-        r"(\d{4})/(\d{1,2})/(\d{1,2})",
-        value
-    )
-
-    if not match:
-        raise ValidationError(
-            "تاریخ را به شکل ۱۴۰۵/۰۹/۰۷ وارد کنید."
-        )
-
-    year, month, day = map(int, match.groups())
-
-    try:
-
-        return jdatetime.date(
-            year,
-            month,
-            day
-        ).togregorian()
-
-    except ValueError:
-
-        raise ValidationError(
-            "تاریخ شمسی واردشده معتبر نیست."
-        )
-
-
-# ============================================================
-# نمایش تاریخ میلادی به شمسی
-# ============================================================
 
 def gregorian_to_jalali(value):
-
-    if not value:
-        return ""
-
-    jalali_date = jdatetime.date.fromgregorian(
-        date=value
-    )
-
-    result = jalali_date.strftime("%Y/%m/%d")
-
-    return normalize_digits(result).translate(
-        str.maketrans(
-            "0123456789",
-            "۰۱۲۳۴۵۶۷۸۹"
-        )
-    )
+    return format_jalali_date(value)
 
 
 # ============================================================

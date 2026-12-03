@@ -1,5 +1,6 @@
 
 {% extends "base.html" %}
+{% load jalali %}
 
 {% block title %}جزئیات جلسه مشاوره — کانون رویش{% endblock %}
 
@@ -377,7 +378,7 @@
                     <small>📅 تاریخ جلسه</small>
 
                     <strong>
-                        {{ session.date|date:"Y/m/d" }}
+                        {{ session.date|jalali_date }}
                     </strong>
 
                 </div>
@@ -399,7 +400,7 @@
                     <small>🕒 تاریخ ثبت در سامانه</small>
 
                     <strong>
-                        {{ session.created_at|date:"Y/m/d - H:i" }}
+                        {{ session.created_at|jalali_date:"%Y/%m/%d - %H:%M" }}
                     </strong>
 
                 </div>
