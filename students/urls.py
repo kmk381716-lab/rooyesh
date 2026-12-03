@@ -110,6 +110,11 @@ urlpatterns = [
         views.student_portal_account_create,
         name="portal_account_create"
     ),
+    path(
+        "<int:student_id>/portal-account/reset-password/",
+        views.student_portal_account_reset_password,
+        name="portal_account_reset_password"
+    ),
     # ==================================================
     # STUDENT PORTAL
     # ==================================================
@@ -118,6 +123,12 @@ urlpatterns = [
         "portal/login/",
         views.student_portal_login,
         name="portal_login"
+    ),
+
+    path(
+        "portal/change-password/",
+        views.student_portal_change_password,
+        name="portal_change_password"
     ),
 
     path(

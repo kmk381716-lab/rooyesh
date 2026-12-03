@@ -1328,9 +1328,56 @@ body.light .empty {
                 </div>
 
                 <p class="portal-account-caption">
-                    🔒 رمز عبور به‌صورت هش‌شده ذخیره می‌شود و امکان مشاهده رمز فعلی وجود ندارد.
-                    برای تغییر آن باید از قابلیت بازنشانی رمز استفاده شود.
+                    🔒 رمز فعلی قابل مشاهده نیست و به‌صورت امن ذخیره می‌شود.
+                    {% if student.must_change_password %}
+                        دانش‌آموز پس از ورود باید رمز شخصی خود را تعیین کند.
+                    {% else %}
+                        دانش‌آموز می‌تواند از پنل خودش رمز را تغییر دهد.
+                    {% endif %}
                 </p>
+
+                <form
+                    method="post"
+                    action="{% url 'students:portal_account_reset_password' student.id %}"
+                    class="portal-account-form"
+                >
+                    {% csrf_token %}
+                    <div class="portal-account-fields">
+                        <div class="portal-field">
+                            <label for="reset-portal-password1">رمز موقت جدید</label>
+                            <input
+                                id="reset-portal-password1"
+                                type="password"
+                                name="password1"
+                                required
+                                autocomplete="new-password"
+                                placeholder="رمز موقت قوی وارد کنید"
+                            >
+                            <span class="portal-field-hint">این رمز فقط برای ورود موقت است.</span>
+                        </div>
+                        <div class="portal-field">
+                            <label for="reset-portal-password2">تکرار رمز موقت</label>
+                            <input
+                                id="reset-portal-password2"
+                                type="password"
+                                name="password2"
+                                required
+                                autocomplete="new-password"
+                                placeholder="رمز موقت را دوباره وارد کنید"
+                            >
+                            <span class="portal-field-hint">رمز باید با قوانین امنیتی سامانه سازگار باشد.</span>
+                        </div>
+                    </div>
+                    <div class="portal-form-footer">
+                        <div class="portal-security-hint">
+                            <span aria-hidden="true">🛡️</span>
+                            <span>پس از بازنشانی، ورودهای قبلی نامعتبر می‌شوند و دانش‌آموز در ورود بعدی باید رمز شخصی تعیین کند.</span>
+                        </div>
+                        <button type="submit" class="portal-submit-button">
+                            بازنشانی و تعیین رمز موقت
+                        </button>
+                    </div>
+                </form>
 
             {% else %}
 
@@ -1368,7 +1415,7 @@ body.light .empty {
                                 autocomplete="new-password"
                                 placeholder="رمز عبور قوی وارد کن"
                             >
-                            <span class="portal-field-hint">رمز عبور مطابق قوانین امنیتی سامانه بررسی می‌شود.</span>
+                            <span class="portal-field-hint">این رمز موقت است؛ دانش‌آموز پس از اولین ورود باید رمز شخصی جدید انتخاب کند.</span>
                         </div>
 
                         <div class="portal-field">
@@ -1393,7 +1440,7 @@ body.light .empty {
 
                         <button type="submit" class="portal-submit-button">
                             <span aria-hidden="true">＋</span>
-                            ساخت حساب دانش‌آموز
+                            ساخت حساب و تعیین رمز موقت
                         </button>
                     </div>
                 </form>

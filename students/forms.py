@@ -301,3 +301,126 @@ class StudentPortalCreateForm(forms.Form):
                     self.add_error("password1", error)
 
         return cleaned_data
+
+# ==================================================
+# فرم تعیین رمز موقت توسط مربی
+# ==================================================
+
+class StudentPortalPasswordResetForm(forms.Form):
+
+    password1 = forms.CharField(
+        label="رمز موقت جدید",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "autocomplete": "new-password",
+            "placeholder": "رمز موقت قوی وارد کنید",
+        })
+    )
+
+    password2 = forms.CharField(
+        label="تکرار رمز موقت",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "autocomplete": "new-password",
+            "placeholder": "رمز موقت را دوباره وارد کنید",
+        })
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get("password1")
+        password2 = cleaned_data.get("password2")
+
+        if not password1 or not password2:
+            return cleaned_data
+
+        if password1 != password2:
+            self.add_error(
+                "password2",
+                "رمزهای عبور با یکدیگر مطابقت ندارند."
+            )
+            return cleaned_data
+
+        try:
+            validate_password(password1, user=self.user)
+        except ValidationError as error:
+            self.add_error("password1", error)
+
+        return cleaned_data
+
+
+# ==================================================
+# فرم تغییر رمز توسط خود دانش‌آموز
+# ==================================================
+
+class StudentPortalPasswordChangeForm(forms.Form):
+
+    current_password = forms.CharField(
+        label="رمز فعلی یا موقت",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "autocomplete": "current-password",
+            "placeholder": "رمز فعلی یا موقت را وارد کنید",
+        })
+    )
+
+    new_password1 = forms.CharField(
+        label="رمز عبور جدید",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "autocomplete": "new-password",
+            "placeholder": "رمز شخصی جدید را وارد کنید",
+        })
+    )
+
+    new_password2 = forms.CharField(
+        label="تکرار رمز عبور جدید",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "autocomplete": "new-password",
+            "placeholder": "رمز جدید را دوباره وارد کنید",
+        })
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_current_password(self):
+        current_password = self.cleaned_data.get("current_password")
+        if self.user and current_password and not self.user.check_password(current_password):
+            raise forms.ValidationError("رمز فعلی صحیح نیست.")
+        return current_password
+
+    def clean(self):
+        cleaned_data = super().clean()
+        new_password1 = cleaned_data.get("new_password1")
+        new_password2 = cleaned_data.get("new_password2")
+
+        if not new_password1 or not new_password2:
+            return cleaned_data
+
+        if new_password1 != new_password2:
+            self.add_error(
+                "new_password2",
+                "رمزهای عبور جدید با یکدیگر مطابقت ندارند."
+            )
+            return cleaned_data
+
+        if self.user and self.user.check_password(new_password1):
+            self.add_error(
+                "new_password1",
+                "رمز جدید باید با رمز فعلی متفاوت باشد."
+            )
+            return cleaned_data
+
+        try:
+            validate_password(new_password1, user=self.user)
+        except ValidationError as error:
+            self.add_error("new_password1", error)
+
+        return cleaned_data

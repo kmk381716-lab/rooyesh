@@ -4,6 +4,7 @@ from django.contrib.auth import (
     authenticate,
     login as auth_login,
     logout as auth_logout,
+    update_session_auth_hash,
 )
 from django.http import HttpResponseForbidden
 from django.views.decorators.http import require_POST
@@ -43,6 +44,8 @@ from .forms import (
     CounselingSessionForm,
     StudentUpdateForm,
     StudentPortalCreateForm,
+    StudentPortalPasswordResetForm,
+    StudentPortalPasswordChangeForm,
 )
 # --------------------------------------------------
 # بررسی دسترسی
@@ -289,11 +292,12 @@ def student_portal_account_create(request, student_id):
             portal_user.groups.clear()
             portal_user.user_permissions.clear()
 
-            # اتصال حساب به دانش‌آموز
+            # رمز اولیه موقت است؛ دانش‌آموز باید پس از ورود آن را عوض کند.
             student.portal_user = portal_user
+            student.must_change_password = True
 
             student.save(
-                update_fields=["portal_user"]
+                update_fields=["portal_user", "must_change_password"]
             )
 
         messages.success(
@@ -312,6 +316,68 @@ def student_portal_account_create(request, student_id):
         "students:detail",
         student_id=student.id
     )
+
+
+# ==================================================
+# بازنشانی رمز دانش‌آموز توسط مربی
+# ==================================================
+
+@user_passes_test(
+    can_manage_students,
+    login_url="/coaches/login/"
+)
+@require_POST
+def student_portal_account_reset_password(request, student_id):
+
+    student = get_object_or_404(
+        get_coach_students(request.user).select_related("portal_user"),
+        id=student_id
+    )
+
+    if not student.portal_user_id:
+        messages.error(request, "ابتدا برای این دانش‌آموز حساب کاربری بسازید.")
+        return redirect("students:detail", student_id=student.id)
+
+    if student.portal_user.is_staff or student.portal_user.is_superuser:
+        messages.error(request, "بازنشانی رمز حساب‌های کارکنان یا مدیران از این بخش مجاز نیست.")
+        return redirect("students:detail", student_id=student.id)
+
+    form = StudentPortalPasswordResetForm(
+        request.POST,
+        user=student.portal_user
+    )
+
+    if not form.is_valid():
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(request, error)
+        return redirect("students:detail", student_id=student.id)
+
+    with transaction.atomic():
+        student = get_object_or_404(
+            get_coach_students(request.user).select_for_update().select_related("portal_user"),
+            id=student_id
+        )
+
+        if not student.portal_user_id:
+            messages.error(request, "حساب کاربری این دانش‌آموز وجود ندارد.")
+            return redirect("students:detail", student_id=student.id)
+
+        if student.portal_user.is_staff or student.portal_user.is_superuser:
+            messages.error(request, "بازنشانی رمز حساب‌های کارکنان یا مدیران از این بخش مجاز نیست.")
+            return redirect("students:detail", student_id=student.id)
+
+        student.portal_user.set_password(form.cleaned_data["password1"])
+        student.portal_user.save(update_fields=["password"])
+
+        student.must_change_password = True
+        student.save(update_fields=["must_change_password"])
+
+    messages.success(
+        request,
+        "رمز موقت تنظیم شد. دانش‌آموز پس از ورود باید رمز شخصی جدیدی انتخاب کند."
+    )
+    return redirect("students:detail", student_id=student.id)
 
 
 # --------------------------------------------------
@@ -1103,6 +1169,8 @@ def student_portal_login(request):
             and not request.user.is_staff
             and not request.user.is_superuser
         ):
+            if student.must_change_password:
+                return redirect("students:portal_change_password")
             return redirect("students:portal_dashboard")
 
     if request.method == "POST":
@@ -1134,6 +1202,9 @@ def student_portal_login(request):
 
                 auth_login(request, user)
 
+                if student.must_change_password:
+                    return redirect("students:portal_change_password")
+
                 return redirect("students:portal_dashboard")
 
         messages.error(
@@ -1144,6 +1215,63 @@ def student_portal_login(request):
     return render(
         request,
         "students/portal/login.html"
+    )
+
+
+# --------------------------------------------------
+# تغییر رمز توسط خود دانش‌آموز
+# --------------------------------------------------
+
+def student_portal_change_password(request):
+
+    if not request.user.is_authenticated:
+        return redirect("students:portal_login")
+
+    if request.user.is_staff or request.user.is_superuser:
+        return HttpResponseForbidden(
+            "این صفحه فقط برای حساب دانش‌آموزان است."
+        )
+
+    try:
+        student = request.user.student_profile
+    except Student.DoesNotExist:
+        return HttpResponseForbidden(
+            "این حساب به هیچ دانش‌آموزی متصل نیست."
+        )
+
+    if not request.user.is_active or not student.is_active:
+        auth_logout(request)
+        messages.error(request, "حساب کاربری شما غیرفعال است.")
+        return redirect("students:portal_login")
+
+    if request.method == "POST":
+        form = StudentPortalPasswordChangeForm(
+            request.POST,
+            user=request.user
+        )
+
+        if form.is_valid():
+            with transaction.atomic():
+                request.user.set_password(form.cleaned_data["new_password1"])
+                request.user.save(update_fields=["password"])
+
+                student.must_change_password = False
+                student.save(update_fields=["must_change_password"])
+
+            # پس از تغییر رمز، نشست فعلی دانش‌آموز حفظ می‌شود.
+            update_session_auth_hash(request, request.user)
+            messages.success(request, "رمز عبور شما با موفقیت تغییر کرد.")
+            return redirect("students:portal_dashboard")
+    else:
+        form = StudentPortalPasswordChangeForm(user=request.user)
+
+    return render(
+        request,
+        "students/portal/change_password.html",
+        {
+            "form": form,
+            "student": student,
+        }
     )
 
 
@@ -1184,6 +1312,10 @@ def student_portal_required(view_func):
             )
 
             return redirect("students:portal_login")
+
+        # تا زمان تعیین رمز شخصی، دسترسی به بخش‌های پنل مسدود است.
+        if student.must_change_password:
+            return redirect("students:portal_change_password")
 
         request.student = student
 
