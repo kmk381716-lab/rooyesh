@@ -1923,89 +1923,562 @@
         font-size: 8px;
     }
 }
-
 /* ============================================================
-   17. LIGHT MODE
+   17. LIGHT MODE — کامل، هماهنگ با تمام بخش‌ها
    ============================================================ */
 body.light .rooyesh-etkaf {
-    color: #1a2942;
+    /* بازتعریف متغیرها برای تم روشن */
+    --et-ink: #1a2a44;
+    --et-ink-soft: #2d4160;
+    --et-muted: #5a6e8c;
+    --et-dim: #8095b0;
+
+    --et-line: rgba(26, 42, 68, .1);
+    --et-line-2: rgba(26, 42, 68, .2);
+    --et-line-gold: rgba(180, 130, 20, .25);
+
+    --et-panel-1: rgba(255, 255, 255, .94);
+    --et-panel-2: rgba(255, 253, 248, .96);
+    --et-panel-3: rgba(255, 250, 240, .98);
+
+    --et-shadow: 0 24px 60px rgba(80, 55, 20, .12);
+    --et-shadow-soft: 0 14px 36px rgba(80, 55, 20, .08);
+
+    /* رنگ‌های تاکیدی — تیره‌تر برای کنتراست روی پس‌زمینه‌ی روشن */
+    --et-gold: #c99a2e;
+    --et-gold-soft: #a87f1f;
+    --et-amber: #d68423;
+    --et-teal: #0a9d7e;
+    --et-cyan: #0991b8;
+    --et-violet: #7555c9;
+    --et-pink: #c8528c;
+    --et-rose: #b83e6b;
+
+    color: var(--et-ink);
     background:
-        radial-gradient(ellipse at 10% 5%, rgba(91, 216, 255, .18), transparent 36%),
-        radial-gradient(ellipse at 90% 22%, rgba(180, 140, 255, .16), transparent 34%),
-        radial-gradient(ellipse at 20% 65%, rgba(255, 215, 107, .12), transparent 35%),
-        radial-gradient(ellipse at 80% 90%, rgba(77, 232, 197, .12), transparent 35%),
-        linear-gradient(180deg, #f6f9fc 0%, #eef4fa 40%, #eaf2f8 70%, #f3f6f8 100%);
+        radial-gradient(ellipse at 8% 6%, rgba(255, 209, 102, .22), transparent 32%),
+        radial-gradient(ellipse at 92% 14%, rgba(122, 216, 255, .22), transparent 34%),
+        radial-gradient(ellipse at 18% 58%, rgba(255, 168, 168, .12), transparent 34%),
+        radial-gradient(ellipse at 82% 88%, rgba(168, 255, 210, .14), transparent 34%),
+        linear-gradient(180deg, #fefaf2 0%, #fdf7ea 32%, #fbf3e2 62%, #fef8ec 100%);
+}
+
+/* ---- Selection + Scrollbar ---- */
+body.light .rooyesh-etkaf ::selection {
+    background: rgba(201, 154, 46, .35);
+    color: #1a2a44;
+}
+
+body.light .rooyesh-etkaf ::-webkit-scrollbar-track {
+    background: rgba(240, 230, 210, .6);
+}
+body.light .rooyesh-etkaf ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c99a2e, #0a9d7e);
+}
+
+/* ---- Progress Bar ---- */
+body.light .rooyesh-etkaf .etk-progress {
+    background: rgba(240, 230, 210, .4);
+}
+body.light .rooyesh-etkaf .etk-progress__bar {
+    background: linear-gradient(90deg, #c99a2e, #0a9d7e, #0991b8, #7555c9);
+    box-shadow: 0 0 14px rgba(201, 154, 46, .5);
+}
+
+/* ---- Eyebrow ---- */
+body.light .rooyesh-etkaf .etk-eyebrow {
+    background: rgba(201, 154, 46, .12);
+    border-color: rgba(201, 154, 46, .3);
+    color: #8a6614;
+}
+body.light .rooyesh-etkaf .etk-eyebrow:hover {
+    background: rgba(201, 154, 46, .2);
+    border-color: rgba(201, 154, 46, .5);
+}
+body.light .rooyesh-etkaf .etk-eyebrow__dot {
+    background: #0a9d7e;
+    box-shadow: 0 0 14px rgba(10, 157, 126, .7);
+}
+
+/* ---- Headings ---- */
+body.light .rooyesh-etkaf .etk-heading h2,
+body.light .rooyesh-etkaf .etk-intro__copy h2,
+body.light .rooyesh-etkaf .etk-cta h2 {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-heading h2 .etk-grad,
+body.light .rooyesh-etkaf .etk-intro__copy h2 .etk-grad,
+body.light .rooyesh-etkaf .etk-cta h2 .etk-grad {
+    background: linear-gradient(105deg, #c99a2e 0%, #a87f1f 30%, #0a9d7e 65%, #0991b8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+body.light .rooyesh-etkaf .etk-heading p {
+    color: #5a6e8c;
+}
+
+/* ---- HERO ---- */
+body.light .rooyesh-etkaf .etk-hero__star {
+    background: rgba(201, 154, 46, .7);
+    box-shadow: 0 0 12px rgba(201, 154, 46, .6);
+}
+body.light .rooyesh-etkaf .etk-hero__star:nth-child(4),
+body.light .rooyesh-etkaf .etk-hero__star:nth-child(7),
+body.light .rooyesh-etkaf .etk-hero__star:nth-child(10) {
+    background: rgba(10, 157, 126, .75);
+    box-shadow: 0 0 12px rgba(10, 157, 126, .6);
+}
+
+body.light .rooyesh-etkaf .etk-hero__glow--one {
+    background: rgba(255, 200, 100, .48);
+    opacity: .6;
+}
+body.light .rooyesh-etkaf .etk-hero__glow--two {
+    background: rgba(140, 220, 210, .42);
+    opacity: .55;
 }
 
 body.light .rooyesh-etkaf .etk-hero h1 {
-    color: #173153;
+    color: #1a2a44;
 }
-
+body.light .rooyesh-etkaf .etk-hero h1 .etk-grad {
+    background: linear-gradient(105deg, #d19b23 0%, #b87517 35%, #0a9d7e 65%, #0991b8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 body.light .rooyesh-etkaf .etk-hero h1 .etk-sub {
-    color: #2b4a70;
+    color: #3a5474;
+}
+body.light .rooyesh-etkaf .etk-hero__desc {
+    color: #5a6e8c;
+}
+body.light .rooyesh-etkaf .etk-hero__meta-item {
+    color: #6a7e9c;
+}
+body.light .rooyesh-etkaf .etk-hero__meta-item:hover {
+    color: #c99a2e;
+}
+body.light .rooyesh-etkaf .etk-hero__meta-item svg {
+    color: #0a9d7e;
 }
 
-body.light .rooyesh-etkaf .etk-hero__desc,
-body.light .rooyesh-etkaf .etk-heading p,
-body.light .rooyesh-etkaf .etk-intro__copy p,
-body.light .rooyesh-etkaf .etk-exp p,
-body.light .rooyesh-etkaf .etk-timeline__desc,
-body.light .rooyesh-etkaf .etk-voice__text,
-body.light .rooyesh-etkaf .etk-faq__a,
-body.light .rooyesh-etkaf .etk-gallery__caption p {
-    color: #4a6585;
+/* Hero visual rings */
+body.light .rooyesh-etkaf .etk-hero__visual::before {
+    border-color: rgba(201, 154, 46, .28);
+    box-shadow:
+        0 0 0 24px rgba(201, 154, 46, .05),
+        0 0 0 60px rgba(201, 154, 46, .03);
+}
+body.light .rooyesh-etkaf .etk-hero__visual::after {
+    border-color: rgba(10, 157, 126, .38);
 }
 
-body.light .rooyesh-etkaf .etk-heading h2,
-body.light .rooyesh-etkaf .etk-intro__copy h2,
-body.light .rooyesh-etkaf .etk-exp h3,
-body.light .rooyesh-etkaf .etk-timeline__title,
-body.light .rooyesh-etkaf .etk-gallery__caption h3,
-body.light .rooyesh-etkaf .etk-faq__q {
-    color: #1f3d5c;
+/* Hero photo */
+body.light .rooyesh-etkaf .etk-hero__photo {
+    background: #fff;
+    border-color: rgba(201, 154, 46, .4);
+    box-shadow: 0 24px 60px rgba(80, 55, 20, .15);
+}
+body.light .rooyesh-etkaf .etk-hero__photo::before {
+    border-color: rgba(10, 157, 126, .35);
+}
+body.light .rooyesh-etkaf .etk-hero__photo figcaption {
+    background: rgba(255, 255, 255, .93);
+    color: #2a1c02;
+    border-color: rgba(201, 154, 46, .3);
+    box-shadow: 0 6px 18px rgba(80, 55, 20, .1);
 }
 
-body.light .rooyesh-etkaf .etk-intro,
-body.light .rooyesh-etkaf .etk-gallery__item,
-body.light .rooyesh-etkaf .etk-exp,
-body.light .rooyesh-etkaf .etk-timeline__item,
-body.light .rooyesh-etkaf .etk-voice,
-body.light .rooyesh-etkaf .etk-faq__item,
-body.light .rooyesh-etkaf .etk-cta {
-    background: linear-gradient(145deg, #ffffff, #eaf2fa);
-    border-color: rgba(91, 216, 255, .28);
+/* Hero tags */
+body.light .rooyesh-etkaf .etk-hero__tag {
+    background: rgba(255, 255, 255, .95);
+    color: #7a5810;
+    border-color: rgba(201, 154, 46, .3);
+    box-shadow: 0 10px 26px rgba(80, 55, 20, .12);
+}
+body.light .rooyesh-etkaf .etk-hero__tag--one   { color: #a87f1f; border-color: rgba(168, 127, 31, .42); }
+body.light .rooyesh-etkaf .etk-hero__tag--two   { color: #0a9d7e; border-color: rgba(10, 157, 126, .42); }
+body.light .rooyesh-etkaf .etk-hero__tag--three { color: #7555c9; border-color: rgba(117, 85, 201, .42); }
+body.light .rooyesh-etkaf .etk-hero__tag--four  { color: #0991b8; border-color: rgba(9, 145, 184, .42); }
+
+/* Hero cue */
+body.light .rooyesh-etkaf .etk-hero__cue {
+    color: #7a8da8;
+}
+body.light .rooyesh-etkaf .etk-hero__cue span {
+    border-color: rgba(26, 42, 68, .2);
+    background: rgba(255, 255, 255, .7);
 }
 
-body.light .rooyesh-etkaf .etk-cta h2 {
-    color: #1f3d5c;
+/* ---- BUTTONS ---- */
+body.light .rooyesh-etkaf .etk-btn--gold {
+    color: #2a1c02;
+    background: linear-gradient(135deg, #f5c94e 0%, #e0a92e 55%, #c98c1a 100%);
+    border-color: rgba(255, 220, 130, .7);
+    box-shadow: 0 16px 36px rgba(184, 134, 11, .25);
+}
+body.light .rooyesh-etkaf .etk-btn--gold:hover {
+    box-shadow: 0 22px 46px rgba(184, 134, 11, .42);
 }
 
-body.light .rooyesh-etkaf .etk-cta p,
-body.light .rooyesh-etkaf .etk-cta__fineprint,
-body.light .rooyesh-etkaf .etk-footer p {
-    color: #4c6580;
+body.light .rooyesh-etkaf .etk-btn--teal {
+    color: #fff;
+    background: linear-gradient(135deg, #12b895 0%, #0a9d7e 55%, #077e64 100%);
+    border-color: rgba(180, 255, 230, .7);
+    box-shadow: 0 16px 36px rgba(10, 157, 126, .25);
+}
+body.light .rooyesh-etkaf .etk-btn--teal:hover {
+    box-shadow: 0 22px 46px rgba(10, 157, 126, .42);
 }
 
-body.light .rooyesh-etkaf .etk-footer {
-    background: rgba(230, 240, 248, .55);
+/* Ghost button — متن تیره + پس‌زمینه‌ی روشن */
+body.light .rooyesh-etkaf .etk-btn--ghost {
+    color: #2d4160;
+    background: rgba(255, 255, 255, .78);
+    border-color: rgba(26, 42, 68, .18);
+    box-shadow: 0 8px 20px rgba(80, 55, 20, .06);
+}
+body.light .rooyesh-etkaf .etk-btn--ghost:hover {
+    color: #1a2a44;
+    background: #fff;
+    border-color: rgba(201, 154, 46, .5);
+    box-shadow: 0 14px 30px rgba(80, 55, 20, .12);
 }
 
-body.light .rooyesh-etkaf .etk-footer strong {
-    color: #274659;
+body.light .rooyesh-etkaf .etk-btn:focus-visible {
+    outline-color: rgba(10, 157, 126, .9);
 }
 
-body.light .rooyesh-etkaf .etk-footer__links a {
-    color: #a97828;
-}
-
+/* ---- STATS STRIP ---- */
 body.light .rooyesh-etkaf .etk-strip__item {
-    background: linear-gradient(145deg, #ffffff, #eaf2fa);
+    background: #fff;
+    border-color: rgba(201, 154, 46, .28);
+    box-shadow:
+        0 12px 30px rgba(80, 55, 20, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .8);
 }
-
+body.light .rooyesh-etkaf .etk-strip__item:hover {
+    border-color: rgba(201, 154, 46, .55);
+    box-shadow: 0 18px 40px rgba(80, 55, 20, .14);
+}
+body.light .rooyesh-etkaf .etk-strip__num { color: #b8841a; }
+body.light .rooyesh-etkaf .etk-strip__item:nth-child(2) .etk-strip__num { color: #0a9d7e; }
+body.light .rooyesh-etkaf .etk-strip__item:nth-child(3) .etk-strip__num { color: #7555c9; }
 body.light .rooyesh-etkaf .etk-strip__label {
-    color: #5a7ca0;
+    color: #5a6e8c;
 }
 
+/* ---- INTRO PANEL ---- */
+body.light .rooyesh-etkaf .etk-intro {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255, 215, 107, .22), transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(10, 157, 126, .1), transparent 50%),
+        linear-gradient(135deg, #ffffff, #fef9ee);
+    border-color: rgba(201, 154, 46, .3);
+    box-shadow:
+        0 24px 60px rgba(80, 55, 20, .1),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+body.light .rooyesh-etkaf .etk-intro::before {
+    border-color: rgba(201, 154, 46, .22);
+    box-shadow:
+        0 0 0 20px rgba(201, 154, 46, .04),
+        0 0 0 45px rgba(201, 154, 46, .025);
+}
+body.light .rooyesh-etkaf .etk-intro__copy p {
+    color: #4a5f80;
+}
+body.light .rooyesh-etkaf .etk-intro__mark::before {
+    border-color: rgba(201, 154, 46, .32);
+    box-shadow: 0 0 0 20px rgba(201, 154, 46, .05);
+}
+body.light .rooyesh-etkaf .etk-intro__mark::after {
+    border-color: rgba(201, 154, 46, .42);
+}
+body.light .rooyesh-etkaf .etk-intro__mark svg {
+    color: #c99423;
+    filter: drop-shadow(0 0 18px rgba(201, 154, 46, .3));
+}
+
+/* ---- GALLERY ---- */
+body.light .rooyesh-etkaf .etk-gallery__item {
+    background: #fff;
+    border-color: rgba(201, 154, 46, .22);
+    box-shadow:
+        0 12px 30px rgba(80, 55, 20, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+body.light .rooyesh-etkaf .etk-gallery__item:hover {
+    border-color: rgba(201, 154, 46, .55);
+    box-shadow: 0 24px 52px rgba(80, 55, 20, .16);
+}
+body.light .rooyesh-etkaf .etk-gallery__media {
+    background: #f5ede0;
+}
+body.light .rooyesh-etkaf .etk-gallery__media::after {
+    background: linear-gradient(180deg, transparent, rgba(26, 42, 68, .28));
+}
+body.light .rooyesh-etkaf .etk-gallery__badge {
+    background: rgba(255, 255, 255, .94);
+    color: #8a6614;
+    border-color: rgba(201, 154, 46, .38);
+    box-shadow: 0 4px 12px rgba(80, 55, 20, .1);
+}
+body.light .rooyesh-etkaf .etk-gallery__caption h3 {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-gallery__caption p {
+    color: #5a6e8c;
+}
+
+/* ---- EXPERIENCES ---- */
+body.light .rooyesh-etkaf .etk-exp {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(10, 157, 126, .08), transparent 48%),
+        #fff;
+    border-color: rgba(10, 157, 126, .22);
+    box-shadow: 0 10px 26px rgba(80, 55, 20, .06);
+}
+body.light .rooyesh-etkaf .etk-exp:hover {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(10, 157, 126, .15), transparent 48%),
+        #fff;
+    border-color: rgba(201, 154, 46, .5);
+    box-shadow: 0 20px 42px rgba(80, 55, 20, .12);
+}
+body.light .rooyesh-etkaf .etk-exp::after {
+    border-color: rgba(201, 154, 46, .15);
+    box-shadow:
+        0 0 0 18px rgba(201, 154, 46, .04),
+        0 0 0 38px rgba(201, 154, 46, .025);
+}
+
+/* تجربه‌ها — آیکون‌ها */
+body.light .rooyesh-etkaf .etk-exp__icon {
+    background: linear-gradient(145deg, rgba(255, 215, 107, .3), rgba(10, 157, 126, .15));
+    border-color: rgba(201, 154, 46, .38);
+    color: #a87f1f;
+}
+body.light .rooyesh-etkaf .etk-exp--teal .etk-exp__icon {
+    background: linear-gradient(145deg, rgba(10, 157, 126, .2), rgba(9, 145, 184, .15));
+    border-color: rgba(10, 157, 126, .42);
+    color: #077e64;
+}
+body.light .rooyesh-etkaf .etk-exp--violet .etk-exp__icon {
+    background: linear-gradient(145deg, rgba(117, 85, 201, .2), rgba(255, 215, 107, .16));
+    border-color: rgba(117, 85, 201, .42);
+    color: #5a3da3;
+}
+body.light .rooyesh-etkaf .etk-exp--cyan .etk-exp__icon {
+    background: linear-gradient(145deg, rgba(9, 145, 184, .2), rgba(10, 157, 126, .15));
+    border-color: rgba(9, 145, 184, .42);
+    color: #077a97;
+}
+body.light .rooyesh-etkaf .etk-exp__index {
+    color: #7a8da8;
+}
+body.light .rooyesh-etkaf .etk-exp h3 {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-exp p {
+    color: #5a6e8c;
+}
+
+/* ---- TIMELINE ---- */
+body.light .rooyesh-etkaf .etk-timeline::before {
+    background: linear-gradient(
+        180deg,
+        #c99a2e 0%,
+        #0a9d7e 35%,
+        #0991b8 70%,
+        #7555c9 100%
+    );
+    opacity: .75;
+}
+body.light .rooyesh-etkaf .etk-timeline__item {
+    background: #fff;
+    border-color: rgba(26, 42, 68, .1);
+    box-shadow: 0 8px 22px rgba(80, 55, 20, .05);
+}
+body.light .rooyesh-etkaf .etk-timeline__item:hover {
+    background: #fffdf8;
+    border-color: rgba(201, 154, 46, .4);
+    box-shadow: 0 14px 32px rgba(80, 55, 20, .1);
+}
+body.light .rooyesh-etkaf .etk-timeline__item::before {
+    border-color: #fff;
+    box-shadow:
+        0 0 0 4px rgba(201, 154, 46, .2),
+        0 0 14px rgba(201, 154, 46, .5);
+}
+body.light .rooyesh-etkaf .etk-timeline__item:nth-child(2)::before {
+    box-shadow:
+        0 0 0 4px rgba(10, 157, 126, .2),
+        0 0 14px rgba(10, 157, 126, .5);
+}
+body.light .rooyesh-etkaf .etk-timeline__item:nth-child(3)::before {
+    box-shadow:
+        0 0 0 4px rgba(9, 145, 184, .2),
+        0 0 14px rgba(9, 145, 184, .5);
+}
+body.light .rooyesh-etkaf .etk-timeline__item:nth-child(4)::before {
+    box-shadow:
+        0 0 0 4px rgba(117, 85, 201, .2),
+        0 0 14px rgba(117, 85, 201, .5);
+}
+body.light .rooyesh-etkaf .etk-timeline__time {
+    color: #8a6614;
+    background: rgba(201, 154, 46, .12);
+}
+body.light .rooyesh-etkaf .etk-timeline__title {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-timeline__desc {
+    color: #5a6e8c;
+}
+
+/* ---- VOICES / TESTIMONIALS ---- */
+body.light .rooyesh-etkaf .etk-voice {
+    background: #fff;
+    border-color: rgba(26, 42, 68, .1);
+    box-shadow: 0 10px 26px rgba(80, 55, 20, .06);
+}
+body.light .rooyesh-etkaf .etk-voice:hover {
+    border-color: rgba(201, 154, 46, .4);
+    box-shadow: 0 20px 42px rgba(80, 55, 20, .12);
+}
+body.light .rooyesh-etkaf .etk-voice__quote {
+    color: rgba(201, 154, 46, .3);
+}
+body.light .rooyesh-etkaf .etk-voice__text {
+    color: #3a5474;
+}
+body.light .rooyesh-etkaf .etk-voice__author {
+    border-top-color: rgba(26, 42, 68, .08);
+}
+body.light .rooyesh-etkaf .etk-voice__avatar {
+    background: linear-gradient(135deg, #f5c94e, #d6a13a);
+    color: #2a1c02;
+    box-shadow: 0 4px 14px rgba(184, 134, 11, .25);
+}
+body.light .rooyesh-etkaf .etk-voice:nth-child(2) .etk-voice__avatar {
+    background: linear-gradient(135deg, #12b895, #0a9d7e);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(10, 157, 126, .25);
+}
+body.light .rooyesh-etkaf .etk-voice:nth-child(3) .etk-voice__avatar {
+    background: linear-gradient(135deg, #8f6de0, #c8528c);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(117, 85, 201, .25);
+}
+body.light .rooyesh-etkaf .etk-voice__info strong {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-voice__info small {
+    color: #7a8da8;
+}
+
+/* ---- FAQ ---- */
+body.light .rooyesh-etkaf .etk-faq__item {
+    background: #fff;
+    border-color: rgba(26, 42, 68, .1);
+    box-shadow: 0 4px 14px rgba(80, 55, 20, .04);
+}
+body.light .rooyesh-etkaf .etk-faq__item[open] {
+    background: #fffdf8;
+    border-color: rgba(201, 154, 46, .42);
+    box-shadow: 0 10px 26px rgba(80, 55, 20, .08);
+}
+body.light .rooyesh-etkaf .etk-faq__q {
+    color: #1a2a44;
+}
+body.light .rooyesh-etkaf .etk-faq__q:hover {
+    color: #b8841a;
+}
+body.light .rooyesh-etkaf .etk-faq__icon {
+    border-color: rgba(201, 154, 46, .3);
+    background: rgba(201, 154, 46, .1);
+    color: #a87f1f;
+}
+body.light .rooyesh-etkaf .etk-faq__item[open] .etk-faq__icon {
+    background: rgba(201, 154, 46, .22);
+    color: #8a6614;
+}
+body.light .rooyesh-etkaf .etk-faq__a {
+    color: #4a5f80;
+}
+
+/* ---- CTA / REGISTRATION ---- */
+body.light .rooyesh-etkaf .etk-cta {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 215, 107, .3), transparent 55%),
+        radial-gradient(circle at 15% 100%, rgba(10, 157, 126, .15), transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(117, 85, 201, .12), transparent 45%),
+        linear-gradient(145deg, #fffdf8, #fef7e8);
+    border-color: rgba(201, 154, 46, .42);
+    box-shadow:
+        0 24px 60px rgba(80, 55, 20, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+body.light .rooyesh-etkaf .etk-cta::before {
+    border-color: rgba(201, 154, 46, .26);
+    box-shadow:
+        0 0 0 22px rgba(201, 154, 46, .04),
+        0 0 0 48px rgba(201, 154, 46, .025);
+}
+body.light .rooyesh-etkaf .etk-cta::after {
+    border-color: rgba(10, 157, 126, .25);
+}
+body.light .rooyesh-etkaf .etk-cta__icon {
+    background: linear-gradient(145deg, #e8b54d, #b8841a);
+    border-color: rgba(255, 240, 190, .85);
+    color: #fff8e0;
+    box-shadow:
+        0 0 0 10px rgba(201, 154, 46, .1),
+        0 0 42px rgba(201, 154, 46, .25),
+        inset 0 0 24px rgba(255, 245, 200, .2);
+}
+body.light .rooyesh-etkaf .etk-cta p {
+    color: #4a5f80;
+}
+body.light .rooyesh-etkaf .etk-cta__fineprint {
+    color: #7a8da8;
+}
+
+/* ---- FOOTER ---- */
+body.light .rooyesh-etkaf .etk-footer {
+    background: rgba(255, 250, 240, .65);
+    border-top-color: rgba(201, 154, 46, .22);
+}
+body.light .rooyesh-etkaf .etk-footer strong {
+    color: #3a5474;
+}
+body.light .rooyesh-etkaf .etk-footer p {
+    color: #6a7e9c;
+}
+body.light .rooyesh-etkaf .etk-footer__links a {
+    color: #b8841a;
+}
+body.light .rooyesh-etkaf .etk-footer__links a:hover {
+    color: #8a6614;
+}
+
+/* ---- PULSE BUTTON (light variant) ---- */
+body.light .rooyesh-etkaf .etk-btn--pulse {
+    animation: etk-cta-pulse-light 2.5s ease-in-out infinite;
+}
+@keyframes etk-cta-pulse-light {
+    0%, 100% {
+        box-shadow: 0 16px 40px rgba(184, 134, 11, .3), 0 0 0 0 rgba(201, 154, 46, .55);
+    }
+    50% {
+        box-shadow: 0 20px 48px rgba(184, 134, 11, .45), 0 0 0 16px rgba(201, 154, 46, 0);
+    }
+}
 /* ============================================================
    18. REDUCED MOTION
    ============================================================ */
@@ -2072,9 +2545,9 @@ body.light .rooyesh-etkaf .etk-strip__label {
                         <span class="etk-line etk-sub">کنار رفیق‌ها و خدای خودت</span>
                     </h1>
                     <p class="etk-hero__desc">
-                        اعتکاف رویش یه مکثه؛ فرصتی برای آروم‌شدن، حرف‌زدن با خدا،
+                        اعتکاف رویش یه مکثه؛ فرصتی برای آروم‌شدن، حرف‌زدن با خدا
                         و ساختن خاطره‌هایی که تا مدت‌ها یادت می‌مونن.
-                        چند روز از شلوغی روزمره فاصله بگیر، با رفیق‌های تازه خاطره بساز،
+                        چند روز از شلوغی روزمره فاصله بگیر، با رفیق‌های تازه خاطره بساز
                         و از برنامه‌های جذاب، مراسم‌ها و همراهی مربی‌های رویش لذت ببر.
                     </p>
                     <div class="etk-hero__actions">
@@ -2222,23 +2695,6 @@ body.light .rooyesh-etkaf .etk-strip__label {
                     </div>
                 </article>
 
-                <!-- ==================================================
-                     عکس ۲ — مراسم
-                     ================================================== -->
-                <article class="etk-gallery__item etk-reveal-scale">
-                    <div class="etk-gallery__media">
-                        <span class="etk-gallery__badge">مراسم</span>
-                        <img
-                            src="https://s3.sakoostorage.ir/rooyesh-media/photo_2026-12-07_00-19-17.jpg"
-                            alt="لحظه‌های معنوی و مراسم اعتکاف"
-                            loading="lazy"
-                        >
-                    </div>
-                    <div class="etk-gallery__caption">
-                        <h3>لحظه‌های معنوی</h3>
-                        <p>مراسم‌ها و برنامه‌هایی برای مکث، دعا و نزدیک‌تر شدن به خدا.</p>
-                    </div>
-                </article>
 
                 <!-- ==================================================
                      عکس ۳ — برنامه گروهی
@@ -2408,8 +2864,8 @@ body.light .rooyesh-etkaf .etk-strip__label {
                 </div>
                 <div class="etk-timeline__item etk-reveal-right">
                     <span class="etk-timeline__time">ظهر</span>
-                    <h4 class="etk-timeline__title">نماز جماعت و ناهار</h4>
-                    <p class="etk-timeline__desc">نماز جماعت ظهر و عصر، ناهار کنار بچه‌ها و یه استراحت کوتاه برای ادامه روز.</p>
+                    <h4 class="etk-timeline__title">نماز جماعت و تایم ازاد</h4>
+                    <p class="etk-timeline__desc">نماز جماعت ظهر و عصر،و یه استراحت کوتاه برای ادامه روز.</p>
                 </div>
                 <div class="etk-timeline__item etk-reveal-right">
                     <span class="etk-timeline__time">عصر</span>
