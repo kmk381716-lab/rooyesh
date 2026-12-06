@@ -1,0 +1,78 @@
+diff --git a/config/settings.py b/config/settings.py
+--- a/config/settings.py
++++ b/config/settings.py
+@@ -325,17 +325,61 @@
+ # =========================================================
+ # STORAGE
+ # =========================================================
+ 
+-STORAGES = {
+-
+-    # Uploaded files
+-    "default": {
+-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+-    },
+-
+-    # Static files
+-    "staticfiles": {
+-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+-    },
+-
+-}
++# Sakoo Cloud S3-compatible object storage.
++# Keep local filesystem storage as the default for local development.
++S3_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "").strip()
++S3_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "").strip()
++S3_BUCKET = os.environ.get("S3_BUCKET", "").strip()
++
++S3_CREDENTIALS_CONFIGURED = all(
++    (S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET)
++)
++
++USE_S3_STORAGE = env_bool(
++    "USE_S3_STORAGE",
++    default=S3_CREDENTIALS_CONFIGURED,
++)
++
++if USE_S3_STORAGE and not S3_CREDENTIALS_CONFIGURED:
++    raise ImproperlyConfigured(
++        "USE_S3_STORAGE is enabled, but S3_ACCESS_KEY, "
++        "S3_SECRET_KEY, and S3_BUCKET must all be configured."
++    )
++
++if USE_S3_STORAGE:
++    DEFAULT_FILE_STORAGE = {
++        "BACKEND": "storages.backends.s3.S3Storage",
++        "OPTIONS": {
++            "endpoint_url": os.environ.get(
++                "S3_ENDPOINT_URL",
++                "https://s3.sakoostorage.ir",
++            ).strip(),
++            "region_name": os.environ.get(
++                "S3_REGION",
++                "ir-thr-1",
++            ).strip(),
++            "addressing_style": "path",
++            "access_key": S3_ACCESS_KEY,
++            "secret_key": S3_SECRET_KEY,
++            "bucket_name": S3_BUCKET,
++            # Keep the bucket private and serve files with temporary signed URLs.
++            "querystring_auth": True,
++            # Avoid replacing a file when another upload has the same name.
++            "file_overwrite": False,
++        },
++    }
++else:
++    DEFAULT_FILE_STORAGE = {
++        "BACKEND": "django.core.files.storage.FileSystemStorage",
++    }
++
++STORAGES = {
++    # All ImageField and FileField uploads use this default storage.
++    "default": DEFAULT_FILE_STORAGE,
++
++    # Static assets remain served by WhiteNoise, not the S3 bucket.
++    "staticfiles": {
++        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
++    },
++}
