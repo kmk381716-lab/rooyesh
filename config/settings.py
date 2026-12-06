@@ -326,18 +326,72 @@ MEDIA_ROOT = Path(
 # STORAGE
 # =========================================================
 
-STORAGES = {
+# Sakoo Cloud S3-compatible storage
+S3_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "").strip()
+S3_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "").strip()
+S3_BUCKET = os.environ.get("S3_BUCKET", "").strip()
 
-    # Uploaded files
-    "default": {
+S3_ENDPOINT_URL = os.environ.get(
+    "S3_ENDPOINT_URL",
+    "https://s3.sakoostorage.ir",
+).strip()
+
+S3_REGION = os.environ.get(
+    "S3_REGION",
+    "ir-thr-1",
+).strip()
+
+# S3 storage is disabled by default for local development.
+# Set USE_S3_STORAGE=True in Sakoo Cloud environment variables.
+USE_S3_STORAGE = env_bool(
+    "USE_S3_STORAGE",
+    default=False,
+)
+
+if USE_S3_STORAGE:
+    missing_s3_settings = [
+        name
+        for name, value in (
+            ("S3_ACCESS_KEY", S3_ACCESS_KEY),
+            ("S3_SECRET_KEY", S3_SECRET_KEY),
+            ("S3_BUCKET", S3_BUCKET),
+        )
+        if not value
+    ]
+
+    if missing_s3_settings:
+        raise ImproperlyConfigured(
+            "Missing S3 environment variables: "
+            + ", ".join(missing_s3_settings)
+        )
+
+    DEFAULT_STORAGE = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": S3_ACCESS_KEY,
+            "secret_key": S3_SECRET_KEY,
+            "bucket_name": S3_BUCKET,
+            "endpoint_url": S3_ENDPOINT_URL,
+            "region_name": S3_REGION,
+            "addressing_style": "path",
+            "querystring_auth": True,
+            "file_overwrite": False,
+        },
+    }
+
+else:
+    DEFAULT_STORAGE = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
+    }
 
-    # Static files
+STORAGES = {
+    # Uploaded media files
+    "default": DEFAULT_STORAGE,
+
+    # Keep static files on WhiteNoise
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
-
 }
 
 
