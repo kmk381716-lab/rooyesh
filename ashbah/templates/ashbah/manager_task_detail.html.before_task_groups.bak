@@ -1,0 +1,13 @@
+{% extends "ashbah/base.html" %}
+{% block title %}بررسی مأموریت | اشباح{% endblock %}
+{% block content %}
+<section class="form-page task-page reveal"><a class="back-link" href="{% url 'ashbah:manager_dashboard' %}">← بازگشت به داشبورد</a><div class="form-card task-card">
+    <div class="task-hero-line"><span class="task-hero-icon">🧐</span><div><span class="section-kicker">MISSION REVIEW</span><h1>{{ task.title }}</h1><p class="muted">عضو: {{ task.member.full_name }} <i>·</i> @{{ task.member.username }}</p></div></div>
+    {% if task.description %}<p class="task-description">{{ task.description|linebreaksbr }}</p>{% endif %}
+    <div class="task-meta"><span class="status-pill task-status">{{ submission.get_status_display }}</span>{% if task.due_date %}<span>📅 مهلت: {{ task.due_date|date:"Y/m/d" }}</span>{% endif %}</div>
+    {% if task.task_type == 'checklist' %}<div class="review-checks"><div class="checklist-top"><div><b>وضعیت چک‌لیست</b><small>مواردی که عضو تیک زده مشخص‌اند.</small></div></div>{% for item in task.items.all %}<div class="review-check-row {% if item.id in completed_ids %}is-done{% endif %}"><span class="fake-check"><b>✓</b></span><span>{{ item.title }}</span><small>{% if item.id in completed_ids %}انجام شده{% else %}انجام نشده{% endif %}</small></div>{% endfor %}</div>
+    {% else %}<div class="answer-review"><span class="section-kicker">MEMBER ANSWER</span><div>{{ submission.written_answer|default:"هنوز پاسخی ارسال نشده است."|linebreaksbr }}</div></div>{% endif %}
+    {% if submission.review_note %}<div class="notice-box"><span>💬</span><p><b>یادداشت قبلی:</b><br>{{ submission.review_note|linebreaksbr }}</p></div>{% endif %}
+    {% if submission.status == 'submitted' %}<form method="post" class="form-stack review-form">{% csrf_token %}<label>یادداشت برای عضو (اختیاری)<textarea name="review_note" rows="4" placeholder="یک بازخورد کوتاه و مفید بنویس..."></textarea></label><div class="review-actions"><button class="btn btn-primary" type="submit" name="action" value="approve">تأیید مأموریت <span>✓</span></button><button class="btn btn-danger" type="submit" name="action" value="revision">درخواست اصلاح <span>↻</span></button></div></form>{% else %}<div class="notice-box"><span>ℹ️</span><p>وضعیت فعلی این مأموریت: <b>{{ submission.get_status_display }}</b></p></div>{% endif %}
+</div></section>
+{% endblock %}

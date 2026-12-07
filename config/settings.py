@@ -162,6 +162,7 @@ INSTALLED_APPS = [
     "coaches",
     "students",
     "finance",
+    "ashbah",
 ]
 
 

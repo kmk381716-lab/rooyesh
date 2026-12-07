@@ -1,0 +1,14 @@
+{% extends "ashbah/base.html" %}
+{% block title %}ورود مدیریت | اشباح{% endblock %}
+{% block content %}
+<section class="auth-layout reveal">
+    <div class="auth-story"><span class="section-kicker">CONTROL ROOM / 01</span><div class="auth-mascot manager-mascot">🕵️</div><h1>اتاق فرمان<br><span>اشباح</span></h1><p>اعضا، مأموریت‌ها و روند انجام فعالیت‌ها رو از اینجا مدیریت کن. همه‌چیز تحت کنترله... تقریباً! 👀</p><div class="story-chip">✦ دسترسی مخصوص مدیر گروه</div></div>
+    <div class="auth-card"><div class="auth-card-top"><span class="auth-icon">🔐</span><span class="section-kicker">MANAGER ACCESS</span></div><h2>ورود مدیر</h2><p class="muted">اطلاعات حساب مدیریت رو وارد کن.</p>
+        <form method="post" class="form-stack">{% csrf_token %}
+            <label>نام کاربری<input type="text" name="username" autocomplete="username" placeholder="نام کاربری مدیر" required autofocus></label>
+            <label>رمز عبور<input type="password" name="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
+            <button class="btn btn-primary btn-full" type="submit">ورود به اتاق فرمان <span>←</span></button>
+        </form><a class="back-link" href="{% url 'ashbah:home' %}">← برگشت به صفحه اصلی</a><div class="card-wink">قول می‌دیم اینجا خبری از جلسه‌ی طولانی نیست! ☕</div>
+    </div>
+</section>
+{% endblock %}

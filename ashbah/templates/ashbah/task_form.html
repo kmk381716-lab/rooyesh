@@ -1,0 +1,6 @@
+{% extends "ashbah/base.html" %}
+{% block title %}تعریف مأموریت | اشباح{% endblock %}
+{% block content %}
+<section class="form-page reveal"><a class="back-link" href="{% url 'ashbah:manager_dashboard' %}">← بازگشت به داشبورد</a><div class="form-card"><div class="form-card-heading"><span class="form-emoji">🎯</span><div><span class="section-kicker">NEW MISSION</span><h1>طراحی یک مأموریت تازه</h1><p>برای یکی از اعضا مأموریت تعریف کن و نوع پاسخ رو مشخص کن.</p></div></div>
+<form method="post" class="form-stack">{% csrf_token %}{% for field in form %}<label>{{ field.label }}{{ field }}{% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}{% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}<div class="notice-box"><span>💡</span><p>تسک تیک‌دار با یک دکمه برای مربی ارسال می‌شه؛ تسک متنی هم بعد از نوشتن پاسخ قابل ارساله.</p></div><button class="btn btn-primary btn-full" type="submit">ثبت و ارسال مأموریت <span>🚀</span></button></form></div></section>
+{% endblock %}
