@@ -1,0 +1,23 @@
+{% extends "ashbah/base.html" %}
+{% block title %}{{ task.title }} | اشباح{% endblock %}
+{% block content %}
+<section class="form-page task-page reveal"><a class="back-link" href="{% url 'ashbah:member_dashboard' %}">← بازگشت به مأموریت‌ها</a><div class="form-card task-card">
+    <div class="task-hero-line"><span class="task-hero-icon">{% if task.task_type == 'checklist' %}☑{% else %}✍️{% endif %}</span><div><span class="section-kicker">{% if task.task_type == 'checklist' %}CHECKLIST MISSION{% else %}WRITTEN MISSION{% endif %}</span><h1>{{ task.title }}</h1></div></div>
+    {% if task.description %}<p class="task-description">{{ task.description|linebreaksbr }}</p>{% endif %}
+    <div class="task-meta"><span class="status-pill task-status">{{ submission.get_status_display }}</span>{% if task.due_date %}<span>📅 مهلت: {{ task.due_date|date:"Y/m/d" }}</span>{% endif %}</div>
+    {% if submission.review_note %}<div class="notice-box"><span>💬</span><p><b>یادداشت مربی:</b><br>{{ submission.review_note|linebreaksbr }}</p></div>{% endif %}
+    {% if task.task_type == 'checklist' %}
+        <form method="post" class="form-stack checklist-form" data-checklist-form>{% csrf_token %}
+            <div class="checklist-top"><div><b>چک‌لیست مأموریت</b><small>موارد رو انجام بده و تیک بزن.</small></div><span class="check-progress-label" data-progress-label>۰ از {{ task.items.count }}</span></div>
+            <div class="progress-track"><span data-progress-bar></span></div>
+            <div class="checks-list">
+                {% for item in task.items.all %}<label class="check-row {% if item.id in completed_ids %}is-checked{% endif %}"><input type="checkbox" name="checked_items" value="{{ item.id }}" {% if item.id in completed_ids %}checked{% endif %} {% if is_locked %}disabled{% endif %}><span class="fake-check"><b>✓</b></span><span class="check-copy">{{ item.title }}</span><span class="check-done">انجام شد!</span></label>{% endfor %}
+            </div>
+            <div class="checklist-cheer" data-checklist-cheer aria-live="polite">👻 روح کوچولوی اشباح منتظر تیک‌های توئه!</div>
+            {% if is_locked %}<div class="notice-box success-box"><span>📨</span><p>این مأموریت برای مربی ارسال شده و منتظر بررسیه.</p></div>{% else %}<button class="btn btn-primary btn-full submit-mission" type="submit">ارسال برای مربی <span>🚀</span></button>{% endif %}
+        </form>
+    {% else %}
+        <form method="post" class="form-stack">{% csrf_token %}<label class="answer-label">پاسخ تو<textarea name="written_answer" rows="9" placeholder="اینجا با خیال راحت بنویس..." {% if is_locked %}readonly{% endif %}>{{ submission.written_answer }}</textarea></label>{% if is_locked %}<div class="notice-box success-box"><span>📨</span><p>پاسخت ارسال شده و منتظر بررسی مربیه.</p></div>{% else %}<button class="btn btn-primary btn-full submit-mission" type="submit">ارسال پاسخ برای مربی <span>📨</span></button>{% endif %}</form>
+    {% endif %}
+</div></section>
+{% endblock %}

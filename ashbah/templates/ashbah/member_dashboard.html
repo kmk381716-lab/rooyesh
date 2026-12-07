@@ -1,0 +1,43 @@
+{% extends "ashbah/base.html" %}
+{% block title %}پنل من | اشباح{% endblock %}
+{% block content %}
+<section class="dashboard-heading reveal">
+    <div><span class="section-kicker">YOUR PRIVATE SPACE</span><h1>سلام {{ member.full_name }}! <span class="wave">👋</span></h1><p>مأموریت‌هات اینجان؛ یکی‌یکی انجامشون بده و جلو برو.</p></div>
+    <span class="username-chip">@{{ member.username }}</span>
+</section>
+<section class="stats-grid stats-three">
+    <article class="stat-card reveal"><span class="stat-icon stat-violet">📚</span><small>همه مأموریت‌ها</small><strong>{{ total_tasks }}</strong><em>تعداد کل تسک‌ها</em></article>
+    <article class="stat-card reveal"><span class="stat-icon stat-orange">⏳</span><small>انجام‌نشده / نیازمند پیگیری</small><strong>{{ pending_tasks }}</strong><em>هنوز باید انجامشون بدی</em></article>
+    <article class="stat-card reveal"><span class="stat-icon stat-green">📨</span><small>ارسال‌شده یا تأییدشده</small><strong>{{ sent_tasks_count }}</strong><em>تحویل مربی شده‌اند</em></article>
+</section>
+
+<section class="content-card reveal task-group-section">
+    <div class="content-card-head"><div><span class="section-kicker">TO DO / KEEP MOVING</span><h2>مأموریت‌های انجام‌نشده <span class="heading-count">{{ pending_tasks }}</span></h2></div><span class="heading-hint">هنوز وقتشه! 💪</span></div>
+    {% for group in unfinished_task_groups %}
+        <div class="task-date-group"><div class="task-date-heading"><span class="date-icon">📅</span><b>{{ group.date_label }}</b><small>{{ group.count }} مأموریت</small></div>
+            <div class="task-list">
+            {% for task in group.tasks %}
+                <a class="task-row" href="{% url 'ashbah:member_task_detail' task.id %}"><span class="task-type-icon">{% if task.task_type == 'checklist' %}☑{% else %}✍️{% endif %}</span><span class="task-main"><b>{{ task.title }}</b><small>{% if task.task_type == 'checklist' %}چک‌لیستی{% else %}پاسخ متنی{% endif %}{% if task.due_date %} <i>·</i> مهلت {{ task.due_date|date:"Y/m/d" }}{% endif %}</small></span><span class="status-pill task-status">{{ task.submission.get_status_display }}</span><span class="row-arrow">←</span></a>
+            {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state"><span class="empty-emoji">🛸</span><h3>هیچ مأموریت عقب‌افتاده‌ای نداری!</h3><p>فعلاً همه‌چیز رو به راهه؛ روح کوچولوی اشباح بهت افتخار می‌کنه 😎</p></div>
+    {% endfor %}
+</section>
+
+<section class="content-card reveal task-group-section sent-section">
+    <div class="content-card-head"><div><span class="section-kicker">SENT / COMPLETED</span><h2>ارسال‌شده برای مربی <span class="heading-count">{{ sent_tasks_count }}</span></h2></div><span class="heading-hint">تحویل دادی؛ آفرین! 🚀</span></div>
+    {% for group in sent_task_groups %}
+        <div class="task-date-group"><div class="task-date-heading"><span class="date-icon">📨</span><b>{{ group.date_label }}</b><small>{{ group.count }} مأموریت</small></div>
+            <div class="task-list">
+            {% for task in group.tasks %}
+                <a class="task-row" href="{% url 'ashbah:member_task_detail' task.id %}"><span class="task-type-icon">{% if task.task_type == 'checklist' %}☑{% else %}✍️{% endif %}</span><span class="task-main"><b>{{ task.title }}</b><small>{% if task.task_type == 'checklist' %}چک‌لیستی{% else %}پاسخ متنی{% endif %}</small></span><span class="status-pill task-status {% if task.submission.status == 'approved' %}status-approved{% else %}status-submitted{% endif %}">{{ task.submission.get_status_display }}</span><span class="row-arrow">←</span></a>
+            {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state"><span class="empty-emoji">📭</span><h3>هنوز چیزی ارسال نکردی</h3><p>وقتی مأموریتی رو تحویل بدی، اینجا با تاریخ ارسالش ثبت می‌شه.</p></div>
+    {% endfor %}
+</section>
+{% endblock %}

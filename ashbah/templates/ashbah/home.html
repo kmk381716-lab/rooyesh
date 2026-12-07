@@ -1,0 +1,34 @@
+{% extends "ashbah/base.html" %}
+{% block title %}اشباح | فضای اختصاصی گروه{% endblock %}
+{% block content %}
+<section class="home-hero reveal">
+    <div class="hero-orbit orbit-a" aria-hidden="true"></div><div class="hero-orbit orbit-b" aria-hidden="true"></div>
+    <div class="hero-copy-wrap">
+        <div class="eyebrow"><span class="live-dot"></span> PRIVATE GROUP PLATFORM <span class="eyebrow-fa">· فضای اختصاصی گروه</span></div>
+        <div class="hero-mascot" aria-label="روح کوچولوی اشباح"><span class="mascot-face">•ᴗ•</span><i class="mascot-arm">⌁</i><span class="mascot-shadow"></span></div>
+        <h1>به قلمرو <span>اشباح</span> خوش اومدی!</h1>
+        <p class="hero-lead">اینجا قرار نیست فقط کارها رو تیک بزنیم؛ قراره هر روز یه قدم جلوتر بریم، مأموریت بگیریم و پیشرفتمون رو ثبت کنیم.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="{% url 'ashbah:member_login' %}"><span>ورود اعضا</span><b>←</b></a>
+            <a class="btn btn-soft btn-large" href="{% url 'ashbah:manager_login' %}"><span>ورود مدیریت</span><span class="btn-spark">✦</span></a>
+        </div>
+        <div class="hero-footnote"><span>🔒</span> ورود فقط برای اعضایی که مدیر گروه حسابشان را ساخته فعال است.</div>
+    </div>
+    <div class="hero-side-note note-left">امروزت رو بساز <b>✦</b></div>
+    <div class="hero-side-note note-right">مأموریت در راهه! <b>👀</b></div>
+</section>
+
+<section class="intro-strip reveal">
+    <div><span class="strip-icon">⚡</span><span><b>هر روز یک حرکت</b><small>حتی کوچک، اما رو به جلو</small></span></div>
+    <div><span class="strip-icon">🎯</span><span><b>مأموریت‌های مخصوص تو</b><small>برنامه‌ریزی‌شده توسط مدیر گروه</small></span></div>
+    <div><span class="strip-icon">🏁</span><span><b>پیشرفت قابل پیگیری</b><small>تلاش‌هات اینجا گم نمی‌شن</small></span></div>
+</section>
+
+<section class="section-heading reveal"><div><span class="section-kicker">HOW IT WORKS</span><h2>اینجا چه خبره؟</h2></div><p>سه قدم ساده برای به جریان انداختن روزهات.</p></section>
+<section class="feature-grid">
+    <article class="feature-card reveal"><span class="feature-number">01</span><span class="feature-emoji">🧭</span><h3>مسیر شخصی تو</h3><p>هر عضو حساب و فضای اختصاصی خودش رو داره؛ بدون شلوغی و حواس‌پرتی.</p><span class="feature-bottom">مسیرت، مال خودته <b>↗</b></span></article>
+    <article class="feature-card reveal"><span class="feature-number">02</span><span class="feature-emoji">📝</span><h3>مأموریت‌های روزانه</h3><p>تسک‌ها می‌تونن چک‌لیستی باشن یا ازت بخوان فکر کنی و چیزی بنویسی.</p><span class="feature-bottom">وقت عمله <b>↗</b></span></article>
+    <article class="feature-card reveal"><span class="feature-number">03</span><span class="feature-emoji">🚀</span><h3>رشد و بازخورد</h3><p>فعالیتت رو می‌فرستی، مدیر بررسی می‌کنه و بازخوردش رو همین‌جا می‌بینی.</p><span class="feature-bottom">هر قدم حسابه <b>↗</b></span></article>
+</section>
+<section class="bottom-callout reveal"><span class="callout-ghost">👻</span><div><b>روحیه‌ات رو حفظ کن؛ حتی روح‌ها هم استراحت می‌کنن!</b><small>قرار نیست هر روز عالی باشه؛ مهم اینه دوباره شروع کنی.</small></div><span class="callout-stars">✦ ✧ ✦</span></section>
+{% endblock %}

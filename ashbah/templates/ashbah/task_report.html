@@ -1,0 +1,36 @@
+{% extends "ashbah/base.html" %}
+{% block title %}گزارش کامل اکسل اعضا | اشباح{% endblock %}
+{% block content %}
+<section class="report-page">
+    <a class="back-link" href="{% url 'ashbah:manager_dashboard' %}">← بازگشت به داشبورد</a>
+    <div class="report-hero">
+        <span class="section-kicker">CREW REPORT / EXCEL</span>
+        <h1>پرونده کامل <span>اعضای اشباح</span></h1>
+        <p>اطلاعات اعضا، مشخصات هر مأموریت، پاسخ کامل متنی، جزئیات تک‌تک تیک‌ها و نتیجه بررسی مربی در یک فایل اکسل.</p>
+        <div class="report-badges"><span>👤 اطلاعات همه اعضا</span><span>☑ ریز موارد تیک‌دار</span><span>✍️ متن کامل پاسخ‌ها</span><span>📅 تاریخ شمسی</span></div>
+    </div>
+
+    <div class="report-panel">
+        <div class="report-panel-head">
+            <div><span class="section-kicker">DATE FILTER</span><h2>انتخاب بازه زمانی</h2></div>
+            <span class="report-file-icon">📊</span>
+        </div>
+        <p class="report-help">فیلتر بر اساس <strong>تاریخ تعریف و اختصاص تسک</strong> است؛ تاریخ ارسال و بررسی نیز جداگانه داخل گزارش ثبت می‌شود. مثال: ۱۴۰۵/۰۹/۱۶</p>
+        {% if errors %}<div class="report-errors">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+        <form method="get" class="report-form">
+            <label>از تاریخ<input type="text" name="from_date" value="{{ from_date }}" placeholder="۱۴۰۵/۰۹/۰۱" inputmode="numeric" autocomplete="off" required></label>
+            <label>تا تاریخ<input type="text" name="to_date" value="{{ to_date }}" placeholder="۱۴۰۵/۰۹/۳۰" inputmode="numeric" autocomplete="off" required></label>
+            <button type="submit" class="btn btn-primary report-submit">دریافت پرونده اکسل کامل <span>↓</span></button>
+        </form>
+        <div class="report-note"><span>💡</span><p>همه اعضا در برگه اطلاعات اعضا و خلاصه دیده می‌شوند؛ حتی اگر در این بازه تسکی نداشته باشند. متن پاسخ‌ها عیناً داخل اکسل می‌آید. هیچ رمز عبوری در گزارش قرار نمی‌گیرد.</p></div>
+    </div>
+
+    <div class="report-sheet-grid report-sheet-grid-five">
+        <article><span>01</span><h3>خلاصه اعضا</h3><p>آمار تسک‌ها و وضعیت عملکرد هر عضو در بازه انتخابی.</p></article>
+        <article><span>02</span><h3>اطلاعات اعضا</h3><p>فهرست تمام اعضا، نام کاربری، وضعیت حساب و تاریخ عضویت.</p></article>
+        <article><span>03</span><h3>همه تسک‌ها</h3><p>یک ردیف کامل برای هر مأموریت، همراه با شرح، مهلت، پاسخ و نتیجه.</p></article>
+        <article><span>04</span><h3>جزئیات تیک‌دار</h3><p>هر تیک به‌صورت یک ردیف مستقل با وضعیت انجام.</p></article>
+        <article><span>05</span><h3>پاسخ‌های متنی</h3><p>متن کامل پاسخ دانش‌آموز، بدون جایگزینی با آمار یا خلاصه.</p></article>
+    </div>
+</section>
+{% endblock %}

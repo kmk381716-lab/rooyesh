@@ -1,0 +1,14 @@
+{% extends "ashbah/base.html" %}
+{% block title %}ورود اعضا | اشباح{% endblock %}
+{% block content %}
+<section class="auth-layout reveal">
+    <div class="auth-story"><span class="section-kicker">MEMBER AREA / 02</span><div class="auth-mascot member-mascot">👻</div><h1>مأموریت بعدی<br><span>منتظر توئه!</span></h1><p>وارد فضای شخصیت شو، مأموریت‌هات رو ببین و یکی‌یکی از پسشون بربیـا.</p><div class="story-chip">🎮 سطح بعدی با تلاش باز می‌شه</div></div>
+    <div class="auth-card"><div class="auth-card-top"><span class="auth-icon">✨</span><span class="section-kicker">MEMBER ACCESS</span></div><h2>ورود عضو</h2><p class="muted">نام کاربری و رمزی که مدیر گروه بهت داده رو وارد کن.</p>
+        <form method="post" class="form-stack">{% csrf_token %}
+            <label>نام کاربری<input type="text" name="username" autocomplete="username" placeholder="نام کاربری تو" required autofocus></label>
+            <label>رمز عبور<input type="password" name="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
+            <button class="btn btn-primary btn-full" type="submit">ورود به پنل من <span>←</span></button>
+        </form><a class="back-link" href="{% url 'ashbah:home' %}">← برگشت به صفحه اصلی</a><div class="card-wink">اگه روح دیدی، نترس؛ احتمالاً هم‌تیمیه! 👀</div>
+    </div>
+</section>
+{% endblock %}

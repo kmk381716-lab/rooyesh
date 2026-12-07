@@ -1,0 +1,10 @@
+{% extends "ashbah/base.html" %}
+{% block title %}پنل من | اشباح{% endblock %}
+{% block content %}
+<section class="dashboard-heading reveal"><div><span class="section-kicker">YOUR PRIVATE SPACE</span><h1>سلام {{ member.full_name }}! <span class="wave">👋</span></h1><p>مأموریت‌هات اینجان؛ یکی‌یکی انجامشون بده و جلو برو.</p></div><span class="username-chip">@{{ member.username }}</span></section>
+<section class="stats-grid stats-three"><article class="stat-card reveal"><span class="stat-icon stat-violet">📚</span><small>همه مأموریت‌ها</small><strong>{{ total_tasks }}</strong><em>تعداد کل تسک‌ها</em></article><article class="stat-card reveal"><span class="stat-icon stat-orange">⏳</span><small>نیازمند پیگیری</small><strong>{{ pending_tasks }}</strong><em>در حال انجام یا اصلاح</em></article><article class="stat-card reveal"><span class="stat-icon stat-green">🏆</span><small>تأییدشده</small><strong>{{ completed_tasks }}</strong><em>آفرین! ادامه بده</em></article></section>
+<section class="content-card reveal"><div class="content-card-head"><div><span class="section-kicker">YOUR MISSIONS</span><h2>مأموریت‌های من</h2></div><span class="heading-hint">هر تیک، یک قدم جلوتر ✨</span></div><div class="task-list">
+{% for task in tasks %}<a class="task-row" href="{% url 'ashbah:member_task_detail' task.id %}"><span class="task-type-icon">{% if task.task_type == 'checklist' %}☑{% else %}✍️{% endif %}</span><span class="task-main"><b>{{ task.title }}</b><small>{% if task.task_type == 'checklist' %}چک‌لیستی{% else %}پاسخ متنی{% endif %} <i>·</i> {% if task.due_date %}مهلت {{ task.due_date|date:"Y/m/d" }}{% else %}بدون مهلت{% endif %}</small></span><span class="status-pill task-status">{{ task.submission.get_status_display }}</span><span class="row-arrow">←</span></a>
+{% empty %}<div class="empty-state"><span class="empty-emoji">🛸</span><h3>فعلاً مأموریتی نداری!</h3><p>یه نفس تازه کن؛ به محض اینکه مأموریت جدیدی برسه اینجا ظاهر می‌شه.</p></div>{% endfor %}
+</div></section>
+{% endblock %}
