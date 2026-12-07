@@ -1,11 +1,10 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#050b14">
+<meta name="theme-color" content="#0a0f1f">
 <meta name="description" content="کانون فرهنگی نوجوانان رویش — جایی برای رشد، رفاقت و تجربه‌های خوب">
 
 <title>{% block title %}کانون رویش{% endblock %}</title>
@@ -15,55 +14,77 @@
 
 <style>
 /* =====================================================
-   ROOT / THEME
+   ROOT / THEME — پالت اعتکاف
 ===================================================== */
 
 :root {
-    --bg: #050b14;
-    --bg-2: #08111f;
-    --card: rgba(13, 27, 46, 0.72);
-    --white: #ffffff;
-    --text: #edf4ff;
-    --text-soft: #aab7ca;
-    --text-muted: #6f7d92;
-    --blue: #4e8cff;
-    --blue-light: #75a8ff;
-    --purple: #8b63ff;
-    --cyan: #43d5ff;
-    --green: #35d49a;
-    --border: rgba(255, 255, 255, 0.075);
-    --shadow: 0 20px 70px rgba(0, 0, 0, 0.32);
+    --gold: #ffd76b;
+    --gold-soft: #ffe9a3;
+    --amber: #ffb547;
+    --teal: #4de8c5;
+    --teal-deep: #2ce6c4;
+    --cyan: #5bd8ff;
+    --violet: #b48cff;
+    --pink: #ff92c2;
+    --rose: #ff6b8a;
+
+    --bg: #0a0f1f;
+    --bg-2: #0d1428;
+    --bg-3: #111a30;
+    --bg-4: #16203a;
+    --card: rgba(20, 30, 55, 0.82);
+
+    --text: #f4f7ff;
+    --text-soft: #d6e0f5;
+    --text-muted: #9aadcd;
+    --text-dim: #6e82a5;
+
+    --border: rgba(140, 170, 220, 0.16);
+    --border-gold: rgba(255, 215, 107, 0.28);
+
+    --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+
     --radius: 20px;
     --header-height: 72px;
-    --header-bg: rgba(5, 12, 22, 0.85);
-    --nav-bg: rgba(8, 18, 31, 0.96);
+    --header-bg: rgba(10, 15, 31, 0.88);
+    --nav-bg: rgba(17, 26, 48, 0.96);
 }
 
 body.light {
-    --bg: #f4f7fc;
-    --bg-2: #e8eefc;
-    --card: rgba(255, 255, 255, 0.85);
-    --text: #0a1628;
-    --text-soft: #33476b;
-    --text-muted: #7a8aa3;
-    --border: rgba(10, 22, 40, 0.08);
-    --shadow: 0 20px 70px rgba(30, 60, 120, 0.10);
-    --header-bg: rgba(255, 255, 255, 0.82);
+    --bg: #fefaf2;
+    --bg-2: #fdf7ea;
+    --bg-3: #fbf3e2;
+    --bg-4: #fef8ec;
+    --card: rgba(255, 253, 248, 0.94);
 
-    /* پس‌زمینه منوی کشویی در تم روشن */
-    --nav-bg: rgba(239, 244, 253, 0.98);
+    --text: #1a2a44;
+    --text-soft: #2d4160;
+    --text-muted: #5a6e8c;
+    --text-dim: #8095b0;
 
-    --blue: #2a6bff;
-    --purple: #7047ff;
+    --gold: #c99a2e;
+    --gold-soft: #a87f1f;
+    --amber: #d68423;
+    --teal: #0a9d7e;
+    --teal-deep: #077e64;
+    --cyan: #0991b8;
+    --violet: #7555c9;
+    --pink: #c8528c;
+    --rose: #b83e6b;
+
+    --border: rgba(26, 42, 68, 0.10);
+    --border-gold: rgba(201, 154, 46, 0.28);
+    --shadow: 0 20px 70px rgba(80, 55, 20, 0.12);
+
+    --header-bg: rgba(254, 250, 242, 0.88);
+    --nav-bg: rgba(253, 247, 234, 0.98);
 }
 
 /* =====================================================
    RESET
 ===================================================== */
 
-*, *::before, *::after {
-    box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
@@ -71,6 +92,7 @@ html {
 }
 
 body {
+    position: relative;
     margin: 0;
     min-height: 100vh;
     color: var(--text);
@@ -84,19 +106,28 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* پس‌زمینه گرادیانت */
-
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
     background:
-        radial-gradient(circle at 10% 5%, rgba(78, 140, 255, 0.14), transparent 30%),
-        radial-gradient(circle at 90% 12%, rgba(139, 99, 255, 0.12), transparent 32%),
-        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 50%, var(--bg) 100%);
+        radial-gradient(ellipse at 8% 4%, rgba(91, 216, 255, 0.16), transparent 30%),
+        radial-gradient(ellipse at 92% 12%, rgba(180, 140, 255, 0.16), transparent 32%),
+        radial-gradient(ellipse at 20% 55%, rgba(255, 215, 107, 0.08), transparent 34%),
+        radial-gradient(ellipse at 85% 85%, rgba(77, 232, 197, 0.10), transparent 34%),
+        linear-gradient(180deg, #0a0f1f 0%, #0d1428 40%, #111a30 70%, #0d1428 100%);
     pointer-events: none;
     transition: background 0.3s ease;
+}
+
+body.light::after {
+    background:
+        radial-gradient(ellipse at 8% 6%, rgba(255, 209, 102, 0.22), transparent 32%),
+        radial-gradient(ellipse at 92% 14%, rgba(122, 216, 255, 0.22), transparent 34%),
+        radial-gradient(ellipse at 18% 58%, rgba(255, 168, 168, 0.12), transparent 34%),
+        radial-gradient(ellipse at 82% 88%, rgba(168, 255, 210, 0.14), transparent 34%),
+        linear-gradient(180deg, #fefaf2 0%, #fdf7ea 32%, #fbf3e2 62%, #fef8ec 100%);
 }
 
 a {
@@ -109,29 +140,79 @@ button, input, textarea, select {
     color: inherit;
 }
 
-img {
-    max-width: 100%;
-    display: block;
-}
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; }
 
-button {
-    cursor: pointer;
-    border: none;
-    background: none;
-}
-
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--blue), var(--purple));
+    background: linear-gradient(180deg, var(--gold), var(--teal));
     border-radius: 100px;
     border: 2px solid var(--bg);
+}
+
+/* =====================================================
+   SITE MAP LAYER — نقطه‌چین سراسری
+===================================================== */
+
+.site-map-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.site-map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+body.light .site-map-svg { opacity: 0.7; }
+
+.site-map-path {
+    animation: site-map-flow 80s linear infinite;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 107, 0.4));
+}
+
+body.light .site-map-path {
+    filter: drop-shadow(0 0 3px rgba(201, 154, 46, 0.3));
+}
+
+@keyframes site-map-flow {
+    to { stroke-dashoffset: -1000; }
+}
+
+.site-map-compass {
+    position: absolute;
+    top: 140px;
+    right: 30px;
+    width: 82px;
+    height: 82px;
+    color: rgba(255, 215, 107, 0.32);
+    animation: site-compass-spin 100s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.light .site-map-compass { color: rgba(201, 154, 46, 0.28); }
+
+@keyframes site-compass-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+    .site-map-compass { width: 62px; height: 62px; top: 100px; right: 16px; }
+}
+@media (max-width: 600px) {
+    .site-map-compass { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-map-path, .site-map-compass { animation: none !important; }
 }
 
 /* =====================================================
@@ -155,7 +236,7 @@ button {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
     transition: background 0.3s ease, border-color 0.3s ease;
 }
 
@@ -166,8 +247,8 @@ button {
     left: 15%;
     width: 70%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
-    opacity: 0.55;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--teal), transparent);
+    opacity: 0.65;
 }
 
 .header-content {
@@ -178,9 +259,7 @@ button {
     position: relative;
 }
 
-/* =====================================================
-   LOGO
-===================================================== */
+/* LOGO */
 
 .logo {
     display: flex;
@@ -191,9 +270,7 @@ button {
     transition: transform 0.2s ease;
 }
 
-.logo:hover {
-    transform: translateY(-1px);
-}
+.logo:hover { transform: translateY(-1px); }
 
 .logo-image,
 .logo-mark {
@@ -205,8 +282,8 @@ button {
 
 .logo-image {
     object-fit: cover;
-    border: 1px solid var(--border);
-    box-shadow: 0 6px 18px rgba(78, 140, 255, 0.16);
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 6px 18px rgba(255, 215, 107, 0.18);
 }
 
 .logo-mark {
@@ -215,10 +292,10 @@ button {
     justify-content: center;
     font-size: 22px;
     font-weight: 900;
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 22px rgba(78, 140, 255, 0.24);
+    color: #2a1c02;
+    background: linear-gradient(135deg, #ffe9a3, #ffd76b, #ffb547);
+    border: 1px solid rgba(255, 240, 190, 0.6);
+    box-shadow: 0 8px 22px rgba(255, 181, 61, 0.3);
 }
 
 .logo-text {
@@ -244,9 +321,7 @@ button {
     line-height: 1.4;
 }
 
-/* =====================================================
-   NAV
-===================================================== */
+/* NAV */
 
 .nav {
     display: flex;
@@ -256,11 +331,11 @@ button {
     padding: 5px;
     border: 1px solid var(--border);
     border-radius: 17px;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 215, 107, 0.03);
 }
 
 body.light .nav {
-    background: rgba(0, 0, 0, 0.02);
+    background: rgba(201, 154, 46, 0.05);
 }
 
 .nav a {
@@ -271,7 +346,7 @@ body.light .nav {
     min-height: 42px;
     padding: 0 14px;
     border-radius: 12px;
-    color: var(--text-soft);
+    color: var(--text-muted);
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
@@ -280,11 +355,7 @@ body.light .nav {
 
 .nav a:hover {
     color: var(--text);
-    background: linear-gradient(
-        135deg,
-        rgba(78, 140, 255, 0.14),
-        rgba(139, 99, 255, 0.10)
-    );
+    background: linear-gradient(135deg, rgba(255, 215, 107, 0.16), rgba(77, 232, 197, 0.12));
 }
 
 .nav a::after {
@@ -295,18 +366,14 @@ body.light .nav {
     bottom: 5px;
     height: 2px;
     border-radius: 100px;
-    background: linear-gradient(90deg, var(--blue), var(--purple));
+    background: linear-gradient(90deg, var(--gold), var(--teal));
     transform: scaleX(0);
     transition: transform 0.2s ease;
 }
 
-.nav a:hover::after {
-    transform: scaleX(1);
-}
+.nav a:hover::after { transform: scaleX(1); }
 
-/* =====================================================
-   HEADER ACTIONS
-===================================================== */
+/* HEADER ACTIONS */
 
 .header-actions {
     display: flex;
@@ -322,45 +389,26 @@ body.light .nav {
     align-items: center;
     justify-content: center;
     border-radius: 13px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 215, 107, 0.05);
     border: 1px solid var(--border);
     color: var(--text);
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.25s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 body.light .theme-toggle {
-    background: rgba(0, 0, 0, 0.03);
+    background: rgba(201, 154, 46, 0.05);
 }
 
 .theme-toggle:hover {
-    background: linear-gradient(
-        135deg,
-        rgba(78, 140, 255, 0.18),
-        rgba(139, 99, 255, 0.14)
-    );
-    border-color: var(--blue);
+    background: linear-gradient(135deg, rgba(255, 215, 107, 0.18), rgba(77, 232, 197, 0.14));
+    border-color: var(--gold);
     transform: scale(1.05);
 }
 
-.theme-toggle svg {
-    width: 20px;
-    height: 20px;
-}
-
-.theme-toggle .icon-sun {
-    display: none;
-}
-
-body.light .theme-toggle .icon-sun {
-    display: block;
-}
-
-body.light .theme-toggle .icon-moon {
-    display: none;
-}
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-sun { display: none; }
+body.light .theme-toggle .icon-sun { display: block; }
+body.light .theme-toggle .icon-moon { display: none; }
 
 .header-button {
     display: inline-flex;
@@ -370,18 +418,18 @@ body.light .theme-toggle .icon-moon {
     min-height: 44px;
     padding: 0 18px;
     border-radius: 13px;
-    color: #ffffff;
+    color: #2a1c02;
     font-size: 12.5px;
-    font-weight: 800;
-    background: linear-gradient(135deg, #427ff2, #7958eb);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: 0 8px 22px rgba(78, 140, 255, 0.20);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffe9a3 0%, #ffd76b 55%, #ffb547 100%);
+    border: 1px solid rgba(255, 240, 190, 0.7);
+    box-shadow: 0 8px 22px rgba(255, 181, 61, 0.32);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .header-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(78, 140, 255, 0.32);
+    box-shadow: 0 12px 30px rgba(255, 181, 61, 0.48);
 }
 
 .header-button .arrow {
@@ -389,13 +437,9 @@ body.light .theme-toggle .icon-moon {
     transition: transform 0.2s ease;
 }
 
-.header-button:hover .arrow {
-    transform: translateX(-4px);
-}
+.header-button:hover .arrow { transform: translateX(-4px); }
 
-/* =====================================================
-   MOBILE MENU BUTTON
-===================================================== */
+/* MOBILE MENU BUTTON */
 
 .mobile-menu-button {
     display: none;
@@ -408,18 +452,18 @@ body.light .theme-toggle .icon-moon {
     padding: 0;
     border: 1px solid var(--border);
     border-radius: 13px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 215, 107, 0.05);
     transition: background 0.2s ease, border-color 0.2s ease;
     flex-shrink: 0;
 }
 
 body.light .mobile-menu-button {
-    background: rgba(0, 0, 0, 0.03);
+    background: rgba(201, 154, 46, 0.05);
 }
 
 .mobile-menu-button:hover {
-    background: rgba(78, 140, 255, 0.12);
-    border-color: rgba(78, 140, 255, 0.28);
+    background: rgba(255, 215, 107, 0.12);
+    border-color: rgba(255, 215, 107, 0.35);
 }
 
 .mobile-menu-button span {
@@ -431,50 +475,32 @@ body.light .mobile-menu-button {
     transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
-.mobile-menu-button.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
+.mobile-menu-button.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mobile-menu-button.active span:nth-child(2) { opacity: 0; }
+.mobile-menu-button.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-.mobile-menu-button.active span:nth-child(2) {
-    opacity: 0;
-}
+.mobile-nav-button { display: none; }
 
-.mobile-menu-button.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-}
-
-.mobile-nav-button {
-    display: none;
-}
-
-/* =====================================================
-   MAIN / FOOTER
-===================================================== */
+/* MAIN / FOOTER */
 
 main {
     min-height: 60vh;
     position: relative;
+    z-index: 1;
 }
 
 .footer {
     position: relative;
     margin-top: 80px;
-    background: linear-gradient(
-        180deg,
-        rgba(4, 10, 18, 0.6),
-        rgba(3, 8, 15, 0.96)
-    );
-    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(10, 15, 31, 0.5), rgba(10, 15, 31, 0.98));
+    border-top: 1px solid var(--border-gold);
     overflow: hidden;
     transition: background 0.3s ease;
+    z-index: 1;
 }
 
 body.light .footer {
-    background: linear-gradient(
-        180deg,
-        rgba(232, 238, 252, 0.6),
-        rgba(220, 230, 248, 0.98)
-    );
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.6), rgba(255, 250, 240, 0.98));
 }
 
 .footer-content {
@@ -486,9 +512,7 @@ body.light .footer {
     padding: 54px 0 42px;
 }
 
-.footer-brand {
-    max-width: 390px;
-}
+.footer-brand { max-width: 390px; }
 
 .footer-logo {
     display: flex;
@@ -539,7 +563,7 @@ body.light .footer {
 }
 
 .footer-column a:hover {
-    color: var(--blue-light);
+    color: var(--gold);
     transform: translateX(-4px);
 }
 
@@ -552,61 +576,32 @@ body.light .footer {
     gap: 20px;
     padding: 18px 0 22px;
     border-top: 1px solid var(--border);
-    color: var(--text-muted);
+    color: var(--text-dim);
     font-size: 11px;
 }
 
-.footer-bottom p {
-    margin: 0;
-}
+.footer-bottom p { margin: 0; }
 
-/* =====================================================
-   RESPONSIVE - TABLET
-===================================================== */
+/* RESPONSIVE */
 
 @media (max-width: 1120px) {
-
-    .header-content {
-        gap: 10px;
-    }
-
-    .nav a {
-        padding: 0 10px;
-        font-size: 12px;
-    }
-
-    .header-button {
-        padding: 0 14px;
-        font-size: 11.5px;
-    }
+    .header-content { gap: 10px; }
+    .nav a { padding: 0 10px; font-size: 12px; }
+    .header-button { padding: 0 14px; font-size: 11.5px; }
 }
 
-/* =====================================================
-   RESPONSIVE - MOBILE
-===================================================== */
-
 @media (max-width: 900px) {
+    :root { --header-height: 66px; }
 
-    :root {
-        --header-height: 66px;
-    }
-
-    .container {
-        width: min(100% - 24px, 1180px);
-    }
-
-    .header-content {
-        gap: 8px;
-    }
+    .container { width: min(100% - 24px, 1180px); }
+    .header-content { gap: 8px; }
 
     .mobile-menu-button {
         display: flex;
         margin-right: auto;
     }
 
-    .header-button {
-        display: none;
-    }
+    .header-button { display: none; }
 
     .theme-toggle {
         width: 42px;
@@ -628,17 +623,14 @@ body.light .footer {
         border-radius: 20px;
         background: var(--nav-bg);
         border: 1px solid var(--border);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         opacity: 0;
         visibility: hidden;
         transform: translateY(-14px) scale(0.97);
         transform-origin: top center;
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.28s ease;
+        transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.28s ease;
         max-height: calc(100vh - var(--header-height) - 30px);
         overflow-y: auto;
     }
@@ -658,13 +650,8 @@ body.light .footer {
         font-weight: 700;
     }
 
-    .nav a:hover {
-        background: rgba(78, 140, 255, 0.10);
-    }
-
-    .nav a::after {
-        display: none;
-    }
+    .nav a:hover { background: rgba(255, 215, 107, 0.10); }
+    .nav a::after { display: none; }
 
     .mobile-nav-button {
         display: flex !important;
@@ -673,15 +660,11 @@ body.light .footer {
         min-height: 48px;
         margin-top: 6px;
         border-radius: 13px;
-        color: #ffffff !important;
+        color: #2a1c02 !important;
         font-size: 13px !important;
         font-weight: 900 !important;
-        background: linear-gradient(
-            135deg,
-            var(--blue),
-            var(--purple)
-        ) !important;
-        box-shadow: 0 10px 28px rgba(78, 140, 255, 0.22);
+        background: linear-gradient(135deg, #ffe9a3 0%, #ffd76b 55%, #ffb547 100%) !important;
+        box-shadow: 0 10px 28px rgba(255, 181, 61, 0.32);
     }
 
     .footer-content {
@@ -696,113 +679,58 @@ body.light .footer {
     }
 }
 
-/* =====================================================
-   LIGHT THEME — MOBILE DROPDOWN MENU
-===================================================== */
-
 @media (max-width: 900px) {
-
-    /* پس‌زمینه منوی کشویی */
     body.light .nav {
-        background: linear-gradient(
-            145deg,
-            rgba(248, 250, 255, 0.98),
-            rgba(232, 239, 252, 0.98)
-        );
-
-        border: 1px solid rgba(42, 107, 255, 0.14);
-
-        box-shadow:
-            0 22px 55px rgba(45, 75, 130, 0.16),
-            0 2px 8px rgba(45, 75, 130, 0.05);
+        background: linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(253, 247, 234, 0.98));
+        border: 1px solid rgba(201, 154, 46, 0.18);
+        box-shadow: 0 22px 55px rgba(80, 55, 20, 0.16), 0 2px 8px rgba(80, 55, 20, 0.05);
     }
 
-    /* نوشته‌های منو */
-    body.light .nav a {
-        color: #33476b;
-    }
+    body.light .nav a { color: #3a5474; }
 
-    /* حالت هاور لینک‌ها */
     body.light .nav a:hover {
-        color: #245ee0;
-        background: rgba(42, 107, 255, 0.09);
+        color: #a87f1f;
+        background: rgba(201, 154, 46, 0.1);
     }
 
-    /* دکمه باز و بسته کردن منو */
     body.light .mobile-menu-button {
-        background: rgba(42, 107, 255, 0.055);
-        border-color: rgba(42, 107, 255, 0.15);
+        background: rgba(201, 154, 46, 0.055);
+        border-color: rgba(201, 154, 46, 0.15);
     }
 
     body.light .mobile-menu-button:hover {
-        background: rgba(42, 107, 255, 0.12);
-        border-color: rgba(42, 107, 255, 0.30);
+        background: rgba(201, 154, 46, 0.12);
+        border-color: rgba(201, 154, 46, 0.3);
     }
 
-    /* خطوط دکمه منو */
-    body.light .mobile-menu-button span {
-        background: #33476b;
-    }
-
-    /* دکمه عضویت داخل منو */
-    body.light .nav .mobile-nav-button {
-        color: #ffffff !important;
-    }
+    body.light .mobile-menu-button span { background: #3a5474; }
+    body.light .nav .mobile-nav-button { color: #2a1c02 !important; }
 }
 
-/* =====================================================
-   RESPONSIVE - SMALL MOBILE
-===================================================== */
-
 @media (max-width: 600px) {
+    :root { --header-height: 62px; }
 
-    :root {
-        --header-height: 62px;
-    }
+    .container { width: calc(100% - 20px); }
+    .logo { gap: 9px; }
 
-    .container {
-        width: calc(100% - 20px);
-    }
-
-    .logo {
-        gap: 9px;
-    }
-
-    .logo-image,
-    .logo-mark {
+    .logo-image, .logo-mark {
         width: 40px;
         height: 40px;
         border-radius: 12px;
     }
 
-    .logo-mark {
-        font-size: 19px;
-    }
+    .logo-mark { font-size: 19px; }
+    .logo-text strong { font-size: 13px; }
+    .logo-text span { font-size: 9.5px; }
 
-    .logo-text strong {
-        font-size: 13px;
-    }
-
-    .logo-text span {
-        font-size: 9.5px;
-    }
-
-    .mobile-menu-button,
-    .theme-toggle {
+    .mobile-menu-button, .theme-toggle {
         width: 40px;
         height: 40px;
         border-radius: 11px;
     }
 
-    .nav {
-        right: 10px;
-        left: 10px;
-        top: calc(100% + 8px);
-    }
-
-    .footer {
-        margin-top: 60px;
-    }
+    .nav { right: 10px; left: 10px; top: calc(100% + 8px); }
+    .footer { margin-top: 60px; }
 
     .footer-content {
         grid-template-columns: 1fr;
@@ -810,9 +738,7 @@ body.light .footer {
         padding: 40px 0 28px;
     }
 
-    .footer-brand {
-        grid-column: auto;
-    }
+    .footer-brand { grid-column: auto; }
 
     .footer-bottom {
         flex-direction: column;
@@ -823,44 +749,18 @@ body.light .footer {
     }
 }
 
-/* =====================================================
-   RESPONSIVE - TINY PHONES
-===================================================== */
-
 @media (max-width: 380px) {
-
-    .logo-text span {
-        display: none;
-    }
-
-    .logo-text strong {
-        font-size: 12px;
-    }
-
-    .logo-image,
-    .logo-mark {
-        width: 38px;
-        height: 38px;
-    }
-
-    .mobile-menu-button,
-    .theme-toggle {
-        width: 38px;
-        height: 38px;
-    }
+    .logo-text span { display: none; }
+    .logo-text strong { font-size: 12px; }
+    .logo-image, .logo-mark { width: 38px; height: 38px; }
+    .mobile-menu-button, .theme-toggle { width: 38px; height: 38px; }
 }
 
-/* =====================================================
-   REDUCE MOTION
-===================================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
 }
@@ -869,393 +769,228 @@ body.light .footer {
 
 <body>
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
+<!-- SITE MAP LAYER -->
+<div class="site-map-layer" aria-hidden="true">
+    <svg class="site-map-svg" viewBox="0 0 800 10000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="siteMapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffd76b" stop-opacity="0.45"/>
+                <stop offset="30%" stop-color="#4de8c5" stop-opacity="0.55"/>
+                <stop offset="70%" stop-color="#5bd8ff" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#b48cff" stop-opacity="0.65"/>
+            </linearGradient>
+        </defs>
 
+        <path class="site-map-path"
+            d="M 400 0
+               C 250 600 550 1200 400 1800
+               C 300 2400 650 3000 400 3600
+               C 200 4200 600 4800 400 5400
+               C 250 6000 600 6600 400 7200
+               C 200 7800 550 8400 400 9000
+               C 350 9400 450 9700 400 10000"
+            stroke="url(#siteMapGrad)"
+            fill="none" stroke-width="2.5" stroke-dasharray="1 14" stroke-linecap="round"/>
+
+        <g fill="#ffe9a3" opacity="0.45">
+            <circle cx="150" cy="520" r="1.6"/>
+            <circle cx="660" cy="1580" r="1.6"/>
+            <circle cx="200" cy="2620" r="1.6"/>
+            <circle cx="700" cy="3480" r="1.6"/>
+            <circle cx="180" cy="4380" r="1.6"/>
+            <circle cx="640" cy="5260" r="1.6"/>
+            <circle cx="220" cy="6180" r="1.6"/>
+            <circle cx="680" cy="7140" r="1.6"/>
+            <circle cx="190" cy="8120" r="1.6"/>
+            <circle cx="620" cy="9080" r="1.6"/>
+            <circle cx="300" cy="9900" r="1.6"/>
+            <circle cx="520" cy="800" r="1.2"/>
+            <circle cx="480" cy="2050" r="1.2"/>
+            <circle cx="560" cy="3150" r="1.2"/>
+            <circle cx="500" cy="4200" r="1.2"/>
+            <circle cx="540" cy="5300" r="1.2"/>
+            <circle cx="470" cy="6400" r="1.2"/>
+            <circle cx="530" cy="7500" r="1.2"/>
+            <circle cx="480" cy="8600" r="1.2"/>
+        </g>
+    </svg>
+
+    <div class="site-map-compass">
+        <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+            <polygon points="50,10 56,46 50,50 44,46" fill="#e94a4a" opacity=".85"/>
+            <polygon points="50,90 56,54 50,50 44,54" fill="currentColor" opacity=".5"/>
+            <polygon points="10,50 46,44 50,50 46,56" fill="currentColor" opacity=".5"/>
+            <polygon points="90,50 54,44 50,50 54,56" fill="currentColor" opacity=".5"/>
+            <circle cx="50" cy="50" r="3" fill="currentColor"/>
+            <text x="50" y="8" text-anchor="middle" font-size="6" fill="currentColor" opacity=".8" font-weight="700">N</text>
+        </svg>
+    </div>
+</div>
+
+
+<!-- HEADER -->
 <header class="header">
-
     <div class="container header-content">
 
-        <!-- دکمه تغییر تم -->
-
         <div class="header-actions">
-
-            <button
-                type="button"
-                class="theme-toggle"
-                id="themeToggle"
-                aria-label="تغییر تم"
-                title="تغییر تم روشن/تاریک"
-            >
-
-                <svg
-                    class="icon-moon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" title="تغییر تم روشن/تاریک">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
-
-                <svg
-                    class="icon-sun"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="4"/>
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
                 </svg>
-
             </button>
-
         </div>
 
-
-        <!-- لوگو -->
-
         <a href="{% url 'home' %}" class="logo">
-
             {% if site_settings and site_settings.profile_image %}
-
-                <img
-                    src="{{ site_settings.profile_image.url }}"
-                    alt="{{ site_settings.name }}"
-                    class="logo-image"
-                >
-
+                <img src="{{ site_settings.profile_image.url }}" alt="{{ site_settings.name }}" class="logo-image">
             {% else %}
-
                 <div class="logo-mark">ر</div>
-
             {% endif %}
-
             <div class="logo-text">
-
-                <strong>
-                    {% if site_settings %}
-                        {{ site_settings.name }}
-                    {% else %}
-                        کانون رویش
-                    {% endif %}
-                </strong>
-
-                <span>
-                    {% if site_settings %}
-                        {{ site_settings.subtitle }}
-                    {% else %}
-                        رشد، رفاقت، تجربه
-                    {% endif %}
-                </span>
-
+                <strong>{% if site_settings %}{{ site_settings.name }}{% else %}کانون رویش{% endif %}</strong>
+                <span>{% if site_settings %}{{ site_settings.subtitle }}{% else %}رشد، رفاقت، تجربه{% endif %}</span>
             </div>
-
         </a>
 
-
-        <!-- دکمه منوی موبایل -->
-
-        <button
-            type="button"
-            class="mobile-menu-button"
-            id="mobileMenuButton"
-            aria-label="باز کردن منو"
-            aria-expanded="false"
-            aria-controls="mainNav"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
+        <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span><span></span>
         </button>
 
-
-        <!-- منو -->
-
         <nav class="nav" id="mainNav">
-
             <a href="{% url 'home' %}">خانه</a>
-
             <a href="{% url 'home' %}#activities">فعالیت‌ها</a>
-
             <a href="{% url 'home' %}#trips">اردوها</a>
-
             <a href="{% url 'home' %}#join">عضویت</a>
-
-            <a href="{% url 'students:portal_login' %}">
-                ورود دانش‌آموز
-            </a>
-
+            <a href="{% url 'students:portal_login' %}">ورود دانش‌آموز</a>
             <a href="{% url 'coaches:dashboard' %}">پنل مربیان</a>
-
-            <a
-                href="{% url 'home' %}#join"
-                class="mobile-nav-button"
-            >
-                عضویت در رویش
-            </a>
-
+            <a href="{% url 'home' %}#join" class="mobile-nav-button">عضویت در رویش</a>
         </nav>
 
-
-        <!-- دکمه عضویت دسکتاپ -->
-
         <a href="{% url 'home' %}#join" class="header-button">
-
             <span>عضویت در رویش</span>
-
             <span class="arrow">←</span>
-
         </a>
-
     </div>
-
 </header>
 
 
-<!-- =====================================================
-     MAIN
-===================================================== -->
-
+<!-- MAIN -->
 <main>
-
     {% block content %}{% endblock %}
-
 </main>
 
 
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
+<!-- FOOTER -->
 <footer class="footer">
-
     <div class="container footer-content">
-
         <div class="footer-brand">
-
             <div class="footer-logo">
-
                 {% if site_settings and site_settings.profile_image %}
-
-                    <img
-                        src="{{ site_settings.profile_image.url }}"
-                        alt="{{ site_settings.name }}"
-                        class="logo-image"
-                    >
-
+                    <img src="{{ site_settings.profile_image.url }}" alt="{{ site_settings.name }}" class="logo-image">
                 {% else %}
-
                     <div class="logo-mark">ر</div>
-
                 {% endif %}
-
-                <strong>
-                    {% if site_settings %}
-                        {{ site_settings.name }}
-                    {% else %}
-                        کانون رویش
-                    {% endif %}
-                </strong>
-
+                <strong>{% if site_settings %}{{ site_settings.name }}{% else %}کانون رویش{% endif %}</strong>
             </div>
-
-            <p>
-                جایی برای رشد، رفاقت، یادگیری و تجربه‌های خوب نوجوانان.
-            </p>
-
+            <p>جایی برای رشد، رفاقت، یادگیری و تجربه‌های خوب نوجوانان.</p>
         </div>
 
-
         <div class="footer-column">
-
             <h3>دسترسی سریع</h3>
-
             <a href="{% url 'home' %}">خانه</a>
-
             <a href="{% url 'home' %}#activities">فعالیت‌ها</a>
-
             <a href="{% url 'home' %}#trips">اردوها و برنامه‌ها</a>
-
         </div>
-
 
         <div class="footer-column">
-
-            <a href="https://eitaa.com/kanoonerooyesh">
-                پیام‌رسان ما در ایتا
-            </a>
-
-            <a href="tel:09195796812">
-                تماس با کانون
-            </a>
-
+            <a href="https://eitaa.com/kanoonerooyesh">پیام‌رسان ما در ایتا</a>
+            <a href="tel:09195796812">تماس با کانون</a>
         </div>
-
     </div>
-
 
     <div class="container footer-bottom">
-
         <p>© کانون فرهنگی نوجوانان رویش</p>
-
         <p>تمامی حقوق محفوظ است.</p>
-
     </div>
-
 </footer>
 
 
-<!-- =====================================================
-     SCRIPTS
-===================================================== -->
-
 <script>
 (function () {
-
     "use strict";
-
-
-    /* ============ MOBILE MENU ============ */
 
     const mobileMenuButton = document.getElementById("mobileMenuButton");
     const mainNav = document.getElementById("mainNav");
 
-
     if (mobileMenuButton && mainNav) {
-
         const closeMenu = () => {
-
             mainNav.classList.remove("active");
-
             mobileMenuButton.classList.remove("active");
-
-            mobileMenuButton.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
+            mobileMenuButton.setAttribute("aria-expanded", "false");
         };
 
-
         mobileMenuButton.addEventListener("click", (e) => {
-
             e.stopPropagation();
-
             const isOpen = mainNav.classList.toggle("active");
-
-            mobileMenuButton.classList.toggle(
-                "active",
-                isOpen
-            );
-
-            mobileMenuButton.setAttribute(
-                "aria-expanded",
-                isOpen ? "true" : "false"
-            );
-
+            mobileMenuButton.classList.toggle("active", isOpen);
+            mobileMenuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
-
 
         mainNav.querySelectorAll("a").forEach((link) => {
-
             link.addEventListener("click", closeMenu);
-
         });
-
 
         window.addEventListener("resize", () => {
-
-            if (window.innerWidth > 900) {
-                closeMenu();
-            }
-
+            if (window.innerWidth > 900) closeMenu();
         }, { passive: true });
 
-
         document.addEventListener("click", (event) => {
-
-            if (
-                !mainNav.contains(event.target) &&
-                !mobileMenuButton.contains(event.target)
-            ) {
+            if (!mainNav.contains(event.target) && !mobileMenuButton.contains(event.target)) {
                 closeMenu();
             }
-
         });
-
 
         document.addEventListener("keydown", (e) => {
-
-            if (e.key === "Escape") {
-                closeMenu();
-            }
-
+            if (e.key === "Escape") closeMenu();
         });
-
     }
-
-
-    /* ============ THEME TOGGLE ============ */
 
     const themeToggle = document.getElementById("themeToggle");
-
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
     const STORAGE_KEY = "rooyesh-theme";
 
-
     const applyTheme = (theme) => {
-
         if (theme === "light") {
-
             document.body.classList.add("light");
-
+            if (metaTheme) metaTheme.setAttribute("content", "#fefaf2");
         } else {
-
             document.body.classList.remove("light");
-
+            if (metaTheme) metaTheme.setAttribute("content", "#0a0f1f");
         }
-
     };
 
-
     const saved = localStorage.getItem(STORAGE_KEY);
-
-
     if (saved) {
-
         applyTheme(saved);
-
-    } else if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: light)").matches
-    ) {
-
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
         applyTheme("light");
-
     }
-
 
     if (themeToggle) {
-
         themeToggle.addEventListener("click", () => {
-
             const isLight = document.body.classList.toggle("light");
-
-            localStorage.setItem(
-                STORAGE_KEY,
-                isLight ? "light" : "dark"
-            );
-
+            localStorage.setItem(STORAGE_KEY, isLight ? "light" : "dark");
+            if (metaTheme) {
+                metaTheme.setAttribute("content", isLight ? "#fefaf2" : "#0a0f1f");
+            }
         });
-
     }
-
 })();
 </script>
 
