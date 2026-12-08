@@ -155,6 +155,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "ashbah",
+    'nested_admin',
+    'crispy_forms',
+    'crispy_bootstrap5',
+    'django_forms_workflows',
 
     # Main applications
     "home",
@@ -162,8 +167,8 @@ INSTALLED_APPS = [
     "coaches",
     "students",
     "finance",
-    "ashbah",
 ]
+
 
 
 # =========================================================
@@ -410,3 +415,11 @@ EMAIL_BACKEND = (
 # =========================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+FORMS_WORKFLOWS = {
+    "SITE_NAME": "کانون فرهنگی تربیتی رویش",
+}
