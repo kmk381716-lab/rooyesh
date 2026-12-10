@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: A4 landscape; margin: 14mm 12mm; }
+body { font-family: sans-serif; color: #17213a; direction: rtl; font-size: 10px; }
+h1 { font-size: 19px; margin: 0 0 5px; }
+p { color: #65708a; margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; table-layout: auto; }
+th, td { border: 1px solid #dce2ed; padding: 6px 5px; text-align: right; vertical-align: top; word-break: break-word; }
+th { background: #e9edf7; color: #192846; font-weight: bold; }
+tbody tr:nth-child(even) { background: #f7f9fc; }
+.footer { margin-top: 12px; color: #768099; font-size: 9px; }
+</style>
+</head>
+<body>
+<h1>گزارش ثبت‌نام‌ها: {{ form_definition.name }}</h1>
+<p>تعداد ثبت‌نام: {{ rows|length }} ـ تاریخ تهیه گزارش: {{ generated_at }}</p>
+<table>
+<thead><tr><th>شناسه</th><th>ثبت‌کننده</th><th>وضعیت</th><th>تاریخ ثبت</th>{% for field in fields %}<th>{{ field.field_label }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>
+<td>{{ row.submission.id }}</td>
+<td>{% if row.submission.submitter %}{{ row.submission.submitter.get_full_name|default:row.submission.submitter.username }}{% else %}ثبت‌نام عمومی{% endif %}</td>
+<td>{{ row.submission.get_status_display }}</td>
+<td>{{ row.submitted_at_display|default:"—" }}</td>
+{% for cell in row.cells %}<td>{{ cell.value }}</td>{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<div class="footer">سامانه فرم‌ساز کانون فرهنگی تربیتی رویش</div>
+</body>
+</html>

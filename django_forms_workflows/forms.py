@@ -20,6 +20,7 @@ from django.forms.utils import flatatt
 from django.utils.deconstruct import deconstructible
 from django.utils.html import escape as html_escape
 from django.utils.safestring import mark_safe
+from home.utils.jalali import format_jalali_date, parse_jalali_date
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +86,31 @@ _PM_OPT_OUT_ATTRS = {
     "data-bwignore": "true",
     "data-form-type": "other",
 }
+
+
+class JalaliDateField(forms.DateField):
+    # Accept Jalali input while storing a normal Gregorian date.
+    default_error_messages = {
+        "invalid": "تاریخ را به شکل ۱۴۰۵/۰۹/۱۲ وارد کنید.",
+    }
+
+    def to_python(self, value):
+        if value in self.empty_values:
+            return None
+        try:
+            return parse_jalali_date(value)
+        except ValidationError:
+            raise ValidationError(self.error_messages["invalid"], code="invalid")
+
+    def prepare_value(self, value):
+        if isinstance(value, str):
+            try:
+                value = parse_jalali_date(value)
+            except ValidationError:
+                return value
+        if isinstance(value, date):
+            return format_jalali_date(value)
+        return value
 
 
 # ---------------------------------------------------------------------------
@@ -652,6 +678,15 @@ class DynamicForm(forms.Form):
                 max_value=field_def.max_value,
                 decimal_places=2,
                 **field_args,
+            )
+
+        elif field_def.field_type == "jalali_date":
+            widget_attrs["placeholder"] = "۱۴۰۵/۰۹/۱۲"
+            widget_attrs["inputmode"] = "numeric"
+            widget_attrs["dir"] = "ltr"
+            widget_attrs["class"] = (widget_attrs.get("class", "") + " jalali-date-input").strip()
+            self.fields[field_def.field_name] = JalaliDateField(
+                widget=forms.TextInput(attrs=widget_attrs), **field_args
             )
 
         elif field_def.field_type == "date":
@@ -1662,6 +1697,15 @@ class ApprovalStepForm(forms.Form):
             self.fields[field_def.field_name] = forms.DecimalField(
                 decimal_places=2,
                 **field_args,
+            )
+
+        elif field_def.field_type == "jalali_date":
+            widget_attrs["placeholder"] = "۱۴۰۵/۰۹/۱۲"
+            widget_attrs["inputmode"] = "numeric"
+            widget_attrs["dir"] = "ltr"
+            widget_attrs["class"] = (widget_attrs.get("class", "") + " jalali-date-input").strip()
+            self.fields[field_def.field_name] = JalaliDateField(
+                widget=forms.TextInput(attrs=widget_attrs), **field_args
             )
 
         elif field_def.field_type == "date":

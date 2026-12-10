@@ -1,0 +1,59 @@
+{% extends "coach_forms/base.html" %}
+{% load jalali %}
+{% block title %}داشبورد فرم‌ها | رویش{% endblock %}
+{% block page_title %}داشبورد فرم‌ها{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <div class="eyebrow">فضای مدیریت ثبت‌نام‌ها</div>
+    <h1>سلام {{ request.user.first_name|default:request.user.username }} 👋</h1>
+    <p>فرم‌های ثبت‌نام را بساز، منتشر کن و نتیجه‌ها را یک‌جا ببین.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'coach_forms:create' %}"><span>＋</span> ساخت فرم</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-icon violet">▤</span><div><small>فرم‌های ساخته‌شده</small><strong>{{ forms_count }}</strong></div></article>
+  <article class="stat-card"><span class="stat-icon cyan">↗</span><div><small>کل ثبت‌نام‌ها</small><strong>{{ total_registrations }}</strong></div></article>
+</section>
+
+<section class="section-heading">
+  <div><h2>فرم‌های ثبت‌نام</h2><p>همه مربیان به فرم‌های این بخش دسترسی مدیریتی دارند.</p></div>
+  <span class="count-pill">{{ forms_count }} فرم</span>
+</section>
+
+{% if forms %}
+  <div class="forms-grid">
+    {% for form in forms %}
+      <article class="form-card">
+        <div class="form-card-top">
+          <span class="form-symbol">▤</span>
+          {% if form.is_active %}<span class="status status-active">فعال</span>{% else %}<span class="status status-muted">غیرفعال</span>{% endif %}
+        </div>
+        <h3>{{ form.name }}</h3>
+        <p>{{ form.description|default:"بدون توضیحات"|truncatechars:105 }}</p>
+        <div class="form-meta">
+          <span>♧ {{ form.registration_count }} ثبت‌نام</span>
+          {% if form.max_submissions %}<span>ظرفیت {{ form.max_submissions }}</span>{% else %}<span>بدون محدودیت ظرفیت</span>{% endif %}
+        </div>
+        <div class="form-dates">
+          {% if form.open_date %}<span>شروع: {{ form.open_date|jalali }}</span>{% endif %}
+          {% if form.close_date %}<span>پایان: {{ form.close_date|jalali }}</span>{% endif %}
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-small" href="{% url 'coach_forms:registrations' form.id %}">مشاهده ثبت‌نام‌ها</a>
+          <a class="btn btn-ghost btn-small" href="{% url 'coach_forms:edit' form.id %}">ویرایش</a>
+        </div>
+        <a class="share-link" href="/forms/{{ form.slug }}/submit/" target="_blank" rel="noopener">باز کردن لینک ثبت‌نام ↗</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <div class="empty-graphic">＋</div>
+    <h3>هنوز فرمی نساخته‌ای</h3>
+    <p>اولین فرم ثبت‌نامت را بساز و لینک آن را در اختیار مخاطبان قرار بده.</p>
+    <a class="btn btn-primary" href="{% url 'coach_forms:create' %}">ساخت اولین فرم</a>
+  </div>
+{% endif %}
+{% endblock %}

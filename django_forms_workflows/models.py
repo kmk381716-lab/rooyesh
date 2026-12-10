@@ -230,6 +230,15 @@ class FormDefinition(models.Model):
         blank=True,
         help_text="Automatically stop accepting submissions after this date/time",
     )
+    open_date = models.DateField(
+        null=True,
+        blank=True,
+        help_text="Date from which submissions are accepted (local site date).",
+    )
+    is_coach_managed = models.BooleanField(
+        default=False,
+        help_text="Form is managed through the Rooyesh coach forms panel.",
+    )
     max_submissions = models.PositiveIntegerField(
         null=True,
         blank=True,
@@ -556,6 +565,7 @@ class FormField(models.Model):
         ("decimal", "Decimal Number"),
         ("currency", "Currency ($)"),
         ("date", "Date"),
+        ("jalali_date", "Jalali Date"),
         ("datetime", "Date and Time"),
         ("time", "Time"),
         ("email", "Email Address"),

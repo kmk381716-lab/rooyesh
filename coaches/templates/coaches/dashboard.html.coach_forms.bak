@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="theme-color"
+        content="#080c16"
+    >
+
+    <title>
+
+        {% if user.is_superuser %}
+
+            داشبورد مدیریت | کانون رویش
+
+        {% else %}
+
+            داشبورد مربیان | کانون رویش
+
+        {% endif %}
+
+    </title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link
+        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* ==================================================
+           ROOT / THEME
+        ================================================== */
+
+        :root {
+
+            --bg-main: #080c16;
+            --bg-secondary: #0c1220;
+
+            --sidebar-bg: rgba(10, 16, 30, 0.85);
+            --card-bg: rgba(18, 28, 50, 0.85);
+            --card-bg-hover: rgba(24, 36, 62, 0.95);
+
+            --border: rgba(109, 164, 255, 0.1);
+            --border-light: rgba(109, 164, 255, 0.16);
+
+            --text-main: #9ab4e8;
+            --text-heading: #8fb4ff;
+            --text-card: #a4b8e0;
+            --text-secondary: #6d80a5;
+            --text-muted: #4f6284;
+
+            --blue: #4a7de8;
+            --blue-light: #6da4ff;
+            --cyan: #4cc9e8;
+            --teal: #38a8b8;
+
+            --green: #2dc98f;
+            --red: #fb7185;
+
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+
+        body.light {
+
+            --bg-main: #e8eefb;
+            --bg-secondary: #dce6f8;
+
+            --sidebar-bg: rgba(214, 226, 248, 0.9);
+            --card-bg: rgba(214, 226, 248, 0.9);
+            --card-bg-hover: rgba(200, 216, 244, 0.95);
+
+            --border: rgba(58, 109, 224, 0.16);
+            --border-light: rgba(58, 109, 224, 0.24);
+
+            --text-main: #2a4272;
+            --text-heading: #1a2b52;
+            --text-card: #1a2b52;
+            --text-secondary: #42527a;
+            --text-muted: #5a6d8e;
+
+            --shadow: 0 30px 80px rgba(58, 109, 224, 0.18);
+            --shadow-card: 0 15px 40px rgba(58, 109, 224, 0.15);
+        }
+
+
+        /* ==================================================
+           RESET
+        ================================================== */
+
+        *,
+        *::before,
+        *::after {
+
+            box-sizing: border-box;
+
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+            -webkit-text-size-adjust: 100%;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                'Vazirmatn',
+                Tahoma,
+                "Segoe UI",
+                sans-serif;
+
+            font-weight: 500;
+
+            color: var(--text-main);
+
+            background: var(--bg-main);
+
+            overflow-x: hidden;
+
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+
+            transition:
+                background 0.5s ease,
+                color 0.4s ease;
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+
+        button {
+
+            font-family: inherit;
+
+            cursor: pointer;
+        }
+
+
+        /* ==================================================
+           AURORA
+        ================================================== */
+
+        .bg-aurora {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: -5;
+
+            overflow: hidden;
+
+            pointer-events: none;
+        }
+
+
+        .bg-aurora__blob {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            filter: blur(120px);
+
+            opacity: 0.55;
+
+            will-change: transform;
+        }
+
+
+        .bg-aurora__blob--1 {
+
+            width: 540px;
+            height: 540px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(58, 110, 220, 0.7),
+                    transparent 70%
+                );
+
+            top: -12%;
+            right: -12%;
+
+            animation:
+                aurora1 20s ease-in-out infinite;
+        }
+
+
+        .bg-aurora__blob--2 {
+
+            width: 480px;
+            height: 480px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(50, 140, 200, 0.6),
+                    transparent 70%
+                );
+
+            top: 42%;
+            left: -15%;
+
+            animation:
+                aurora2 24s ease-in-out infinite;
+        }
+
+
+        .bg-aurora__blob--3 {
+
+            width: 440px;
+            height: 440px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(60, 180, 210, 0.5),
+                    transparent 70%
+                );
+
+            bottom: -12%;
+            right: 28%;
+
+            animation:
+                aurora3 26s ease-in-out infinite;
+        }
+
+
+        @keyframes aurora1 {
+
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-130px, 90px) scale(1.2);
+            }
+        }
+
+
+        @keyframes aurora2 {
+
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(110px, -100px) scale(1.15);
+            }
+        }
+
+
+        @keyframes aurora3 {
+
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-90px, -70px) scale(1.22);
+            }
+        }
+
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(109, 164, 255, 0.035) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(109, 164, 255, 0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 48px 48px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.6),
+                    transparent 85%
+                );
+
+            -webkit-mask-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.6),
+                    transparent 85%
+                );
+
+            z-index: -3;
+        }
+
+
+        /* ==================================================
+           LAYOUT
+        ================================================== */
+
+        .layout {
+
+            min-height: 100vh;
+
+            display: flex;
+        }
+
+
+        /* ==================================================
+           SIDEBAR
+        ================================================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            top: 0;
+            right: 0;
+            bottom: 0;
+
+            width: 260px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 22px 16px;
+
+            background: var(--sidebar-bg);
+
+            border-left: 1px solid var(--border);
+
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+            box-shadow:
+                -15px 0 50px rgba(0, 0, 0, 0.2);
+
+            z-index: 20;
+
+            animation:
+                sidebarShow
+                0.75s
+                cubic-bezier(.22, 1, .36, 1);
+
+            transition:
+                background 0.4s ease,
+                border-color 0.4s ease;
+        }
+
+
+        .sidebar::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            right: 0;
+
+            width: 2px;
+            height: 150px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--cyan),
+                    transparent
+                );
+
+            opacity: 0.9;
+        }
+
+
+        /* ==================================================
+           BRAND
+        ================================================== */
+
+        .brand {
+
+            position: relative;
+
+            padding: 5px 10px 22px;
+
+            margin-bottom: 12px;
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+
+        .brand h2 {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.4px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #7fb4ff,
+                    #5ec0e8
+                );
+
+            background-size: 200% 200%;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+
+            animation:
+                gradientText
+                6s ease infinite;
+        }
+
+
+        .brand h2::after {
+
+            content: "";
+
+            display: inline-block;
+
+            width: 6px;
+            height: 6px;
+
+            margin-right: 7px;
+
+            border-radius: 50%;
+
+            vertical-align: middle;
+
+            background: var(--cyan);
+
+            box-shadow:
+                0 0 10px
+                rgba(76, 201, 232, 0.75);
+
+            animation:
+                dotPulse
+                2.2s ease-in-out infinite;
+        }
+
+
+        .brand p {
+
+            margin-top: 6px;
+
+            color: var(--text-muted);
+
+            font-size: 10.5px;
+
+            line-height: 1.8;
+        }
+
+
+        /* ==================================================
+           MENU
+        ================================================== */
+
+        .menu {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            overflow-y: auto;
+
+            scrollbar-width: none;
+
+            flex: 1;
+        }
+
+
+        .menu::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        .menu-title {
+
+            margin: 9px 10px 6px;
+
+            color: var(--text-muted);
+
+            font-size: 9.5px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.4px;
+        }
+
+
+        .menu-item {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            min-height: 44px;
+
+            padding: 9px 11px;
+
+            border-radius: 11px;
+
+            color: var(--text-secondary);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            border: 1px solid transparent;
+
+            cursor: pointer;
+
+            transition:
+                color 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .menu-item::before {
+
+            content: "";
+
+            position: absolute;
+
+            right: 0;
+
+            top: 10px;
+            bottom: 10px;
+
+            width: 2px;
+
+            border-radius: 2px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--cyan),
+                    var(--blue)
+                );
+
+            opacity: 0;
+
+            transform: scaleY(0.3);
+
+            transition:
+                opacity 0.25s ease,
+                transform 0.25s ease;
+        }
+
+
+        .menu-icon {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 32px;
+            height: 32px;
+
+            flex-shrink: 0;
+
+            border-radius: 9px;
+
+            background:
+                rgba(109, 164, 255, 0.06);
+
+            font-size: 15px;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .menu-item:hover {
+
+            color: var(--text-heading);
+
+            background:
+                rgba(109, 164, 255, 0.08);
+
+            border-color: var(--border);
+
+            transform: translateX(-3px);
+        }
+
+
+        .menu-item:hover .menu-icon {
+
+            transform:
+                scale(1.1)
+                rotate(-3deg);
+
+            background:
+                rgba(109, 164, 255, 0.15);
+
+            box-shadow:
+                0 0 18px
+                rgba(74, 125, 232, 0.15);
+        }
+
+
+        .menu-item.active {
+
+            color: var(--text-heading);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(74, 125, 232, 0.16),
+                    rgba(76, 201, 232, 0.1)
+                );
+
+            border-color:
+                rgba(109, 164, 255, 0.2);
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .menu-item.active::before {
+
+            opacity: 1;
+
+            transform: scaleY(1);
+        }
+
+
+        .menu-item.active .menu-icon {
+
+            background:
+                rgba(109, 164, 255, 0.2);
+
+            box-shadow:
+                inset 0 0 15px
+                rgba(76, 201, 232, 0.15);
+        }
+
+
+        /* ==================================================
+           SIDEBAR BOTTOM
+        ================================================== */
+
+        .sidebar-bottom {
+
+            margin-top: 12px;
+
+            padding-top: 12px;
+
+            border-top:
+                1px solid var(--border);
+        }
+
+
+        .menu-item.logout {
+            color: #d78b98;
+        }
+
+
+        .menu-item.logout:hover {
+
+            color: #fb7185;
+
+            background:
+                rgba(244, 63, 94, 0.1);
+
+            border-color:
+                rgba(244, 63, 94, 0.18);
+        }
+
+
+        /* ==================================================
+           MAIN
+        ================================================== */
+
+        .main {
+
+            width: calc(100% - 260px);
+
+            margin-right: 260px;
+
+            min-height: 100vh;
+
+            animation:
+                mainShow
+                0.8s
+                0.08s
+                both
+                cubic-bezier(.22, 1, .36, 1);
+        }
+
+
+        /* ==================================================
+           TOPBAR
+        ================================================== */
+
+        .topbar {
+
+            min-height: 82px;
+
+            padding: 16px 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 16px;
+
+            background:
+                rgba(8, 12, 22, 0.6);
+
+            border-bottom:
+                1px solid var(--border);
+
+            backdrop-filter:
+                blur(20px) saturate(160%);
+
+            -webkit-backdrop-filter:
+                blur(20px) saturate(160%);
+
+            transition:
+                background 0.4s ease;
+        }
+
+
+        body.light .topbar {
+            background:
+                rgba(232, 238, 251, 0.75);
+        }
+
+
+        .topbar-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        .page-title {
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        .page-title h1 {
+
+            margin-bottom: 4px;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.4px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #7fb4ff,
+                    #5ec0e8
+                );
+
+            background-size: 200% 200%;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+
+            animation:
+                gradientText
+                6s ease infinite;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        .page-title p {
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        /* ==================================================
+           TOPBAR ACTIONS
+        ================================================== */
+
+        .topbar-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            flex-shrink: 0;
+        }
+
+
+        .icon-btn {
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            border:
+                1px solid
+                rgba(109, 164, 255, 0.16);
+
+            background:
+                rgba(109, 164, 255, 0.06);
+
+            color: var(--text-main);
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                color 0.3s ease;
+        }
+
+
+        body.light .icon-btn {
+
+            background:
+                rgba(58, 109, 224, 0.08);
+
+            border-color:
+                rgba(58, 109, 224, 0.16);
+        }
+
+
+        .icon-btn:hover {
+
+            transform:
+                translateY(-2px)
+                scale(1.05);
+
+            background:
+                rgba(109, 164, 255, 0.14);
+
+            border-color:
+                rgba(109, 164, 255, 0.4);
+
+            color: var(--text-heading);
+
+            box-shadow:
+                0 8px 22px
+                rgba(74, 125, 232, 0.3);
+        }
+
+
+        .icon-btn svg {
+
+            width: 19px;
+            height: 19px;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+
+        .theme-toggle:hover svg {
+            transform: rotate(180deg);
+        }
+
+
+        .theme-toggle .icon-sun {
+            display: none;
+        }
+
+
+        body.light .theme-toggle .icon-sun {
+            display: block;
+        }
+
+
+        body.light .theme-toggle .icon-moon {
+            display: none;
+        }
+
+
+        /* ==================================================
+           USER BOX
+        ================================================== */
+
+        .user-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding:
+                6px 8px 6px 12px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(109, 164, 255, 0.05);
+
+            border:
+                1px solid var(--border);
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .user-box:hover {
+
+            transform: translateY(-2px);
+
+            border-color:
+                var(--border-light);
+
+            box-shadow:
+                0 12px 25px
+                rgba(0, 0, 0, 0.2);
+        }
+
+
+        .user-info {
+            text-align: left;
+        }
+
+
+        .user-name {
+
+            color: var(--text-card);
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .user-role {
+
+            margin-top: 2px;
+
+            color: var(--text-muted);
+
+            font-size: 9.5px;
+        }
+
+
+        .avatar {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(74, 125, 232, 0.22),
+                    rgba(76, 201, 232, 0.18)
+                );
+
+            border:
+                1px solid
+                rgba(109, 164, 255, 0.22);
+
+            color: #7fb4ff;
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+
+        .avatar svg {
+
+            width: 20px;
+            height: 20px;
+        }
+
+
+        .user-box:hover .avatar {
+
+            transform:
+                rotate(-6deg)
+                scale(1.08);
+
+            box-shadow:
+                0 0 24px
+                rgba(74, 125, 232, 0.25);
+        }
+
+
+        /* ==================================================
+           CONTENT
+        ================================================== */
+
+        .content {
+
+            padding:
+                30px 30px 50px;
+
+            max-width: 1450px;
+
+            margin: 0 auto;
+        }
+
+
+        /* ==================================================
+           WELCOME
+        ================================================== */
+
+        .welcome {
+
+            position: relative;
+
+            min-height: 180px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding: 30px 32px;
+
+            margin-bottom: 32px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(24, 38, 68, 0.9),
+                    rgba(14, 24, 44, 0.85)
+                );
+
+            border:
+                1px solid
+                var(--border-light);
+
+            box-shadow: var(--shadow-card);
+
+            overflow: hidden;
+
+            animation:
+                welcomeShow
+                0.7s
+                0.18s
+                both
+                cubic-bezier(.22, 1, .36, 1);
+        }
+
+
+        body.light .welcome {
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(214, 226, 248, 0.95),
+                    rgba(200, 216, 244, 0.9)
+                );
+        }
+
+
+        .welcome::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 340px;
+            height: 340px;
+
+            top: -180px;
+            left: -80px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(74, 125, 232, 0.2),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            animation:
+                welcomeGlow
+                7s
+                ease-in-out
+                infinite;
+        }
+
+
+        .welcome::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 200px;
+            height: 200px;
+
+            right: -70px;
+            bottom: -110px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(76, 201, 232, 0.18),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            animation:
+                welcomeGlow
+                9s
+                ease-in-out
+                infinite
+                reverse;
+        }
+
+
+        .welcome h2 {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-bottom: 10px;
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+
+            color: var(--text-heading);
+        }
+
+
+        .welcome p {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 800px;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            line-height: 2.1;
+        }
+
+
+        /* ==================================================
+           SECTION TITLE
+        ================================================== */
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+
+            color: var(--text-heading);
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            animation:
+                sectionShow
+                0.6s
+                0.3s
+                both;
+        }
+
+
+        .section-title::before {
+
+            content: "";
+
+            width: 6px;
+            height: 22px;
+
+            border-radius: 5px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--cyan),
+                    var(--blue)
+                );
+
+            box-shadow:
+                0 0 15px
+                rgba(76, 201, 232, 0.35);
+
+            animation:
+                barPulse
+                2.5s
+                ease-in-out
+                infinite;
+        }
+
+
+        /* ==================================================
+           CARDS
+        ================================================== */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        .card {
+
+            position: relative;
+
+            min-height: 220px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 26px;
+
+            border-radius: 20px;
+
+            background: var(--card-bg);
+
+            border:
+                1px solid var(--border);
+
+            box-shadow:
+                var(--shadow-card);
+
+            overflow: hidden;
+
+            color: var(--text-main);
+
+            backdrop-filter:
+                blur(20px)
+                saturate(160%);
+
+            -webkit-backdrop-filter:
+                blur(20px)
+                saturate(160%);
+
+            transition:
+                transform 0.4s
+                    cubic-bezier(.22, 1, .36, 1),
+                border-color 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.4s ease;
+
+            animation:
+                cardShow
+                0.65s
+                both
+                cubic-bezier(.22, 1, .36, 1);
+        }
+
+
+        .card:nth-child(1)  { animation-delay: .22s; }
+        .card:nth-child(2)  { animation-delay: .27s; }
+        .card:nth-child(3)  { animation-delay: .32s; }
+        .card:nth-child(4)  { animation-delay: .37s; }
+        .card:nth-child(5)  { animation-delay: .42s; }
+        .card:nth-child(6)  { animation-delay: .47s; }
+        .card:nth-child(7)  { animation-delay: .52s; }
+        .card:nth-child(8)  { animation-delay: .57s; }
+        .card:nth-child(9)  { animation-delay: .62s; }
+        .card:nth-child(10) { animation-delay: .67s; }
+        .card:nth-child(11) { animation-delay: .72s; }
+        .card:nth-child(12) { animation-delay: .77s; }
+
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            top: -90px;
+            left: -80px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(74, 125, 232, 0.2),
+                    transparent 70%
+                );
+
+            transition:
+                transform 0.6s ease,
+                opacity 0.6s ease;
+
+            pointer-events: none;
+        }
+
+
+        .card::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: -100%;
+
+            bottom: 0;
+
+            width: 70%;
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(109, 164, 255, 0.9),
+                    transparent
+                );
+
+            transition:
+                left 0.7s ease;
+        }
+
+
+        .card:hover {
+
+            transform:
+                translateY(-7px)
+                scale(1.015);
+
+            border-color:
+                var(--border-light);
+
+            background:
+                var(--card-bg-hover);
+
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px
+                rgba(74, 125, 232, 0.1);
+        }
+
+
+        body.light .card:hover {
+
+            box-shadow:
+                0 28px 60px
+                rgba(58, 109, 224, 0.2),
+
+                0 0 40px
+                rgba(58, 109, 224, 0.08);
+        }
+
+
+        .card:hover::before {
+
+            transform:
+                scale(1.4);
+
+            opacity: 1.3;
+        }
+
+
+        .card:hover::after {
+
+            left: 120%;
+        }
+
+
+        .card.disabled {
+
+            opacity: 0.55;
+
+            cursor: not-allowed;
+        }
+
+
+        .card.disabled:hover {
+
+            transform: none;
+
+            border-color: var(--border);
+
+            background: var(--card-bg);
+
+            box-shadow:
+                var(--shadow-card);
+        }
+
+
+        .card-icon {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 56px;
+            height: 56px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(74, 125, 232, 0.2),
+                    rgba(76, 201, 232, 0.18)
+                );
+
+            border:
+                1px solid
+                rgba(109, 164, 255, 0.22);
+
+            color: #7fb4ff;
+
+            font-size: 24px;
+
+            transition:
+                transform 0.4s
+                    cubic-bezier(.34, 1.56, .64, 1),
+                box-shadow 0.4s ease;
+        }
+
+
+        .card-icon svg {
+
+            width: 26px;
+            height: 26px;
+        }
+
+
+        .card:hover .card-icon {
+
+            transform:
+                translateY(-4px)
+                scale(1.1)
+                rotate(-4deg);
+
+            box-shadow:
+                0 14px 32px
+                rgba(74, 125, 232, 0.25),
+
+                0 0 30px
+                rgba(76, 201, 232, 0.15);
+        }
+
+
+        .card h3 {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-bottom: 9px;
+
+            color: var(--text-card);
+
+            font-size: 15.5px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.3px;
+
+            transition:
+                color 0.3s ease;
+        }
+
+
+        .card:hover h3 {
+            color: var(--text-heading);
+        }
+
+
+        .card p {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: var(--text-secondary);
+
+            font-size: 12.5px;
+
+            line-height: 2;
+
+            font-weight: 500;
+        }
+
+
+        /* ==================================================
+           LIBRARY CARD
+        ================================================== */
+
+        .card.library-card .card-icon {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(76, 201, 232, 0.2),
+                    rgba(74, 125, 232, 0.22)
+                );
+
+            color: #75d9f0;
+        }
+
+
+        .card.library-card:hover {
+
+            border-color:
+                rgba(76, 201, 232, 0.3);
+
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.4),
+                0 0 45px
+                rgba(76, 201, 232, 0.1);
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        .footer {
+
+            margin-top: 40px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid var(--border);
+
+            color: var(--text-muted);
+
+            font-size: 10.5px;
+
+            text-align: center;
+
+            animation:
+                footerShow
+                0.8s
+                0.8s
+                both;
+        }
+
+
+        /* ==================================================
+           FOCUS
+        ================================================== */
+
+        a:focus-visible,
+        button:focus-visible,
+        .menu-item:focus-visible {
+
+            outline:
+                3px solid
+                rgba(109, 164, 255, 0.28);
+
+            outline-offset: 3px;
+        }
+
+
+        /* ==================================================
+           TABLET
+        ================================================== */
+
+        @media (max-width: 1050px) {
+
+            .sidebar {
+                width: 230px;
+            }
+
+
+            .main {
+
+                width:
+                    calc(100% - 230px);
+
+                margin-right: 230px;
+            }
+
+
+            .content {
+
+                padding:
+                    25px 22px 45px;
+            }
+
+
+            .cards {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+
+                gap: 15px;
+            }
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width: 760px) {
+
+            .layout {
+                display: block;
+            }
+
+
+            .sidebar {
+
+                position: relative;
+
+                top: auto;
+                right: auto;
+                bottom: auto;
+
+                width: 100%;
+
+                height: auto;
+
+                padding: 16px 14px;
+
+                border-left: none;
+
+                border-bottom:
+                    1px solid var(--border);
+
+                box-shadow:
+                    0 10px 35px
+                    rgba(0, 0, 0, 0.2);
+            }
+
+
+            .sidebar::before {
+
+                width: 120px;
+
+                right: 0;
+
+                height: 2px;
+            }
+
+
+            .brand {
+
+                padding:
+                    3px 6px 16px;
+
+                margin-bottom: 14px;
+            }
+
+
+            .brand h2 {
+                font-size: 18px;
+            }
+
+
+            .brand p {
+                font-size: 10px;
+            }
+
+
+            .menu {
+
+                display: grid;
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+
+                gap: 10px;
+
+                overflow: visible;
+            }
+
+
+            .menu-title {
+
+                display: block;
+
+                grid-column:
+                    1 / -1;
+
+                margin:
+                    6px 4px 2px;
+
+                font-size: 10.5px;
+            }
+
+
+            .menu-item {
+
+                justify-content: flex-start;
+
+                gap: 10px;
+
+                min-height: 58px;
+
+                padding:
+                    12px 14px;
+
+                border-radius: 14px;
+
+                font-size: 12.5px;
+
+                font-weight: 700;
+
+                background:
+                    rgba(109, 164, 255, 0.05);
+
+                border:
+                    1px solid var(--border);
+
+                text-align: right;
+
+                transform: none !important;
+            }
+
+
+            body.light .menu-item {
+
+                background:
+                    rgba(58, 109, 224, 0.05);
+
+                border-color:
+                    rgba(58, 109, 224, 0.14);
+            }
+
+
+            .menu-item:hover {
+
+                transform: none !important;
+
+                background:
+                    rgba(109, 164, 255, 0.12);
+
+                border-color:
+                    var(--border-light);
+            }
+
+
+            body.light .menu-item:hover {
+
+                background:
+                    rgba(58, 109, 224, 0.12);
+            }
+
+
+            .menu-icon {
+
+                width: 38px;
+                height: 38px;
+
+                border-radius: 11px;
+
+                font-size: 17px;
+            }
+
+
+            .menu-item::before {
+
+                top: auto;
+                bottom: 0;
+
+                right: 30%;
+                left: 30%;
+
+                width: auto;
+                height: 2px;
+
+                transform:
+                    scaleX(0.3);
+            }
+
+
+            .menu-item.active::before {
+
+                transform:
+                    scaleX(1);
+            }
+
+
+            .sidebar-bottom {
+
+                margin-top: 14px;
+
+                padding-top: 12px;
+            }
+
+
+            .sidebar-bottom .menu-item {
+
+                grid-column:
+                    1 / -1;
+
+                justify-content: center;
+
+                width: 100%;
+            }
+
+
+            .main {
+
+                width: 100%;
+
+                margin-right: 0;
+
+                min-height: auto;
+            }
+
+
+            .topbar {
+
+                min-height: 70px;
+
+                padding: 12px 14px;
+
+                gap: 10px;
+            }
+
+
+            .page-title h1 {
+                font-size: 16px;
+            }
+
+
+            .page-title p {
+                font-size: 10px;
+            }
+
+
+            .topbar-actions {
+                gap: 6px;
+            }
+
+
+            .icon-btn {
+
+                width: 40px;
+                height: 40px;
+
+                border-radius: 11px;
+            }
+
+
+            .icon-btn svg {
+
+                width: 18px;
+                height: 18px;
+            }
+
+
+            .user-box {
+
+                padding: 5px;
+
+                border-radius: 11px;
+            }
+
+
+            .user-info {
+                display: none;
+            }
+
+
+            .avatar {
+
+                width: 36px;
+                height: 36px;
+
+                border-radius: 10px;
+            }
+
+
+            .avatar svg {
+
+                width: 18px;
+                height: 18px;
+            }
+
+
+            .content {
+
+                padding:
+                    18px 14px 40px;
+            }
+
+
+            .welcome {
+
+                min-height: 160px;
+
+                padding:
+                    24px 20px;
+
+                margin-bottom: 26px;
+
+                border-radius: 18px;
+            }
+
+
+            .welcome h2 {
+
+                font-size: 19px;
+
+                line-height: 1.7;
+
+                margin-bottom: 9px;
+            }
+
+
+            .welcome p {
+
+                font-size: 12px;
+
+                line-height: 2;
+            }
+
+
+            .section-title {
+
+                font-size: 13.5px;
+
+                margin-bottom: 14px;
+            }
+
+
+            .section-title::before {
+
+                height: 18px;
+
+                width: 5px;
+            }
+
+
+            .cards {
+
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+            }
+
+
+            .card {
+
+                min-height: 175px;
+
+                padding:
+                    22px 20px;
+
+                border-radius: 17px;
+            }
+
+
+            .card-icon {
+
+                width: 54px;
+                height: 54px;
+
+                margin-bottom: 16px;
+
+                border-radius: 15px;
+
+                font-size: 24px;
+            }
+
+
+            .card-icon svg {
+
+                width: 24px;
+                height: 24px;
+            }
+
+
+            .card h3 {
+
+                font-size: 15px;
+
+                margin-bottom: 8px;
+            }
+
+
+            .card p {
+
+                font-size: 12.5px;
+
+                line-height: 2;
+            }
+
+
+            .footer {
+
+                margin-top: 30px;
+
+                font-size: 10px;
+            }
+        }
+
+
+        /* ==================================================
+           VERY SMALL PHONES
+        ================================================== */
+
+        @media (max-width: 400px) {
+
+            .menu {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+
+                gap: 8px;
+            }
+
+
+            .menu-item {
+
+                min-height: 54px;
+
+                padding:
+                    10px 12px;
+
+                font-size: 11.5px;
+            }
+
+
+            .menu-icon {
+
+                width: 34px;
+                height: 34px;
+
+                font-size: 15px;
+            }
+
+
+            .topbar {
+
+                padding:
+                    10px 12px;
+            }
+
+
+            .content {
+
+                padding:
+                    15px 11px 32px;
+            }
+
+
+            .welcome {
+
+                padding:
+                    20px 17px;
+            }
+
+
+            .welcome h2 {
+                font-size: 17px;
+            }
+
+
+            .welcome p {
+                font-size: 11.5px;
+            }
+
+
+            .card {
+
+                min-height: 160px;
+
+                padding:
+                    20px 18px;
+            }
+
+
+            .card h3 {
+                font-size: 14.5px;
+            }
+
+
+            .card p {
+                font-size: 12px;
+            }
+        }
+
+
+        /* ==================================================
+           REDUCED MOTION
+        ================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+            }
+        }
+
+
+        /* ==================================================
+           ANIMATIONS
+        ================================================== */
+
+        @keyframes gradientText {
+
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+
+        @keyframes sidebarShow {
+
+            from {
+                opacity: 0;
+                transform: translateX(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        @keyframes mainShow {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes welcomeShow {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(18px)
+                    scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes sectionShow {
+
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        @keyframes cardShow {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(25px)
+                    scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes footerShow {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes dotPulse {
+
+            0%, 100% {
+                transform: scale(1);
+                opacity: .65;
+            }
+
+            50% {
+                transform: scale(1.25);
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes barPulse {
+
+            0%, 100% {
+                opacity: .65;
+                transform: scaleY(.85);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1.1);
+            }
+        }
+
+
+        @keyframes welcomeGlow {
+
+            0%, 100% {
+                transform:
+                    translate3d(0, 0, 0)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translate3d(25px, 18px, 0)
+                    scale(1.08);
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         AURORA BACKGROUND
+    ================================================== -->
+
+    <div
+        class="bg-aurora"
+        aria-hidden="true"
+    >
+
+        <div
+            class="bg-aurora__blob
+                   bg-aurora__blob--1"
+        ></div>
+
+        <div
+            class="bg-aurora__blob
+                   bg-aurora__blob--2"
+        ></div>
+
+        <div
+            class="bg-aurora__blob
+                   bg-aurora__blob--3"
+        ></div>
+
+    </div>
+
+
+    <div class="layout">
+
+
+        <!-- ==================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="brand">
+
+                <h2>
+                    کانون رویش
+                </h2>
+
+                <p>
+
+                    {% if user.is_superuser %}
+
+                        پنل مدیریت اصلی
+
+                    {% else %}
+
+                        پنل مدیریت مربیان
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <nav class="menu">
+
+
+                <div class="menu-title">
+                    منوی اصلی
+                </div>
+
+
+                <!-- Dashboard -->
+
+                <a
+                    href="{% url 'coaches:dashboard' %}"
+                    class="menu-item active"
+                >
+
+                    <span class="menu-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        داشبورد
+                    </span>
+
+                </a>
+
+
+                <!-- My Students -->
+
+                <a
+                    href="{% url 'students:list' %}"
+                    class="menu-item"
+                >
+
+                    <span class="menu-icon">
+                        👨‍🎓
+                    </span>
+
+                    <span>
+                        دانش‌آموزان من
+                    </span>
+
+                </a>
+
+                <!-- ثبت  -->
+
+                <a
+                    href="{% url 'students:counseling_session_list' %}"
+                    class="menu-item"
+                >
+
+                    <span class="menu-icon">
+                        🖊️
+                    </span>
+
+                    <span>
+                       ثبت جلسه مشاوره
+                    </span>
+
+                </a>
+
+
+                <!-- All Students -->
+
+                {% if user.is_superuser %}
+
+                    <a
+                        href="{% url 'students:all_students' %}"
+                        class="menu-item"
+                    >
+
+                        <span class="menu-icon">
+                            👨‍👩‍👧‍👦
+                        </span>
+
+                        <span>
+                            همه دانش‌آموزان
+                        </span>
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Groups -->
+
+                {% if user.is_superuser %}
+
+                    <a
+                        href="{% url 'students:group_management' %}"
+                        class="menu-item"
+                    >
+
+                        <span class="menu-icon">
+                            🗂️
+                        </span>
+
+                        <span>
+                            مدیریت گروه‌ها
+                        </span>
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Finance -->
+            {% if user.is_superuser %}
+                <a
+                    href="{% url 'finance:charge_create' %}"
+                    class="menu-item"
+                >
+
+                    <span class="menu-icon">
+                        💳
+                    </span>
+
+                    <span>
+                        ثبت بدهی
+                    </span>
+
+                </a>
+            {% endif %}
+
+                <!-- Membership Fee -->
+
+                {% if user.is_superuser %}
+
+                    <a
+                        href="{% url 'finance:membership_fee' %}"
+                        class="menu-item"
+                    >
+
+                        <span class="menu-icon">
+                            ⚙️
+                        </span>
+
+                        <span>
+                            تنظیمات مالی
+                        </span>
+
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Attendance -->
+
+                <a
+                    href="{% url 'students:attendance_create' %}"
+                    class="menu-item"
+                >
+
+                    <span class="menu-icon">
+                        📋
+                    </span>
+
+                    <span>
+                        حضور و غیاب
+                    </span>
+
+                </a>
+
+
+                <!-- Coach Management -->
+
+                {% if user.is_superuser %}
+
+                    <a
+                        href="{% url 'coaches:coach_management' %}"
+                        class="menu-item"
+                    >
+
+                        <span class="menu-icon">
+                            👥
+                        </span>
+
+                        <span>
+                            مدیریت مربیان
+                        </span>
+
+                    </a>
+
+
+                    <!-- Site Stats -->
+
+                    <a
+                        href="{% url 'coaches:site_stats' %}"
+                        class="menu-item"
+                    >
+
+                        <span class="menu-icon">
+                            📊
+                        </span>
+
+                        <span>
+                            آمار سایت
+                        </span>
+
+                    </a>
+
+
+
+                {% endif %}
+
+
+
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="{% url 'coaches:logout' %}"
+                    class="menu-item logout"
+                >
+
+                    <span class="menu-icon">
+                        🚪
+                    </span>
+
+                    <span>
+                        خروج از حساب
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ==================================================
+             MAIN
+        ================================================== -->
+
+        <main class="main">
+
+
+            <header class="topbar">
+
+
+                <div class="topbar-left">
+
+                    <div class="page-title">
+
+                        <h1>
+
+                            {% if user.is_superuser %}
+
+                                داشبورد مدیریت
+
+                            {% else %}
+
+                                داشبورد
+
+                            {% endif %}
+
+                        </h1>
+
+                        <p>
+
+                            {% if user.is_superuser %}
+
+                                مدیریت و نظارت بر کانون رویش
+
+                            {% else %}
+
+                                پنل مربیان کانون رویش
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+
+                    <!-- Theme Toggle -->
+
+                    <button
+                        type="button"
+                        class="icon-btn theme-toggle"
+                        id="themeToggle"
+                        aria-label="تغییر تم"
+                        title="تغییر تم روشن/تاریک"
+                    >
+
+                        <svg
+                            class="icon-moon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <path
+                                d="M21 12.79A9 9 0 1 1 11.21 3
+                                   7 7 0 0 0 21 12.79z"
+                            />
+
+                        </svg>
+
+
+                        <svg
+                            class="icon-sun"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="4"
+                            />
+
+                            <path
+                                d="
+                                    M12 2v2
+                                    M12 20v2
+                                    M4.93 4.93l1.41 1.41
+                                    M17.66 17.66l1.41 1.41
+                                    M2 12h2
+                                    M20 12h2
+                                    M6.34 17.66l-1.41 1.41
+                                    M19.07 4.93l-1.41 1.41
+                                "
+                            />
+
+                        </svg>
+
+                    </button>
+
+
+                    <!-- Home -->
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="icon-btn"
+                        title="صفحه خانه"
+                        aria-label="بازگشت به صفحه خانه"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <path
+                                d="M3 12l9-9 9 9"
+                            />
+
+                            <path
+                                d="M5 10v10h14V10"
+                            />
+
+                        </svg>
+
+                    </a>
+
+
+                    <!-- USER BOX -->
+
+                    <div class="user-box">
+
+                        <div class="user-info">
+
+                            <div class="user-name">
+
+                                {{ user.get_full_name|default:user.username }}
+
+                            </div>
+
+
+                            <div class="user-role">
+
+                                {% if user.is_superuser %}
+
+                                    مدیر اصلی
+
+                                {% else %}
+
+                                    مربی
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="avatar">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path
+                                    d="
+                                        M20 21v-2a4 4 0 0 0-4-4
+                                        H8a4 4 0 0 0-4 4v2
+                                    "
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="7"
+                                    r="4"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </header>
+
+
+            <section class="content">
+
+
+                <!-- ==================================================
+                     WELCOME
+                ================================================== -->
+
+                <div class="welcome">
+
+                    <h2>
+
+                        سلام
+                        {{ user.get_full_name|default:user.username }}
+                        👋
+
+                    </h2>
+
+
+                    <p>
+
+                        {% if user.is_superuser %}
+
+                            به پنل مدیریت اصلی کانون رویش خوش آمدید.
+                            از این بخش می‌توانید مربیان، دانش‌آموزان،
+                            گروه‌ها، امور مالی و اطلاعات نمایشی سایت را مدیریت کنید.
+
+                        {% else %}
+
+                            به پنل مربیان کانون رویش خوش آمدید.
+                            از این بخش می‌توانید دانش‌آموزان،
+                            حضور و غیاب و امور مالی دانش‌آموزان خودتان
+                            را مدیریت کنید.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+                <h2 class="section-title">
+                    دسترسی سریع
+                </h2>
+
+
+                <div class="cards">
+
+
+                    <!-- My Students -->
+
+                    <a
+                        href="{% url 'students:counseling_session_list' %}"
+                        class="card"
+                    >
+
+                        <div class="card-icon">
+                            🖊️
+                        </div>
+
+                        <h3>
+                            مشاوره
+                        </h3>
+
+                        <p>
+                            ثبت جلسه مشاوره فردی برای دانش اموز های خود.
+                        </p>
+
+                    </a>
+
+                    <a
+                        href="{% url 'students:list' %}"
+                        class="card"
+                    >
+
+                        <div class="card-icon">
+                            👨‍🎓
+                        </div>
+
+                        <h3>
+                            دانش‌آموزان من
+                        </h3>
+
+                        <p>
+                            مشاهده، افزودن و مدیریت دانش‌آموزان
+                            تحت نظر شما.
+                        </p>
+
+                    </a>
+
+
+                    <!-- All Students -->
+
+                    {% if user.is_superuser %}
+
+                        <a
+                            href="{% url 'students:all_students' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                👨‍👩‍👧‍👦
+                            </div>
+
+                            <h3>
+                                همه دانش‌آموزان
+                            </h3>
+
+                            <p>
+                                مشاهده تمام دانش‌آموزان کانون
+                                به تفکیک گروه و همراه با مربی هر دانش‌آموز.
+                            </p>
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- Groups -->
+
+                    {% if user.is_superuser %}
+
+                        <a
+                            href="{% url 'students:group_management' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                🗂️
+                            </div>
+
+                            <h3>
+                                مدیریت گروه‌ها
+                            </h3>
+
+                            <p>
+                                افزودن، ویرایش و فعال یا غیرفعال کردن
+                                گروه‌های دانش‌آموزان.
+                            </p>
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- Finance -->
+                {% if user.is_superuser %}
+
+                    <a
+                        href="{% url 'finance:charge_create' %}"
+                        class="card"
+                    >
+
+                        <div class="card-icon">
+                            💳
+                        </div>
+
+                        <h3>
+                            ثبت بدهی
+                        </h3>
+
+                        <p>
+                            ثبت بدهی‌های دانش‌آموزان و مدیریت
+                            هزینه‌های مربوط به آن‌ها.
+                        </p>
+
+                    </a>
+
+                {% endif %}
+
+                    <!-- Membership Fee -->
+
+                    {% if user.is_superuser %}
+
+                        <a
+                            href="{% url 'finance:membership_fee' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                ⚙️
+                            </div>
+
+                            <h3>
+                                تنظیمات مالی
+                            </h3>
+
+                            <p>
+                                تعیین مبلغ حق عضویت و مدیریت
+                                تنظیمات مالی مجموعه.
+                            </p>
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- Attendance -->
+
+                    <a
+                        href="{% url 'students:attendance_create' %}"
+                        class="card"
+                    >
+
+                        <div class="card-icon">
+                            📋
+                        </div>
+
+                        <h3>
+                            حضور و غیاب
+                        </h3>
+
+                        <p>
+                            ثبت حضور دانش‌آموزان در هیئت،
+                            کلاس‌های هفتگی و قرارهای کانون.
+                        </p>
+
+                    </a>
+
+
+
+
+
+                    {% if user.is_superuser %}
+
+                        <a
+                            href="{% url 'coaches:coach_management' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                👥
+                            </div>
+
+                            <h3>
+                                مدیریت مربیان
+                            </h3>
+
+                            <p>
+                                افزودن و مدیریت حساب‌های مربیان
+                                کانون.
+                            </p>
+
+                        </a>
+
+
+
+                        <!-- Site Stats -->
+
+                        <a
+                            href="{% url 'coaches:site_stats' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                📊
+                            </div>
+
+                            <h3>
+                                رویش در یک نگاه
+                            </h3>
+
+                            <p>
+                                مدیریت آمار و اطلاعاتی که
+                                در صفحه اصلی سایت نمایش داده می‌شوند.
+                            </p>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'students:counseling_session_list' %}"
+                            class="card"
+                        >
+
+                            <div class="card-icon">
+                                🖊️
+                            </div>
+
+                            <h3>
+                                جلسه مشاوره
+                            </h3>
+
+                            <p>
+                                ثبت جلسه مشاوره فردی با دانش اموز
+                            </p>
+
+                        </a>
+
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <div class="footer">
+
+                    کانون فرهنگی تربیتی رویش
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         SCRIPT
+    ================================================== -->
+
+    <script>
+
+    (function () {
+
+        "use strict";
+
+
+        const themeToggle =
+            document.getElementById("themeToggle");
+
+        const STORAGE_KEY =
+            "rooyesh-theme";
+
+
+        function applyTheme(theme) {
+
+            if (theme === "light") {
+
+                document.body.classList.add("light");
+
+            } else {
+
+                document.body.classList.remove("light");
+
+            }
+
+        }
+
+
+        const saved =
+            localStorage.getItem(
+                STORAGE_KEY
+            );
+
+
+        if (saved) {
+
+            applyTheme(saved);
+
+        } else if (
+            window.matchMedia &&
+            window.matchMedia(
+                "(prefers-color-scheme: light)"
+            ).matches
+        ) {
+
+            applyTheme("light");
+        }
+
+
+        if (themeToggle) {
+
+            themeToggle.addEventListener(
+                "click",
+                () => {
+
+                    const isLight =
+                        document.body.classList.toggle(
+                            "light"
+                        );
+
+
+                    localStorage.setItem(
+                        STORAGE_KEY,
+                        isLight
+                            ? "light"
+                            : "dark"
+                    );
+
+                }
+            );
+
+        }
+
+
+    })();
+
+    </script>
+
+
+</body>
+
+</html>

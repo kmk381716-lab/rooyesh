@@ -353,6 +353,14 @@ def form_submit(request, slug):
             return redirect("forms_workflows:form_list")
 
     # ── Submission controls ─────────────────────────────────────────────
+    if form_def.open_date and timezone.localdate() < form_def.open_date:
+        return render(
+            request,
+            "coach_forms/form_unavailable.html",
+            {"form_def": form_def},
+            status=403,
+        )
+
     if form_def.close_date and timezone.now() >= form_def.close_date:
         messages.error(request, "This form is no longer accepting submissions.")
         return redirect("forms_workflows:form_list")
@@ -617,6 +625,14 @@ def form_embed(request, slug):
             return HttpResponseForbidden("Permission denied.")
 
     # Submission controls
+    if form_def.open_date and timezone.localdate() < form_def.open_date:
+        return render(
+            request,
+            "coach_forms/form_unavailable.html",
+            {"form_def": form_def},
+            status=403,
+        )
+
     if form_def.close_date and timezone.now() >= form_def.close_date:
         return render(
             request,

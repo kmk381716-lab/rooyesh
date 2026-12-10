@@ -64,6 +64,7 @@ _FIELD_SCHEMA: dict[str, dict] = {
     "decimal": {"type": "number", "format": "float"},
     "currency": {"type": "number", "format": "float"},
     "date": {"type": "string", "format": "date"},
+    "jalali_date": {"type": "string", "format": "date", "description": "Jalali date input; stored as ISO Gregorian date."},
     "datetime": {"type": "string", "format": "date-time"},
     "time": {"type": "string"},
     "email": {"type": "string", "format": "email"},

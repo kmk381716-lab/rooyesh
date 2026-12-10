@@ -1,0 +1,15 @@
+{% load jalali %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>زمان ثبت‌نام | رویش</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#10172b;color:#f4f6ff;font-family:Tahoma,sans-serif}
+main{width:min(100%,480px);padding:32px;border:1px solid #34405f;border-radius:24px;background:#19233d;text-align:center}
+.mark{width:64px;height:64px;display:grid;place-items:center;margin:auto auto 18px;border-radius:20px;background:#6547a8;font-size:30px}
+h1{font-size:22px;margin:0 0 12px}p{color:#bdc7dc;line-height:2;margin:0}
+</style>
+</head>
+<body><main><div class="mark">ر</div><h1>{{ form_def.name }}</h1><p>ثبت‌نام این فرم هنوز شروع نشده است. لطفاً در تاریخ اعلام‌شده دوباره مراجعه کنید.</p>{% if form_def.open_date %}<p>شروع ثبت‌نام: {{ form_def.open_date|jalali }}</p>{% endif %}</main></body>
+</html>

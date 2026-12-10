@@ -1,0 +1,163 @@
+{% extends "coach_forms/base.html" %}
+{% block title %}{% if form_definition %}ویرایش فرم{% else %}ساخت فرم جدید{% endif %} | رویش{% endblock %}
+{% block page_title %}{% if form_definition %}ویرایش فرم{% else %}ساخت فرم جدید{% endif %}{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <a class="back-link" href="{% url 'coach_forms:dashboard' %}">← بازگشت به فرم‌ها</a>
+  <h1>{% if form_definition %}تنظیمات فرم{% else %}فرم ثبت‌نام جدید{% endif %}</h1>
+  <p>عنوان و زمان‌بندی را مشخص کن؛ سپس فیلدهای موردنیاز را به فرم اضافه کن.</p>
+</div>
+
+{% if error %}<div class="message error">{{ error }}</div>{% endif %}
+
+<form method="post" class="builder-form" id="builder-form">
+  {% csrf_token %}
+  <section class="panel-card">
+    <div class="panel-card-heading"><span class="step-number">۱</span><div><h2>اطلاعات اصلی</h2><p>نام و توضیحات فرم ثبت‌نام</p></div></div>
+    <div class="input-grid">
+      <label class="form-control full"><span>عنوان فرم <b>*</b></span><input type="text" name="name" maxlength="200" value="{{ form_definition.name|default:'' }}" required placeholder="مثلاً ثبت‌نام اردوی تابستانی"></label>
+      <label class="form-control full"><span>توضیحات کوتاه</span><textarea name="description" rows="2" placeholder="این فرم برای چه کاری است؟">{{ form_definition.description|default:'' }}</textarea></label>
+      <label class="form-control full"><span>راهنمای تکمیل فرم</span><textarea name="instructions" rows="2" placeholder="مواردی که ثبت‌نام‌کننده باید بداند...">{{ form_definition.instructions|default:'' }}</textarea></label>
+    </div>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-card-heading"><span class="step-number">۲</span><div><h2>زمان‌بندی و ظرفیت</h2><p>تاریخ‌ها را شمسی وارد کن؛ نمونه: ۱۴۰۵/۰۹/۲۰</p></div></div>
+    <div class="input-grid">
+      <label class="form-control"><span>شروع ثبت‌نام</span><input class="jalali-input" name="open_date" value="{{ open_date_value }}" placeholder="۱۴۰۵/۰۹/۲۰" inputmode="numeric" dir="ltr"></label>
+      <label class="form-control"><span>پایان ثبت‌نام</span><input class="jalali-input" name="end_date" value="{{ end_date_value }}" placeholder="۱۴۰۵/۱۰/۲۰" inputmode="numeric" dir="ltr"></label>
+      <label class="form-control"><span>محدودیت تعداد ثبت‌نام</span><input type="number" min="1" name="max_submissions" value="{{ max_submissions_value }}" placeholder="خالی = بدون محدودیت"></label>
+    </div>
+    <label class="switch-row"><input type="checkbox" name="is_active" {% if is_active_value %}checked{% endif %}><span class="switch-ui"></span><span><strong>فرم فعال باشد</strong><small>در صورت غیرفعال بودن، ثبت‌نام جدید پذیرفته نمی‌شود.</small></span></label>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-card-heading">
+      <span class="step-number">۳</span>
+      <div><h2>فیلدهای فرم</h2><p>تا ۳۰ فیلد قابل افزودن است. ترتیب این فیلدها در فرم ثبت‌نام رعایت می‌شود.</p></div>
+      <span class="field-counter" id="field-counter">۰ فیلد</span>
+    </div>
+    <div class="field-list" id="field-list"></div>
+    <button class="btn btn-add-field" type="button" id="add-field">＋ افزودن فیلد جدید</button>
+    <p class="hint">برای فیلدهای انتخابی، هر گزینه را در یک خط بنویس. برای فایل، تصویر و سند در یک فیلد مشترک پذیرفته می‌شود.</p>
+  </section>
+
+  <div class="sticky-save">
+    <a class="btn btn-ghost" href="{% url 'coach_forms:dashboard' %}">انصراف</a>
+    <button class="btn btn-primary" type="submit">ذخیره فرم</button>
+  </div>
+  <input type="hidden" name="fields_payload" id="fields-payload">
+</form>
+
+{{ fields_json|json_script:"initial-fields" }}
+
+<template id="field-template">
+  <article class="field-editor-card">
+    <div class="field-editor-head"><span class="drag-handle">⠿</span><strong class="field-title">فیلد جدید</strong><div class="field-tools"><button type="button" class="icon-btn move-up" aria-label="انتقال به بالا">↑</button><button type="button" class="icon-btn move-down" aria-label="انتقال به پایین">↓</button><button type="button" class="icon-btn remove-field" aria-label="حذف فیلد">×</button></div></div>
+    <div class="input-grid">
+      <label class="form-control"><span>عنوان فیلد <b>*</b></span><input data-role="label" maxlength="200" placeholder="مثلاً نام و نام خانوادگی"></label>
+      <label class="form-control"><span>نوع فیلد</span><select data-role="type">
+        <option value="text">متن کوتاه</option><option value="textarea">متن بلند</option><option value="number">عدد</option><option value="jalali_date">تاریخ شمسی</option><option value="select">تک‌انتخابی</option><option value="multiselect">چندانتخابی</option><option value="file">عکس و فایل</option>
+      </select></label>
+      <label class="form-control full options-wrap"><span>گزینه‌ها <small>هر گزینه در یک خط؛ برای مقدار متفاوت: عنوان|مقدار</small></span><textarea data-role="options" rows="3" placeholder="گزینه اول&#10;گزینه دوم&#10;گزینه سوم"></textarea></label>
+      <label class="form-control full"><span>راهنمای فیلد (اختیاری)</span><input data-role="help" placeholder="مثلاً شماره را بدون صفر اول وارد کنید"></label>
+      <label class="form-control full extensions-wrap"><span>پسوندهای مجاز فایل</span><input data-role="extensions" value="jpg,jpeg,png,pdf,doc,docx,xls,xlsx,txt"></label>
+    </div>
+    <label class="check-row"><input type="checkbox" data-role="required"><span>تکمیل این فیلد اجباری باشد</span></label>
+  </article>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const list = document.getElementById("field-list");
+  const template = document.getElementById("field-template");
+  const addButton = document.getElementById("add-field");
+  const counter = document.getElementById("field-counter");
+  const hidden = document.getElementById("fields-payload");
+  const form = document.getElementById("builder-form");
+  const initial = JSON.parse(document.getElementById("initial-fields").textContent || "[]");
+
+  function updateCounter() {
+    const count = list.querySelectorAll(".field-editor-card").length;
+    counter.textContent = count.toLocaleString("fa-IR") + " فیلد";
+    addButton.disabled = count >= 30;
+  }
+
+  function updateCard(card) {
+    const label = card.querySelector('[data-role="label"]').value.trim();
+    card.querySelector(".field-title").textContent = label || "فیلد جدید";
+    const type = card.querySelector('[data-role="type"]').value;
+    card.querySelector(".options-wrap").hidden = !(type === "select" || type === "multiselect");
+    card.querySelector(".extensions-wrap").hidden = type !== "file";
+  }
+
+  function createCard(data) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.id = data.id || "";
+    card.querySelector('[data-role="label"]').value = data.label || "";
+    card.querySelector('[data-role="type"]').value = data.type || "text";
+    card.querySelector('[data-role="options"]').value = data.options_text || "";
+    card.querySelector('[data-role="help"]').value = data.help_text || "";
+    card.querySelector('[data-role="extensions"]').value = data.allowed_extensions || "jpg,jpeg,png,pdf,doc,docx,xls,xlsx,txt";
+    card.querySelector('[data-role="required"]').checked = Boolean(data.required);
+
+    card.querySelector('[data-role="label"]').addEventListener("input", () => updateCard(card));
+    card.querySelector('[data-role="type"]').addEventListener("change", () => updateCard(card));
+    card.querySelector(".remove-field").addEventListener("click", () => {
+      card.remove();
+      updateCounter();
+    });
+    card.querySelector(".move-up").addEventListener("click", () => {
+      const previous = card.previousElementSibling;
+      if (previous) list.insertBefore(card, previous);
+    });
+    card.querySelector(".move-down").addEventListener("click", () => {
+      const next = card.nextElementSibling;
+      if (next) list.insertBefore(next, card);
+    });
+    updateCard(card);
+    return card;
+  }
+
+  initial.forEach(item => list.appendChild(createCard(item)));
+  if (!initial.length) {
+    list.appendChild(createCard({label: "نام و نام خانوادگی", type: "text", required: true}));
+    list.appendChild(createCard({label: "شماره تماس", type: "text", required: true}));
+  }
+  updateCounter();
+
+  addButton.addEventListener("click", () => {
+    if (list.querySelectorAll(".field-editor-card").length >= 30) return;
+    list.appendChild(createCard({}));
+    updateCounter();
+    list.lastElementChild.querySelector('[data-role="label"]').focus();
+  });
+
+  form.addEventListener("submit", (event) => {
+    const cards = Array.from(list.querySelectorAll(".field-editor-card"));
+    if (!cards.length) {
+      event.preventDefault();
+      alert("حداقل یک فیلد به فرم اضافه کن.");
+      return;
+    }
+    const payload = cards.map(card => ({
+      id: card.dataset.id || null,
+      label: card.querySelector('[data-role="label"]').value.trim(),
+      type: card.querySelector('[data-role="type"]').value,
+      options_text: card.querySelector('[data-role="options"]').value,
+      help_text: card.querySelector('[data-role="help"]').value.trim(),
+      allowed_extensions: card.querySelector('[data-role="extensions"]').value,
+      required: card.querySelector('[data-role="required"]').checked
+    }));
+    if (payload.some(item => !item.label)) {
+      event.preventDefault();
+      alert("عنوان همه فیلدها را وارد کن.");
+      return;
+    }
+    hidden.value = JSON.stringify(payload);
+  });
+})();
+</script>
+{% endblock %}

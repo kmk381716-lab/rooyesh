@@ -15,6 +15,7 @@ urlpatterns = [
     path("coaches/", include("coaches.urls")),
     path("students/", include("students.urls")),
     path("finance/", include("finance.urls")),
+    path("coach/forms/", include("coach_forms.urls")),
     path("forms/", include("formbuilder.urls")),
     path("ashbah/", include("ashbah.urls")),
 ]

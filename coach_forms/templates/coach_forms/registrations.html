@@ -1,0 +1,48 @@
+{% extends "coach_forms/base.html" %}
+{% load jalali %}
+{% block title %}ثبت‌نام‌های {{ form_definition.name }} | رویش{% endblock %}
+{% block page_title %}ثبت‌نام‌های فرم{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <a class="back-link" href="{% url 'coach_forms:dashboard' %}">← بازگشت به داشبورد</a>
+  <div class="intro-with-actions"><div><h1>{{ form_definition.name }}</h1><p>فهرست کامل اطلاعات ثبت‌شده برای این فرم</p></div>
+    <div class="export-actions"><a class="btn btn-export" href="{% url 'coach_forms:export_excel' form_definition.id %}">↓ خروجی Excel</a><a class="btn btn-export-alt" href="{% url 'coach_forms:export_pdf' form_definition.id %}">↓ خروجی PDF</a></div>
+  </div>
+</div>
+
+<div class="table-toolbar">
+  <div class="table-summary"><strong>{{ total_count }}</strong><span>ثبت‌نام ثبت‌شده</span></div>
+  <form method="get" class="search-form"><input name="q" value="{{ search }}" placeholder="جست‌وجوی ثبت‌کننده..." aria-label="جست‌وجو"><button type="submit">جست‌وجو</button></form>
+</div>
+
+<div class="table-card">
+  {% if rows %}
+    <div class="responsive-table">
+      <table class="data-table">
+        <thead><tr><th>ردیف</th><th>شناسه</th><th>ثبت‌کننده</th><th>وضعیت</th><th>زمان ثبت</th>{% for field in fields %}<th>{{ field.field_label }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in rows %}
+          <tr>
+            <td data-label="ردیف">{{ forloop.counter|add:page_obj.start_index|add:"-1" }}</td>
+            <td data-label="شناسه">#{{ row.submission.id }}</td>
+            <td data-label="ثبت‌کننده">{% if row.submission.submitter %}{{ row.submission.submitter.get_full_name|default:row.submission.submitter.username }}{% else %}ثبت‌نام عمومی{% endif %}</td>
+            <td data-label="وضعیت"><span class="status status-muted">{{ row.submission.get_status_display }}</span></td>
+            <td data-label="زمان ثبت">{{ row.submitted_at_display|default:"—" }}</td>
+            {% for cell in row.cells %}<td data-label="{{ cell.label }}">{{ cell.value }}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+      <div class="pagination">
+        {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if search %}&q={{ search|urlencode }}{% endif %}">قبلی</a>{% endif %}
+        <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if search %}&q={{ search|urlencode }}{% endif %}">بعدی</a>{% endif %}
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state compact"><div class="empty-graphic">⌕</div><h3>هنوز ثبت‌نامی وجود ندارد</h3><p>بعد از اولین ثبت‌نام، اطلاعات افراد در همین صفحه نمایش داده می‌شود.</p><a class="share-link" href="{{ form_url }}" target="_blank" rel="noopener">مشاهده فرم ثبت‌نام ↗</a></div>
+  {% endif %}
+</div>
+{% endblock %}
