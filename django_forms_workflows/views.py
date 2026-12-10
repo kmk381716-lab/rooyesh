@@ -197,6 +197,12 @@ def _build_grouped_forms(forms):
 
 
 def form_list(request):
+    # Public users and regular users must not browse all forms.
+    if not (
+        request.user.is_authenticated
+        and (request.user.is_staff or request.user.is_superuser)
+    ):
+        return redirect("/")
     """List all active forms the current user has access to.
 
     For non-staff users two layers of group filtering are applied:
@@ -346,10 +352,10 @@ def form_submit(request, slug):
     else:
         # Authenticated permission checks
         if not user_can_view_form(request.user, form_def):
-            messages.error(request, "You don't have permission to access this form.")
+            messages.error(request, "شما مجوز دسترسی به این فرم را ندارید.")
             return redirect("forms_workflows:form_list")
         if not user_can_submit_form(request.user, form_def):
-            messages.error(request, "You don't have permission to submit this form.")
+            messages.error(request, "شما مجوز ارسال فرم را ندارید.")
             return redirect("forms_workflows:form_list")
 
     # ── Submission controls ─────────────────────────────────────────────
@@ -373,7 +379,7 @@ def form_submit(request, slug):
         )
         if submitted_count >= form_def.max_submissions:
             messages.error(
-                request, "This form has reached its maximum number of submissions."
+                request, "ظرفیت ثبت نام پر شده است."
             )
             return redirect("forms_workflows:form_list")
 
@@ -532,6 +538,13 @@ def form_submit(request, slug):
             )
 
             create_approval_tasks(submission)
+            # Coach forms always use the simple success confirmation.
+            if getattr(form_def, "is_coach_managed", False):
+                grant_submission_receipt(request, submission)
+                return redirect(
+                    "forms_workflows:submission_success",
+                    submission_id=submission.id,
+                )
 
             # ── Success page / redirect routing ────────────────────────────
             form_data = submission.form_data or {}
@@ -840,7 +853,11 @@ def submission_success(request, submission_id):
 
     return render(
         request,
-        "django_forms_workflows/submission_success.html",
+        (
+    "coach_forms/submission_success.html"
+    if getattr(form_def, "is_coach_managed", False)
+    else "django_forms_workflows/submission_success.html"
+),
         {
             "form_def": form_def,
             "submission": submission,

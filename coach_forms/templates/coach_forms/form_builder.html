@@ -49,7 +49,7 @@
   <input type="hidden" name="fields_payload" id="fields-payload">
 </form>
 
-{{ fields_json|json_script:"initial-fields" }}
+{{ fields_data|json_script:"initial-fields" }}
 
 <template id="field-template">
   <article class="field-editor-card">

@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ثبت‌نام موفق | رویش</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #10172b;
+            color: #f2f5ff;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 45px 25px;
+            text-align: center;
+            background: #1b2844;
+            border: 1px solid #354565;
+            border-radius: 24px;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #1d765b;
+            color: white;
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 20px;
+            line-height: 2;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h1>
+            {% if success_message %}
+                {{ success_message }}
+            {% else %}
+                ثبت‌نام شما با موفقیت انجام شد.
+            {% endif %}
+        </h1>
+    </main>
+</body>
+</html>

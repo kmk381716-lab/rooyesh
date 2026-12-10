@@ -1,171 +1,461 @@
-{% extends 'django_forms_workflows/base.html' %}
-{% load forms_workflows_tags %}
 
-{% block title %}Available Forms - {{ site_name }}{% endblock %}
+{% extends 'django_forms_workflows/base.html' %}
+
+{% block title %}کانون فرهنگی تربیتی رویش{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
 
-        {# ── Page header + search ── #}
-        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-            <h1 class="mb-0"><i class="bi bi-list-ul"></i> Available Forms</h1>
-            <form method="get" action="" class="d-flex" role="search">
-                <div class="input-group input-group-sm">
-                    <input type="search" name="q" class="form-control"
-                           placeholder="Search forms…"
-                           value="{{ search_query }}"
-                           aria-label="Search forms">
-                    <button class="btn btn-outline-secondary" type="submit">
-                        <i class="bi bi-search"></i>
-                    </button>
-                    {% if search_query %}
-                    <a href="?" class="btn btn-outline-danger" title="Clear search">
-                        <i class="bi bi-x-lg"></i>
-                    </a>
-                    {% endif %}
-                </div>
-            </form>
+<style>
+    .notice-wrapper {
+        position: relative;
+        isolation: isolate;
+
+        min-height: 75vh;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 35px 15px;
+        direction: rtl;
+        overflow: hidden;
+    }
+
+    /* Ambient lights */
+
+    .notice-wrapper::before,
+    .notice-wrapper::after {
+        content: "";
+
+        position: absolute;
+        z-index: -1;
+
+        width: 280px;
+        height: 280px;
+
+        border-radius: 50%;
+        filter: blur(80px);
+
+        pointer-events: none;
+
+        animation: noticeAmbient 9s ease-in-out infinite alternate;
+    }
+
+    .notice-wrapper::before {
+        top: 5%;
+        right: 5%;
+        background: rgba(32, 217, 149, .18);
+    }
+
+    .notice-wrapper::after {
+        bottom: 0;
+        left: 5%;
+
+        background: rgba(255, 82, 101, .15);
+        animation-delay: -4s;
+    }
+
+    @keyframes noticeAmbient {
+        from {
+            transform: translate(0, 0) scale(.9);
+            opacity: .5;
+        }
+
+        to {
+            transform: translate(35px, -25px) scale(1.1);
+            opacity: 1;
+        }
+    }
+
+    /* Main card */
+
+    .notice-card {
+        position: relative;
+        isolation: isolate;
+
+        overflow: hidden;
+
+        width: 100%;
+        max-width: 540px;
+
+        padding: 55px 30px 48px;
+
+        text-align: center;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(35, 59, 62, .97),
+                rgba(19, 35, 40, .98)
+            );
+
+        border: 1px solid rgba(110, 211, 164, .23);
+        border-radius: 27px;
+
+        box-shadow:
+            0 25px 65px rgba(0, 0, 0, .30),
+            0 0 35px rgba(32, 217, 149, .07),
+            inset 0 1px 0 rgba(255, 255, 255, .04);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+
+        animation: noticeAppear .9s cubic-bezier(.2,.8,.2,1) both;
+
+        transition:
+            transform .35s ease,
+            border-color .35s ease,
+            box-shadow .35s ease;
+    }
+
+    .notice-card:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(32, 217, 149, .42);
+
+        box-shadow:
+            0 30px 75px rgba(0, 0, 0, .35),
+            0 0 40px rgba(32, 217, 149, .12);
+    }
+
+    /* Flag accent */
+
+    .notice-card::before {
+        content: "";
+
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        width: 100%;
+        height: 6px;
+
+        background: linear-gradient(
+            to left,
+            #16a765 0%,
+            #16a765 33.33%,
+            #ffffff 33.33%,
+            #ffffff 66.66%,
+            #e34250 66.66%,
+            #e34250 100%
+        );
+
+        box-shadow: 0 0 20px rgba(32, 217, 149, .2);
+    }
+
+    /* Card glow */
+
+    .notice-card::after {
+        content: "";
+
+        position: absolute;
+        z-index: -1;
+
+        width: 250px;
+        height: 250px;
+
+        top: -160px;
+        left: -100px;
+
+        border-radius: 50%;
+
+        background: rgba(32, 217, 149, .12);
+        filter: blur(45px);
+
+        pointer-events: none;
+    }
+
+    /* Logo */
+
+    .notice-logo {
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 95px;
+        height: 95px;
+
+        margin: 0 auto 29px;
+
+        color: #39e8aa;
+
+        font-size: 43px;
+        font-weight: 900;
+
+        background: linear-gradient(
+            145deg,
+            rgba(32, 217, 149, .17),
+            rgba(32, 217, 149, .045)
+        );
+
+        border: 1px solid rgba(32, 217, 149, .35);
+        border-radius: 29px;
+
+        box-shadow:
+            0 0 35px rgba(32, 217, 149, .13),
+            inset 0 0 20px rgba(32, 217, 149, .05);
+
+        animation: logoAppear .9s .2s ease both;
+    }
+
+    .notice-logo::before {
+        content: "";
+
+        position: absolute;
+        inset: -9px;
+
+        border: 1px solid rgba(32, 217, 149, .3);
+        border-radius: 36px;
+
+        animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    .notice-logo::after {
+        content: "";
+
+        position: absolute;
+
+        width: 12px;
+        height: 12px;
+
+        top: -5px;
+        right: 12px;
+
+        background: #ff596c;
+        border: 2px solid #192d30;
+        border-radius: 50%;
+
+        box-shadow: 0 0 15px rgba(255, 82, 101, .5);
+    }
+
+    @keyframes logoPulse {
+        0%, 100% {
+            transform: scale(.96);
+            opacity: .3;
+        }
+
+        50% {
+            transform: scale(1.08);
+            opacity: .8;
+        }
+    }
+
+    @keyframes logoAppear {
+        from {
+            opacity: 0;
+            transform: scale(.65) rotate(-15deg);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+    }
+
+    /* Small label */
+
+    .notice-label {
+        display: inline-block;
+
+        margin-bottom: 17px;
+        padding: 7px 16px;
+
+        color: #63eab2;
+
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        background: rgba(32, 217, 149, .09);
+
+        border: 1px solid rgba(32, 217, 149, .21);
+        border-radius: 30px;
+
+        animation: noticeText .8s .35s both;
+    }
+
+    /* Main text */
+
+    .notice-text {
+        margin: 0;
+
+        color: #f0fff7;
+
+        font-size: 22px;
+        font-weight: 900;
+
+        line-height: 2;
+
+        text-shadow: 0 0 25px rgba(32, 217, 149, .09);
+
+        animation: noticeText .9s .45s both;
+    }
+
+    .notice-description {
+        margin-top: 11px;
+
+        color: #a0b7aa;
+
+        font-size: 13px;
+        font-weight: 400;
+
+        line-height: 2;
+
+        animation: noticeText 1s .6s both;
+    }
+
+    /* Decorative line */
+
+    .notice-line {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        gap: 8px;
+
+        margin: 31px auto 0;
+    }
+
+    .notice-line span {
+        display: block;
+
+        width: 28px;
+        height: 4px;
+
+        border-radius: 10px;
+
+        animation: lineAppear 1s .8s both;
+    }
+
+    .notice-line span:nth-child(1) {
+        background: #16a765;
+    }
+
+    .notice-line span:nth-child(2) {
+        background: #ffffff;
+    }
+
+    .notice-line span:nth-child(3) {
+        background: #e34250;
+    }
+
+    @keyframes lineAppear {
+        from {
+            opacity: 0;
+            width: 0;
+        }
+
+        to {
+            opacity: 1;
+            width: 28px;
+        }
+    }
+
+    /* Entrance animations */
+
+    @keyframes noticeAppear {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(.96);
+            filter: blur(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+    }
+
+    @keyframes noticeText {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 576px) {
+        .notice-wrapper {
+            min-height: 70vh;
+            padding: 25px 12px;
+        }
+
+        .notice-card {
+            padding: 43px 20px 37px;
+            border-radius: 22px;
+        }
+
+        .notice-logo {
+            width: 82px;
+            height: 82px;
+            font-size: 37px;
+            border-radius: 25px;
+        }
+
+        .notice-text {
+            font-size: 19px;
+        }
+
+        .notice-description {
+            font-size: 12px;
+        }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+        .notice-wrapper::before,
+        .notice-wrapper::after,
+        .notice-card,
+        .notice-logo,
+        .notice-logo::before,
+        .notice-label,
+        .notice-text,
+        .notice-description,
+        .notice-line span {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style>
+
+<div class="notice-wrapper">
+
+    <div class="notice-card">
+
+        <div class="notice-logo" aria-hidden="true">
+            ر
         </div>
 
-        {% if search_query %}
-        <p class="text-muted small mb-3">
-            {% with total=forms|length %}
-            {{ total }} result{{ total|pluralize }} for &ldquo;<strong>{{ search_query }}</strong>&rdquo;
-            {% endwith %}
+        <span class="notice-label">
+            ROOYESH CULTURAL CENTER
+        </span>
+
+        <p class="notice-text">
+            فرم‌افزار کانون علمی فرهنگی رویش
         </p>
-        {% endif %}
 
-        {% if grouped_forms %}
-            {% render_form_categories grouped_forms %}
-        {% elif forms %}
-            {# Fallback: flat list when grouped_forms is not provided #}
-            <div class="row">
-                {% for form in forms %}
-                    <div class="col-md-6 col-lg-4 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <h5 class="card-title">{{ form.name }}</h5>
-                                <p class="card-text">{{ form.description|striptags|truncatewords:20 }}</p>
-                            </div>
-                            <div class="card-footer bg-transparent d-flex align-items-center gap-2">
-                                <a href="{% url 'forms_workflows:form_submit' form.slug %}" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-pencil-square"></i> Fill Out Form
-                                </a>
-                                <button type="button"
-                                        class="btn btn-outline-secondary btn-sm share-qr-btn"
-                                        data-form-name="{{ form.name }}"
-                                        data-form-slug="{{ form.slug }}"
-                                        data-qr-url="{% url 'forms_workflows:form_qr_code' form.slug %}"
-                                        data-submit-url="{% url 'forms_workflows:form_submit' form.slug %}"
-                                        title="Share this form via link or QR code">
-                                    <i class="bi bi-share"></i> Share
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="alert alert-info">
-                <i class="bi bi-info-circle"></i>
-                No forms are currently available. Please check back later or contact your administrator.
-            </div>
-        {% endif %}
+        <p class="notice-description">
+            سامانه یکپارچه مدیریت و ثبت فرم‌های کانون رویش
+        </p>
+
+        <div class="notice-line" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
     </div>
+
 </div>
 
-{# ── Share / QR Code Modal ── #}
-<div class="modal fade" id="shareQrModal" tabindex="-1" aria-labelledby="shareQrModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="shareQrModalLabel">
-          <i class="bi bi-qr-code"></i> Share Form
-        </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center">
-        <h6 id="shareQrFormName" class="mb-3"></h6>
-        <div id="shareQrImage" class="mb-3">
-          {# QR code SVG is injected here by JS #}
-        </div>
-        <div class="input-group input-group-sm">
-          <input type="text" id="shareQrUrl" class="form-control" readonly>
-          <button class="btn btn-outline-secondary" type="button" id="shareQrCopyBtn" title="Copy link">
-            <i class="bi bi-clipboard"></i>
-          </button>
-        </div>
-        <small id="shareQrCopyFeedback" class="text-success d-none mt-1">Copied!</small>
-      </div>
-      <div class="modal-footer justify-content-center">
-        <a id="shareQrDownloadSvg" href="#" download class="btn btn-sm btn-outline-primary">
-          <i class="bi bi-download"></i> SVG
-        </a>
-        <a id="shareQrDownloadPng" href="#" download class="btn btn-sm btn-outline-primary">
-          <i class="bi bi-download"></i> PNG
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
 {% endblock %}
-
-{% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    var modal = document.getElementById('shareQrModal');
-    if (!modal) return;
-
-    var bsModal = new bootstrap.Modal(modal);
-
-    document.querySelectorAll('.share-qr-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var formName = this.dataset.formName;
-            var qrUrl    = this.dataset.qrUrl;
-            var submitUrl = this.dataset.submitUrl;
-            var absUrl   = window.location.origin + submitUrl;
-
-            modal.querySelector('#shareQrFormName').textContent = formName;
-            modal.querySelector('#shareQrUrl').value = absUrl;
-            modal.querySelector('#shareQrDownloadSvg').href = qrUrl + '?format=svg';
-            modal.querySelector('#shareQrDownloadSvg').download = this.dataset.formSlug + '-qr.svg';
-            modal.querySelector('#shareQrDownloadPng').href = qrUrl + '?format=png';
-            modal.querySelector('#shareQrDownloadPng').download = this.dataset.formSlug + '-qr.png';
-
-            // Load QR SVG inline
-            var imgContainer = modal.querySelector('#shareQrImage');
-            imgContainer.innerHTML = '<div class="spinner-border spinner-border-sm" role="status"></div>';
-            fetch(qrUrl + '?format=svg')
-                .then(function(r) { return r.text(); })
-                .then(function(svg) {
-                    imgContainer.innerHTML = svg;
-                    // Make the SVG responsive
-                    var svgEl = imgContainer.querySelector('svg');
-                    if (svgEl) {
-                        svgEl.setAttribute('width', '200');
-                        svgEl.setAttribute('height', '200');
-                        svgEl.style.maxWidth = '100%';
-                    }
-                })
-                .catch(function() {
-                    imgContainer.innerHTML = '<span class="text-danger">Failed to load QR code</span>';
-                });
-
-            bsModal.show();
-        });
-    });
-
-    // Copy button
-    modal.querySelector('#shareQrCopyBtn').addEventListener('click', function() {
-        var urlInput = modal.querySelector('#shareQrUrl');
-        navigator.clipboard.writeText(urlInput.value).then(function() {
-            var fb = modal.querySelector('#shareQrCopyFeedback');
-            fb.classList.remove('d-none');
-            setTimeout(function() { fb.classList.add('d-none'); }, 2000);
-        });
-    });
-});
-</script>
-{% endblock %}
-
