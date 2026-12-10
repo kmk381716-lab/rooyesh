@@ -18,7 +18,7 @@ django-storages==1.14.6
 boto3==1.44.12
 jdatetime==6.1.1
 weasyprint>=65.0
-
+nh3==0.3.8
 django-nested-admin==4.1.6
 django-crispy-forms==2.7
 crispy-bootstrap5==2026.9
