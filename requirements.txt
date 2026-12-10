@@ -18,3 +18,5 @@ django-storages==1.14.6
 boto3==1.44.12
 jdatetime==6.1.1
 weasyprint>=65.0
+
+django-nested-admin==4.1.6
