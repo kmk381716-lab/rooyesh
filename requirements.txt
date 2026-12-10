@@ -20,3 +20,5 @@ jdatetime==6.1.1
 weasyprint>=65.0
 
 django-nested-admin==4.1.6
+django-crispy-forms==2.7
+crispy-bootstrap5==2026.9
