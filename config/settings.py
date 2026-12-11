@@ -218,10 +218,14 @@ TEMPLATES = [
         "APP_DIRS": True,
 
         "OPTIONS": {
+            "libraries": {
+                "home_jalali": "home.templatetags.jalali",
+            },
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+
             ],
         },
     },
