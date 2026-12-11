@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load jalali %}
 
@@ -55,7 +56,9 @@
     transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 
-body.light .back-link { background: rgba(0, 0, 0, 0.03); }
+body.light .back-link {
+    background: rgba(0, 0, 0, 0.03);
+}
 
 .back-link:hover {
     color: var(--text);
@@ -95,7 +98,10 @@ body.light .error {
     box-shadow: var(--shadow);
 }
 
-.att-card > * { position: relative; z-index: 1; }
+.att-card > * {
+    position: relative;
+    z-index: 1;
+}
 
 .att-card h2 {
     margin: 0 0 6px;
@@ -175,7 +181,9 @@ body.light .form-group select {
     margin-bottom: 18px;
 }
 
-.attendance-header h2 { margin: 0; }
+.attendance-header h2 {
+    margin: 0;
+}
 
 .all-present {
     display: inline-flex;
@@ -231,7 +239,9 @@ body.light .form-group select {
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-body.light .student-row { background: rgba(255, 255, 255, 0.6); }
+body.light .student-row {
+    background: rgba(255, 255, 255, 0.6);
+}
 
 .student-row:hover {
     transform: translateY(-1px);
@@ -283,8 +293,13 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
     flex-shrink: 0;
 }
 
-.status-option { cursor: pointer; }
-.status-option input { display: none; }
+.status-option {
+    cursor: pointer;
+}
+
+.status-option input {
+    display: none;
+}
 
 .status-option span {
     min-width: 68px;
@@ -372,48 +387,90 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 850px) {
-    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     .student-row {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .statuses { width: 100%; }
-    .status-option { flex: 1; }
-    .status-option span { width: 100%; }
+    .statuses {
+        width: 100%;
+    }
+
+    .status-option {
+        flex: 1;
+    }
+
+    .status-option span {
+        width: 100%;
+    }
 }
 
 @media (max-width: 600px) {
-    .attendance-page { padding: 22px 0 50px; }
+    .attendance-page {
+        padding: 22px 0 50px;
+    }
 
-    .att-card { padding: 18px; border-radius: 18px; margin-bottom: 15px; }
-    .att-card h2 { font-size: 1rem; }
-    .att-card .description { font-size: 11px; margin-bottom: 20px; }
+    .att-card {
+        padding: 18px;
+        border-radius: 18px;
+        margin-bottom: 15px;
+    }
 
-    .form-grid { grid-template-columns: 1fr; }
+    .att-card h2 {
+        font-size: 1rem;
+    }
+
+    .att-card .description {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 
     .attendance-header {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .all-present { width: 100%; }
+    .all-present {
+        width: 100%;
+    }
 
-    .student-row { padding: 13px; }
-    .student-name { font-size: 12px; }
+    .student-row {
+        padding: 13px;
+    }
+
+    .student-name {
+        font-size: 12px;
+    }
 
     .status-option span {
         min-height: 42px;
         font-size: 11px;
     }
 
-    .actions { margin-top: 18px; padding-top: 17px; }
-    .submit-button { width: 100%; }
+    .actions {
+        margin-top: 18px;
+        padding-top: 17px;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
 }
 
 @media (max-width: 380px) {
-    .avatar { width: 39px; height: 39px; font-size: 17px; }
+    .avatar {
+        width: 39px;
+        height: 39px;
+        font-size: 17px;
+    }
 
     .status-option span {
         min-width: 0;
@@ -451,13 +508,16 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
             <!-- ===================== EVENT INFO ===================== -->
             <div class="att-card">
                 <h2>اطلاعات برنامه</h2>
+
                 <p class="description">
                     نوع برنامه، تاریخ و عنوان برنامه را مشخص کنید.
                 </p>
 
                 <div class="form-grid">
+
                     <div class="form-group">
                         <label for="attendance_type">نوع برنامه</label>
+
                         <select name="attendance_type" id="attendance_type" required>
                             <option value="">انتخاب کنید</option>
                             <option value="heyat">هیئت</option>
@@ -466,8 +526,10 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
                         </select>
                     </div>
 
+
                     <div class="form-group">
                         <label for="date">تاریخ</label>
+
                         <input
                             type="text"
                             name="date"
@@ -481,21 +543,25 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
                         >
                     </div>
 
+
                     <div class="form-group">
                         <label for="title">عنوان برنامه</label>
+
                         <input
                             type="text"
                             name="title"
                             id="title"
-                            placeholder=" مثلاً هیئت هفتگی(شهادت حضرت علی (ع))"
+                            placeholder="مثلاً هیئت هفتگی"
                         >
                     </div>
+
                 </div>
             </div>
 
 
             <!-- ===================== STUDENTS ===================== -->
             <div class="att-card">
+
                 <div class="attendance-header">
                     <h2>دانش‌آموزان</h2>
 
@@ -510,41 +576,81 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
                     {% endif %}
                 </div>
 
+
                 {% if students %}
+
                     <div class="student-list">
+
                         {% for student in students %}
+
                             <div class="student-row">
+
                                 <div class="student-info">
-                                    <div class="avatar">👨‍🎓</div>
+
+                                    <div class="avatar">
+                                        👨‍🎓
+                                    </div>
+
                                     <div>
+
                                         <div class="student-name">
                                             {{ student.first_name }} {{ student.last_name }}
                                         </div>
+
+                                        <!-- نمایش گروه دانش‌آموز به جای پایه -->
                                         <div class="student-grade">
-                                            پایه {{ student.grade }}
+                                            {% if student.group %}
+                                                گروه {{ student.group.name }}
+                                            {% else %}
+                                                بدون گروه
+                                            {% endif %}
                                         </div>
+
                                     </div>
+
                                 </div>
 
+
                                 <div class="statuses">
+
                                     <label class="status-option">
-                                        <input type="radio" name="status_{{ student.id }}" value="present" checked>
+                                        <input
+                                            type="radio"
+                                            name="status_{{ student.id }}"
+                                            value="present"
+                                            checked
+                                        >
                                         <span>حاضر</span>
                                     </label>
 
+
                                     <label class="status-option">
-                                        <input type="radio" name="status_{{ student.id }}" value="absent">
+                                        <input
+                                            type="radio"
+                                            name="status_{{ student.id }}"
+                                            value="absent"
+                                        >
                                         <span>غایب</span>
                                     </label>
 
+
                                     <label class="status-option">
-                                        <input type="radio" name="status_{{ student.id }}" value="excused">
+                                        <input
+                                            type="radio"
+                                            name="status_{{ student.id }}"
+                                            value="excused"
+                                        >
                                         <span>موجه</span>
                                     </label>
+
                                 </div>
+
                             </div>
+
                         {% endfor %}
+
                     </div>
+
 
                     <div class="actions">
                         <button type="submit" class="submit-button">
@@ -552,11 +658,15 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
                         </button>
                     </div>
 
+
                 {% else %}
+
                     <div class="empty">
                         هنوز دانش‌آموز فعالی برای ثبت حضور وجود ندارد.
                     </div>
+
                 {% endif %}
+
             </div>
 
         </form>
@@ -569,7 +679,9 @@ body.light .student-row { background: rgba(255, 255, 255, 0.6); }
 function markAllPresent() {
     document
         .querySelectorAll('input[type="radio"][value="present"]')
-        .forEach(function (radio) { radio.checked = true; });
+        .forEach(function (radio) {
+            radio.checked = true;
+        });
 }
 </script>
 

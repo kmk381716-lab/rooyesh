@@ -148,20 +148,20 @@ if not DEBUG:
 # APPLICATION DEFINITION
 # =========================================================
 
-
 INSTALLED_APPS = [
-    
+
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
     "ashbah",
-    'nested_admin',
-    'crispy_forms',
-    'crispy_bootstrap5',
-    'django_forms_workflows',
+    "nested_admin",
+    "crispy_forms",
+    "crispy_bootstrap5",
+    "django_forms_workflows",
 
     # Main applications
     "home",
@@ -172,6 +172,8 @@ INSTALLED_APPS = [
     "coach_forms.apps.CoachFormsConfig",
 
 ]
+
+
 # Crispy Forms Configuration
 CRISPY_ALLOWED_TEMPLATE_PACKS = ("bootstrap5",)
 CRISPY_TEMPLATE_PACK = "bootstrap5"
